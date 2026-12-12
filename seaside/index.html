@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant-TW" class="v2" data-tone="app">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -530,6 +530,39 @@ footer .r{margin-left:auto}
 <link rel="icon" href="../shared/amei-icon.svg" type="image/svg+xml">
 <link rel="icon" href="../shared/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
+<link rel="stylesheet" href="../shared/amei-v2.css">
+<style id="v2-page">
+/* v2：活動互動 APP（海藍）。楷體標題改黑體、深色區改淺色 */
+html.v2{--paper:var(--v2-bg);--sheet:#fff;--ink:var(--v2-ink);--soft:var(--v2-ink2);--line:var(--v2-line);--sea:var(--v2-accent);--deep:var(--v2-accent-2);--roe:var(--v2-accent);--hand:var(--v2-sans);--sans:var(--v2-sans);--mono:var(--v2-latin)}
+html.v2 section.sec{padding:var(--v2-gap) 0}
+html.v2 .sheet-band{background:var(--v2-band);border-radius:var(--v2-r);margin-inline:clamp(10px,2vw,28px)}
+html.v2 .sec-head{text-align:left;margin:0 0 56px;max-width:760px}
+html.v2 .sec-head h2{font-size:clamp(1.7rem,3.1vw,2.45rem);line-height:1.45}
+html.v2 .stamp{font-family:var(--v2-latin);font-weight:600;letter-spacing:.22em;color:var(--v2-accent)}
+html.v2 .btn{border-radius:999px;font-family:var(--v2-sans)}
+html.v2 .btn.solid,html.v2 .btn.sea{background:var(--v2-accent);border-color:var(--v2-accent);color:#fff}
+html.v2 .btn.ghost{border-color:var(--v2-line)}
+html.v2 .hero h1{font-size:clamp(2.2rem,4.6vw,3.4rem);font-weight:900}
+/* 深色「做過活動的人」改淺色 */
+html.v2 .exp{background:var(--v2-band);color:var(--v2-ink);border-radius:var(--v2-r);margin-inline:clamp(10px,2vw,28px)}
+html.v2 .exp .sec-head p{color:var(--v2-ink2)}
+html.v2 .exp .stamp,html.v2 .exp-card .k,html.v2 .exp-nums b,html.v2 .exp-list li:before{color:var(--v2-accent)}
+html.v2 .exp-card{background:#fff;border-color:var(--v2-line)}
+html.v2 .exp-nums div{background:var(--v2-band)}
+html.v2 .exp-nums b{font-family:var(--v2-latin);font-weight:600}
+html.v2 .exp-nums span,html.v2 .exp-list li small{color:var(--v2-ink2)}
+html.v2 .exp-list li{border-top-color:var(--v2-line)}
+html.v2 .wa .c{background:#fff;border-color:var(--v2-line)}
+html.v2 .wa .k{color:var(--v2-accent);font-family:var(--v2-latin)}
+html.v2 .chips3 div,html.v2 .flow4 div{background:var(--v2-band)}
+html.v2 .chips3 .ico,html.v2 .flow4 .ico{color:var(--v2-ink)}
+html.v2 .flow4 div b{color:var(--v2-ink)}
+html.v2 .flow4 div span{color:var(--v2-ink2)}
+html.v2 .flow4 div.on{border-color:var(--v2-accent);background:var(--v2-soft)}
+html.v2 .plan,html.v2 .case,html.v2 .board,html.v2 form.req{border-radius:20px}
+html.v2 .plan .price{font-family:var(--v2-latin);font-weight:600}
+html.v2 footer{background:var(--v2-bg)}
+</style>
 </head>
 <body>
 <header class="amei-top"><div class="in">

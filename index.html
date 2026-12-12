@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="zh-TW">
+<html lang="zh-TW" class="v2" data-tone="plan">
 <head>
 <meta charset="UTF-8">
 <meta name="theme-color" content="#FAF8F3">
@@ -669,6 +669,41 @@ footer a{color:#9ED0BB}
 <link rel="icon" href="shared/amei-icon.svg" type="image/svg+xml">
 <link rel="icon" href="shared/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="shared/apple-touch-icon.png">
+<link rel="stylesheet" href="shared/amei-v2.css">
+<style id="v2-page">
+/* v2：首頁（企劃服務・墨綠） */
+html.v2{--bg:var(--v2-bg);--bg2:#fff;--band:var(--v2-band);--text:var(--v2-ink);--text-light:var(--v2-ink2);--accent:var(--v2-accent);--accent-hover:var(--v2-accent-2);--accent-soft:var(--v2-soft);--border:var(--v2-line);--serif:var(--v2-sans);--kai:var(--v2-sans);--paper:var(--v2-bg);--ink:var(--v2-ink);--muted:var(--v2-ink2);--green:var(--v2-accent);--marker:var(--v2-accent);--radius:16px;--shadow:none}
+html.v2 .container{padding:var(--v2-gap) 6%;max-width:1160px}
+html.v2 section.v2-band{margin-block:24px}
+html.v2 .hero{background:var(--v2-bg);border:0;padding:clamp(56px,8vw,110px) 6% clamp(48px,6vw,80px)}
+html.v2 .hero h1{font-size:clamp(2.2rem,4.6vw,3.4rem);margin-bottom:1.4rem}
+html.v2 .tagline{color:var(--v2-ink2);letter-spacing:.12em;font-size:.95rem}
+html.v2 .hstats{border:0;padding:1.2rem 0 1.6rem;gap:1rem 3.2rem}
+html.v2 .hstats b{font-family:var(--v2-latin);font-weight:600;color:var(--v2-accent)}
+html.v2 .svc-chips a{background:transparent;border-color:var(--v2-line)}
+html.v2 .card{border-radius:20px;border-color:var(--v2-line);box-shadow:none}
+html.v2 .card:hover{transform:none;box-shadow:none;border-color:var(--v2-accent)}
+html.v2 .btn{border-radius:999px;font-family:var(--v2-sans)}
+/* 一條龍：改成淺色 */
+html.v2 .one{background:var(--v2-band);color:var(--v2-ink)}
+html.v2 .one .lead-s{color:var(--v2-ink2)}
+html.v2 .pipe .track{background:var(--v2-line)}
+html.v2 .pipe .track i{background:var(--v2-accent)}
+html.v2 .pipe .nd .c{background:#fff;border:1.5px solid var(--v2-line)}
+html.v2 .pipe .nd .c svg{stroke:var(--v2-accent)}
+html.v2 .pipe .nd.on .c{background:var(--v2-accent);border-color:var(--v2-accent)}
+html.v2 .pipe .nd.on .c svg{stroke:#fff}
+html.v2 .pipe .nd b,html.v2 .pipe-mob b{font-family:var(--v2-sans)}
+html.v2 .pipe .nd span{color:var(--v2-ink2)}
+html.v2 .pipe-mob div{background:#fff}
+html.v2 .pipe-mob svg{stroke:var(--v2-accent)}
+/* 活動紀錄：深色改淺色 */
+html.v2 #projects{--bg:var(--v2-band);--bg2:#fff;--text:var(--v2-ink);--text-light:var(--v2-ink2);--accent:var(--v2-accent);--accent-hover:var(--v2-accent-2);--border:var(--v2-line);background:var(--v2-band);color:var(--v2-ink)}
+html.v2 #projects .card-image-wrapper{background:var(--v2-band)}
+html.v2 .rc b{display:flex;align-items:baseline;justify-content:center;gap:.1em;font-family:var(--v2-latin);font-weight:600}
+html.v2 .rc b small{font-size:.4em}
+html.v2 footer{background:var(--v2-bg);color:var(--v2-ink2);border-top:1px solid var(--v2-line)}
+</style>
 </head>
 <body>
 <header class="amei-top"><div class="in">
@@ -688,7 +723,7 @@ footer a{color:#9ED0BB}
         <li><b><span class="cnt" data-n="2">2</span><i>年</i></b>地方機關服務</li>
       </ul>
       <p class="lede">評選過得了、得標做得出、結案核銷得掉。</p>
-      <div class="hero-acts"><a class="btn" href="#contact">預約諮詢</a><a class="btn-ghost" href="#pain">看我解決哪些問題</a></div>
+      <div class="hero-acts"><a class="btn v2-btn" href="#contact">預約諮詢</a><a class="btn-ghost v2-btn-ghost" href="#pain">看我解決哪些問題</a></div>
       <div class="svc-chips"><a href="seaside/"><b>→</b>活動互動APP</a><a href="party/"><b>→</b>婚禮・尾牙互動</a><a href="web/"><b>→</b>一頁式網站</a></div>
     </div>
     <figure class="hero-shots" id="hero-shots" hidden>
@@ -699,9 +734,9 @@ footer a{color:#9ED0BB}
 </section>
 
 <main>
-<section id="pain" class="band"><div class="container">
-  <h2 class="section-title">標案最常卡在這四關</h2>
-  <p class="lead-s">AI 幾分鐘就生得出企劃書，但這四關它幫不了你。</p>
+<section id="pain" class="band v2-band"><div class="container">
+  <span class="v2-kicker">Common Issues</span><h2 class="section-title v2-h">標案最常卡在這四關</h2>
+  <p class="lead-s v2-lead">AI 幾分鐘就生得出企劃書，但這四關它幫不了你。</p>
   <div class="pz-grid">
     <article class="pz rv"><div class="pz-head"><div class="pz-pain"><i>痛點</i><s>企劃書寫得很漂亮，評選卻沒過</s></div><div class="pz-fix">逐條對照<b>評選配分</b>寫</div></div><div class="stage"><div class="fit-box" data-w="440" data-h="230"><div class="cv scn p1" id="pz1">
   <div class="rows">
@@ -735,14 +770,14 @@ footer a{color:#9ED0BB}
   <span class="tg">示意</span></div></div></div></article>
   </div>
 </div></section>
-<section class="one"><div class="container">
-  <h2 class="section-title">從調查到結案，不用換人</h2>
-  <p class="lead-s">寫企劃的人，也做網站、跑現場、拍照片。前後對得上，溝通只要一次。</p>
+<section class="one v2-band"><div class="container">
+  <span class="v2-kicker">One-stop</span><h2 class="section-title v2-h">從調查到結案，不用換人</h2>
+  <p class="lead-s v2-lead">寫企劃的人，也做網站、跑現場、拍照片。前後對得上，溝通只要一次。</p>
   <div class="fit-box pipe-box" data-w="1080" data-h="210"><div class="cv pipe" id="pipe"><div class="track"><i></i></div><div class="nd" style="left:70px"><div class="c"><svg viewBox="0 0 48 48"><circle cx="21" cy="21" r="13"/><path d="M31 31l11 11M15 21h12M21 15v12"/></svg></div><b>現況調查</b><span>走訪・訪談</span></div><div class="nd" style="left:258px"><div class="c"><svg viewBox="0 0 48 48"><path d="M12 5h17l9 9v29H12z"/><path d="M29 5v9h9M18 22h14M18 29h14M18 36h8"/></svg></div><b>企劃書</b><span>標案・補助案</span></div><div class="nd" style="left:446px"><div class="c"><svg viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="30" rx="3"/><path d="M5 17h38M19 25l-5 4 5 4M29 25l5 4-5 4"/></svg></div><b>網站・互動</b><span>報名頁・APP</span></div><div class="nd" style="left:634px"><div class="c"><svg viewBox="0 0 48 48"><path d="M24 5c-6 0-10 4.5-10 10 0 7.5 10 18 10 18s10-10.5 10-18c0-5.5-4-10-10-10z"/><circle cx="24" cy="15" r="3.5"/><path d="M8 38c4-3 8-3 12 0s8 3 12 0 8-3 8-3"/></svg></div><b>活動現場</b><span>執行・控場</span></div><div class="nd" style="left:822px"><div class="c"><svg viewBox="0 0 48 48"><path d="M6 15h9l3-5h12l3 5h9v24H6z"/><circle cx="24" cy="26" r="8"/></svg></div><b>活動攝影</b><span>成果照片</span></div><div class="nd" style="left:1010px"><div class="c"><svg viewBox="0 0 48 48"><path d="M10 6h20l8 8v28H10z"/><path d="M16 27l6 6 11-12"/></svg></div><b>結案核銷</b><span>成果報告</span></div></div></div>
   <div class="pipe-mob"><div><svg viewBox="0 0 48 48"><circle cx="21" cy="21" r="13"/><path d="M31 31l11 11M15 21h12M21 15v12"/></svg><b>現況調查</b>走訪・訪談</div><div><svg viewBox="0 0 48 48"><path d="M12 5h17l9 9v29H12z"/><path d="M29 5v9h9M18 22h14M18 29h14M18 36h8"/></svg><b>企劃書</b>標案・補助案</div><div><svg viewBox="0 0 48 48"><rect x="5" y="9" width="38" height="30" rx="3"/><path d="M5 17h38M19 25l-5 4 5 4M29 25l5 4-5 4"/></svg><b>網站・互動</b>報名頁・APP</div><div><svg viewBox="0 0 48 48"><path d="M24 5c-6 0-10 4.5-10 10 0 7.5 10 18 10 18s10-10.5 10-18c0-5.5-4-10-10-10z"/><circle cx="24" cy="15" r="3.5"/><path d="M8 38c4-3 8-3 12 0s8 3 12 0 8-3 8-3"/></svg><b>活動現場</b>執行・控場</div><div><svg viewBox="0 0 48 48"><path d="M6 15h9l3-5h12l3 5h9v24H6z"/><circle cx="24" cy="26" r="8"/></svg><b>活動攝影</b>成果照片</div><div><svg viewBox="0 0 48 48"><path d="M10 6h20l8 8v28H10z"/><path d="M16 27l6 6 11-12"/></svg><b>結案核銷</b>成果報告</div></div>
 </div></section>
 <section id="record" class="container">
-  <h2 class="section-title">實績</h2>
+  <span class="v2-kicker">Track Record</span><h2 class="section-title v2-h">實績</h2>
   <div class="rc-grid">
     <div class="card rc rv"><b><span class="cnt" data-n="50">50</span><small>+</small></b><span>份標案企劃撰寫</span><em>需求分析到經費概算整套</em></div>
     <div class="card rc rv"><b><span class="cnt" data-n="100">100</span><small>+</small></b><span>場活動實際執行</span><em>期程經費依經驗估算</em></div>
@@ -753,8 +788,8 @@ footer a{color:#9ED0BB}
     <div class="bdg rv"><svg viewBox="0 0 48 48"><circle cx="24" cy="19" r="12"/><path d="M18 19l4 4 8-8"/><path d="M16 29l-4 14 8-4 4 6 4-6 8 4-4-14"/></svg><div><b>採購專業人員基礎訓練及格</b><span style="font-size:.88rem;color:var(--text-light)">熟悉招標、決標到履約驗收</span></div></div>
   </div>
 </section>
-<section id="services" class="band"><div class="container">
-  <h2 class="section-title">服務與報價</h2>
+<section id="services" class="band v2-band"><div class="container">
+  <span class="v2-kicker">Services & Price</span><h2 class="section-title v2-h">服務與報價</h2>
   <div class="sv-grid">
     <article class="card sv rv hot"><span class="rib">主力服務</span><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5h17l9 9v29H12z"/><path d="M29 5v9h9M18 22h14M18 29h14M18 36h8"/></svg><span class="k">政府標案</span><h3>標案企劃書</h3><p>對照評選配分，交付 PDF 成果檔</p><div class="pr">NT$7,000<small>起／件</small></div><div class="pn">預算 150 萬以上：預算 1–2%</div><div class="go"><a class="p" href="#contact" onclick="selectService('政府標案企劃')">預約諮詢</a></div></article>
     <article class="card sv rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 24L24 9l18 15"/><path d="M11 21v19h26V21"/><path d="M20 40V29h8v11"/></svg><span class="k">社區發展</span><h3>社區・補助案企劃</h3><p>含現況調查，經費一筆筆對上活動</p><div class="pr">NT$5,000<small>起／件</small></div><div class="pn">依社區規模與調查範圍調整</div><div class="go"><a class="p" href="#contact" onclick="selectService('社區發展・補助案企劃')">預約諮詢</a></div></article>
@@ -763,9 +798,9 @@ footer a{color:#9ED0BB}
     <article class="card sv rv"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="9" width="38" height="30" rx="3"/><path d="M5 17h38M19 25l-5 4 5 4M29 25l5 4-5 4"/></svg><span class="k">網站製作</span><h3>一頁式網站</h3><p>先搭框架再設計，可加專屬後台</p><div class="pr">NT$8,000<small>起</small></div><div class="pn">架構健檢・提案 DEMO 各 NT$2,000</div><div class="go"><a href="web/">看介紹</a><a class="p" href="#contact" onclick="selectService('網站・互動遊戲・app')">預約諮詢</a></div></article>
   </div>
 </div></section>
-<section id="projects"><div class="container">
-  <h2 class="section-title">活動與文化紀錄</h2>
-  <p class="lead-c">寫企劃的人自己拍，知道成果報告需要哪些畫面。</p>
+<section id="projects" class="v2-band"><div class="container">
+  <span class="v2-kicker">Event Records</span><h2 class="section-title v2-h">活動與文化紀錄</h2>
+  <p class="lead-c v2-lead">寫企劃的人自己拍，知道成果報告需要哪些畫面。</p>
   <div class="ph-svc rv">
     <div class="ph-why">
       <span class="ph-k">懂核銷的活動攝影</span>
@@ -791,7 +826,7 @@ footer a{color:#9ED0BB}
 </div></section>
 
 <section><div class="container">
-  <h2 class="section-title">合作流程</h2>
+  <span class="v2-kicker">Process</span><h2 class="section-title v2-h">合作流程</h2>
   <ol class="flow2 rv" id="flow2"><span class="fill"></span>
     <li><i><svg viewBox="0 0 48 48"><path d="M7 9h34v22H22l-9 8v-8H7z"/><path d="M15 18h18M15 24h11"/></svg></i><b>留下需求</b><span>我回信約時間</span></li>
     <li><i><svg viewBox="0 0 48 48"><path d="M12 5h17l9 9v29H12z"/><path d="M29 5v9h9M18 24h12M18 31h8"/></svg></i><b>提供文件</b><span>回覆架構與報價</span></li>
@@ -800,12 +835,12 @@ footer a{color:#9ED0BB}
   </ol>
 </div></section>
 
-<section id="faq" class="band"><div class="container" style="max-width:860px">
-  <h2 class="section-title">常見問題</h2>
+<section id="faq" class="band v2-band"><div class="container" style="max-width:860px">
+  <span class="v2-kicker">FAQ</span><h2 class="section-title v2-h">常見問題</h2>
   <div class="faq-list"><details><summary>標案企劃書代寫多少錢？</summary><p>預算未滿 150 萬元（未達公告金額）的標案，企劃書 NT$7,000 起／件；預算 150 萬元以上，收取預算金額的 1–2%。內容包含架構、活動、期程、經費概算與效益，交付 PDF 成果檔。</p></details><details><summary>社區發展協會的補助計畫書可以寫嗎？</summary><p>可以。社區發展・補助案企劃 NT$5,000 起／件，含現況調查，依社區規模與調查範圍調整，經費會一筆一筆對上活動內容。</p></details><details><summary>除了企劃書，可以一起做網站或活動互動嗎？</summary><p>可以。從現況調查、企劃書、網站與活動互動 APP、活動現場執行到攝影與結案，都可以由同一人處理，不用換人重新溝通。</p></details><details><summary>服務地區在哪裡？</summary><p>活動攝影與現場服務以台南、高雄、屏東（南高屏）為主。</p></details><details><summary>可以開立收據或發票嗎？</summary><p>可以開立收據。需要發票請提前告知，另酌收 5% 營業稅。</p></details><details><summary>怎麼聯絡？</summary><p>可以加入 LINE 好友洽詢（另有優惠），或使用網頁下方的聯絡表單、Email：ameinew07149@gmail.com。</p></details></div>
 </div></section>
 <section id="contact" class="container">
-  <h2 class="section-title">聯繫與預約</h2>
+  <span class="v2-kicker">Contact</span><h2 class="section-title v2-h">聯繫與預約</h2>
   <div class="contact-layout">
     <div class="contact-info">
       <h3>關於 AMEI</h3>

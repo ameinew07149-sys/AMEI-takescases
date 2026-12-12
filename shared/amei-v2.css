@@ -1,0 +1,53 @@
+/* AMEI v2 版型：四頁共用的字型、留白、標題與色塊規則。
+   每頁在 <html> 加 class="v2" 和 data-tone="plan|party|app|web"，主色由 data-tone 決定。
+   這份放在各頁 <head> 的最後面，蓋過舊的樣式。 */
+@import url("https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap");
+
+html.v2{
+  --v2-sans:"Noto Sans TC","PingFang TC","Microsoft JhengHei",system-ui,sans-serif;
+  --v2-latin:"Montserrat","Noto Sans TC",sans-serif;
+  --v2-bg:#FBFAF7; --v2-band:#F3F1EC; --v2-card:#FFFFFF;
+  --v2-ink:#24221F; --v2-ink2:#6A665F; --v2-line:#E7E3DA;
+  --v2-r:28px; --v2-gap:clamp(96px,11vw,150px);
+  --v2-accent:#2F6B57; --v2-accent-2:#24574A; --v2-soft:rgba(47,107,87,.09);
+}
+html.v2[data-tone="plan"] {--v2-accent:#2F6B57;--v2-accent-2:#24574A;--v2-soft:rgba(47,107,87,.09)}
+html.v2[data-tone="party"]{--v2-accent:#C9566E;--v2-accent-2:#AE4359;--v2-soft:rgba(201,86,110,.09)}
+html.v2[data-tone="app"]  {--v2-accent:#2A7A8E;--v2-accent-2:#206273;--v2-soft:rgba(42,122,142,.09)}
+html.v2[data-tone="web"]  {--v2-accent:#B9801E;--v2-accent-2:#996712;--v2-soft:rgba(185,128,30,.10)}
+
+/* 字型與內文 */
+html.v2 body{font-family:var(--v2-sans);color:var(--v2-ink);background:var(--v2-bg);background-image:none;line-height:1.9;letter-spacing:.03em;-webkit-font-smoothing:antialiased}
+html.v2 h1,html.v2 h2,html.v2 h3,html.v2 h4{font-family:var(--v2-sans);font-weight:700;letter-spacing:.04em}
+html.v2 h1{font-weight:900;letter-spacing:.02em;line-height:1.35}
+html.v2 .v2-en{font-family:var(--v2-latin);font-weight:600;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--v2-accent)}
+
+/* 頂部導覽列：當頁標籤用主色 */
+html.v2 .amei-top{background:rgba(251,250,247,.92);border-bottom-color:transparent}
+html.v2 .amei-top .lg{font-family:var(--v2-sans)}
+html.v2 .amei-top .lg small{color:var(--v2-accent)}
+html.v2 .amei-top .tb{background:transparent}
+html.v2 .amei-top .tb a.on{background:var(--v2-accent);color:#fff}
+
+/* 段落標題：靠左、上方英文小標、拿掉裝飾 */
+html.v2 .v2-h{text-align:left!important;margin-left:0!important;margin-right:auto!important;max-width:24em}
+html.v2 .v2-h::before,html.v2 .v2-h::after{display:none!important;content:none!important}
+html.v2 .v2-h{font-size:clamp(1.7rem,3.1vw,2.45rem)!important;line-height:1.45!important;color:var(--v2-ink)!important;padding:0!important;width:auto!important}
+html.v2 .v2-kicker{display:block;margin:0 0 14px;font-family:var(--v2-latin);font-weight:600;font-size:.78rem;letter-spacing:.22em;text-transform:uppercase;color:var(--v2-accent)}
+html.v2 .v2-lead{text-align:left!important;margin-left:0!important;color:var(--v2-ink2)!important;max-width:36em}
+
+/* 色塊：淡色、大圓角，左右留白 */
+html.v2 .v2-band{background:var(--v2-band)!important;color:var(--v2-ink)!important;border:0!important;border-radius:var(--v2-r);margin-inline:clamp(10px,2vw,28px)}
+
+/* 按鈕：主色、圓角膠囊 */
+html.v2 .v2-btn{background:var(--v2-accent)!important;color:#fff!important;border:0!important;border-radius:999px!important;font-family:var(--v2-sans)!important;font-weight:700!important;letter-spacing:.06em!important;box-shadow:none!important}
+html.v2 .v2-btn:hover{background:var(--v2-accent-2)!important}
+html.v2 .v2-btn-ghost{background:transparent!important;color:var(--v2-ink)!important;border:1.5px solid var(--v2-line)!important;border-radius:999px!important;font-family:var(--v2-sans)!important;font-weight:700!important;box-shadow:none!important}
+html.v2 .v2-btn-ghost:hover{border-color:var(--v2-accent)!important;color:var(--v2-accent)!important}
+
+/* 卡片：白底、細框、大圓角、無陰影 */
+html.v2 .v2-card{background:var(--v2-card)!important;border:1px solid var(--v2-line)!important;border-radius:20px!important;box-shadow:none!important}
+
+@media (max-width:700px){
+  html.v2 .v2-band{border-radius:22px;margin-inline:8px}
+}

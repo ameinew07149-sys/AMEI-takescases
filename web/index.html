@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant-TW" class="v2" data-tone="web">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
@@ -455,6 +455,35 @@ footer a{color:rgba(243,238,226,.85)}
 <link rel="icon" href="../shared/amei-icon.svg" type="image/svg+xml">
 <link rel="icon" href="../shared/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
+<link rel="stylesheet" href="../shared/amei-v2.css">
+<style id="v2-page">
+/* v2：一頁式網站（琥珀）。宋體改黑體，深綠區塊改淺色 */
+html.v2{--paper:var(--v2-bg);--paper2:var(--v2-band);--ink:var(--v2-ink);--ink2:var(--v2-ink2);--line:var(--v2-line);--gold:var(--v2-accent);--serif:var(--v2-sans);--sans:var(--v2-sans)}
+html.v2 section{padding:var(--v2-gap) 0}
+html.v2 h2{font-weight:700;font-size:clamp(1.7rem,3.1vw,2.45rem);line-height:1.45}
+html.v2 .hero h1{font-weight:900;font-size:clamp(2.4rem,5.4vw,4rem);line-height:1.25}
+html.v2 .eb{font-family:var(--v2-latin);font-weight:600;letter-spacing:.22em;color:var(--v2-accent)}
+html.v2 .fw,html.v2 .ct2{background:var(--v2-band);color:var(--v2-ink);border-radius:var(--v2-r);margin-inline:clamp(10px,2vw,28px);text-align:left}
+html.v2 .fw .eb,html.v2 .ct2 .eb{color:var(--v2-accent)}
+html.v2 .fw .sub{color:var(--v2-ink2)}
+html.v2 .vs>div{background:#fff;border-color:var(--v2-line)}
+html.v2 .vs .good{border-color:var(--v2-accent)}
+html.v2 .vs .good h3 i{background:var(--v2-soft);color:var(--v2-accent)}
+html.v2 .vs .bad h3 i{background:rgba(181,64,47,.1);color:#B5402F}
+html.v2 .vs p{color:var(--v2-ink2)}
+html.v2 .qs{justify-content:flex-start}
+html.v2 .qs span{border-color:var(--v2-line);color:var(--v2-ink);background:#fff}
+html.v2 .ct2 .acts{justify-content:flex-start}
+html.v2 .ct2 .b-ghost{border-color:var(--v2-line);color:var(--v2-ink)}
+html.v2 .perk{color:var(--v2-accent);border-color:var(--v2-line)}
+html.v2 .plan.main{background:var(--v2-accent)}
+html.v2 .plan.main .tg,html.v2 .addon b{color:#fff}
+html.v2 .badge,html.v2 .plan li.hl{background:#fff;color:var(--v2-accent)}
+html.v2 .cnt{color:var(--v2-accent);font-family:var(--v2-latin);font-weight:600}
+html.v2 .tabs a.on,html.v2 .steps4 div.on,html.v2 .ctabs button.on{background:var(--v2-accent);border-color:var(--v2-accent)}
+html.v2 footer{background:var(--v2-bg);color:var(--v2-ink2);border-top:1px solid var(--v2-line)}
+html.v2 footer a{color:var(--v2-ink)}
+</style>
 </head>
 <body>
 
@@ -665,9 +694,9 @@ footer a{color:rgba(243,238,226,.85)}
   <div class="eb rv">MORE FROM AMEI</div>
   <h2 class="rv">我的其他服務</h2>
   <div class="fam">
-    <a class="rv" href="../" style="background:linear-gradient(150deg,#2a2a26,#12343B)"><i>↗</i><small>企劃服務</small><b>標案・社區企劃</b><span>50+ 份企劃、活動攝影</span></a>
-    <a class="rv" href="../party/" style="background:linear-gradient(150deg,#3a2418,#15100e)"><i>↗</i><small>婚禮・尾牙</small><b>三端連動互動套組</b><span>祝福牆・問答・燈海｜NT$3,800 起</span></a>
-    <a class="rv" href="../seaside/" style="background:linear-gradient(150deg,#3D7585,#1C3F4B)"><i>↗</i><small>市集・走讀</small><b>活動互動APP製作</b><span>集章・導覽・問答・抽獎｜NT$8,000 起</span></a>
+    <a class="rv" href="../" style="background:#2F6B57"><i>↗</i><small>企劃服務</small><b>標案・社區企劃</b><span>50+ 份企劃、活動攝影</span></a>
+    <a class="rv" href="../party/" style="background:#C9566E"><i>↗</i><small>婚禮・尾牙</small><b>三端連動互動套組</b><span>祝福牆・問答・燈海｜NT$3,800 起</span></a>
+    <a class="rv" href="../seaside/" style="background:#2A7A8E"><i>↗</i><small>市集・走讀</small><b>活動互動APP製作</b><span>集章・導覽・問答・抽獎｜NT$8,000 起</span></a>
   </div>
 </div></section>
 
