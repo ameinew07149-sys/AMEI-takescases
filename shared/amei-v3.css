@@ -1,0 +1,105 @@
+/* AMEI v3 視覺系統：真實照片＋手寫標註、企劃書索引標籤。
+   四個主色取自 img/food-farming/01.webp（梅李加工現場）。
+   每頁在 <body> 加 data-tone="plan|party|app|web" 決定主色。 */
+:root{
+  --paper:#fff; --wash:#EAF1EC; --ink:#1F2F28; --ink-2:#56665E; --rule:#CFDAD3;
+  --leaf:#2C6E4B; --plum:#A8303F; --rose:#3450B8; --straw:#E2AA3E;
+  --pen:#C62F33;                       /* 改稿用的紅筆 */
+  --sans:"Chiron GoRound TC","PingFang TC","Microsoft JhengHei",sans-serif;
+  --hand:"Iansui","LXGW WenKai TC","BiauKai",cursive;   /* 只用在標註 */
+  --pad:clamp(20px,4.2vw,64px); --tab:46px; --gap:clamp(88px,11vw,168px);
+  --tone:var(--leaf); --on-tone:#fff;
+}
+[data-tone=party]{--tone:var(--plum)}
+[data-tone=app]{--tone:var(--rose)}
+[data-tone=web]{--tone:var(--straw);--on-tone:var(--ink)}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:92px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 17px/1.9 var(--sans);overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--tone);outline-offset:3px}
+
+/* 頁首 */
+.top{position:sticky;top:0;z-index:60;background:var(--paper);display:flex;align-items:center;gap:28px;height:76px;padding:0 calc(var(--tab) + 28px) 0 var(--pad)}
+.brand{display:flex;align-items:baseline;gap:10px;margin-right:auto;font-weight:700;font-size:21px;text-decoration:none;white-space:nowrap}
+.brand small{font-weight:400;font-size:14px;color:var(--ink-2)}
+.top nav{display:flex;gap:26px}
+.top nav a{font-size:15px;text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.top nav a:hover{border-color:var(--tone)}
+
+/* 按鈕 */
+.act{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;border:0;border-radius:4px;background:var(--tone);color:var(--on-tone);font-weight:700;font-size:17px;text-decoration:none;cursor:pointer}
+.act:hover{filter:brightness(.9)}
+.act-line{background:#06C755;color:#fff}
+.act-text{font-weight:700;text-underline-offset:6px;text-decoration-thickness:2px;text-decoration-color:var(--tone)}
+.acts{display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+
+/* 索引標籤：四個服務 */
+.tabs{position:fixed;right:0;top:clamp(96px,16vh,150px);z-index:50;display:grid;gap:6px;justify-items:end}
+.tabs a{display:grid;place-items:center;width:var(--tab);padding:16px 0;border-radius:5px 0 0 5px;writing-mode:vertical-rl;font-weight:700;font-size:15px;line-height:1;letter-spacing:.12em;text-decoration:none;color:#fff;transition:width .18s}
+.tabs a:hover,.tabs a[aria-current]{width:calc(var(--tab) + 14px)}
+.tabs .t-plan{background:var(--leaf)} .tabs .t-party{background:var(--plum)}
+.tabs .t-app{background:var(--rose)} .tabs .t-web{background:var(--straw);color:var(--ink)}
+
+/* 開場：左邊一句話，右邊照片貼齊畫面右緣 */
+.open{display:grid;grid-template-columns:37fr 63fr;align-items:start}
+.open-say{padding:clamp(28px,7vh,84px) 36px 40px var(--pad)}
+.open h1{font-weight:700;font-size:clamp(2.5rem,4.65vw,5.2rem);line-height:1.32;letter-spacing:.01em}
+.open-say p{margin:26px 0 34px;max-width:25em;font-size:18px}
+.open-note{margin-top:24px;font-size:15px;color:var(--ink-2)}
+
+/* 標註照片 */
+.mark{position:relative}
+.mark img{width:100%;height:auto}
+.mark svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.mark path{fill:none;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.mark .u{stroke:rgba(20,30,26,.5);stroke-width:7}
+.mark .o{stroke:#fff;stroke-width:3.5}
+.mark b{position:absolute;padding:3px 11px 4px;background:#fff;color:var(--ink);font:400 clamp(16px,1.6vw,23px)/1.3 var(--hand);white-space:nowrap}
+.mark g,.mark b{transition:opacity .2s}
+.is-picking .mark g:not(.on),.is-picking .mark b:not(.on){opacity:.12}
+
+/* 照片下方的對照列 */
+.uses{display:grid;grid-template-columns:repeat(4,1fr);padding-right:var(--tab)}
+.uses button{display:flex;flex-direction:column;justify-content:flex-start;width:100%;height:100%;padding:16px 18px 20px;border:0;border-top:4px solid transparent;background:none;text-align:left;cursor:pointer;line-height:1.65}
+.uses strong{display:block;font-weight:700;font-size:17px}
+.uses span{display:block;margin-top:2px;font-size:14.5px;color:var(--ink-2)}
+.uses button:hover,.uses button:focus-visible,.uses button[aria-pressed=true]{border-top-color:var(--tone);background:var(--wash)}
+
+/* 段落 */
+.part{padding:var(--gap) calc(var(--tab) + 28px) 0 var(--pad)}
+.part h2,.band h2{font-weight:700;font-size:clamp(1.75rem,3.1vw,3.05rem);line-height:1.4;max-width:17em;text-wrap:balance}
+.lead{margin-top:16px;max-width:34em;color:var(--ink-2)}
+.split{display:grid;grid-template-columns:37fr 63fr}
+.split>:first-child{padding-right:36px}
+
+@media (max-width:1000px){
+  .open,.split{grid-template-columns:1fr}
+  .open-say{padding-bottom:36px}
+  .open h1{font-size:clamp(2.5rem,10.6vw,4.4rem)}
+  .split>:last-child{margin-top:36px}
+}
+@media (max-width:760px){
+  body{font-size:16.5px}
+  .top{height:auto;padding:14px var(--pad);gap:12px}
+  .top nav{display:none}
+  .act{min-height:48px}
+  .top .act{min-height:40px;padding:0 16px;font-size:15px}
+  /* 手機：索引標籤橫排在最上面 */
+  .tabs{position:static;grid-template-columns:repeat(4,1fr);gap:4px;padding:0 var(--pad)}
+  .tabs a,.tabs a:hover,.tabs a[aria-current]{width:100%;padding:11px 0;writing-mode:horizontal-tb;border-radius:5px 5px 0 0;font-size:14px;letter-spacing:0}
+  .tabs a[aria-current]{padding:16px 0 11px;margin-top:-5px}
+  .open{border-top:4px solid var(--tone)}
+  .open-say{padding-top:36px;padding-right:var(--pad)}
+  .part{padding-right:var(--pad)}
+  .uses{grid-template-columns:1fr 1fr;padding-right:0}
+  .uses button{padding:14px 14px 16px var(--pad)}
+  .uses li:nth-child(even) button{padding-left:14px}
+  .split>:first-child{padding-right:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
