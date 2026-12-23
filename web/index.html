@@ -12,717 +12,123 @@
 <meta property="og:url" content="https://ameinew07149-sys.github.io/AMEI-takescases/web/">
 <meta property="og:image" content="https://ameinew07149-sys.github.io/AMEI-takescases/web/og.png">
 <meta property="og:locale" content="zh_TW">
-<meta name="theme-color" content="#FAF8F3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
-<style>
-:root{
-  --paper:#FAF8F3;--paper2:#F2EEE5;--sheet:#fff;--ink:#1F1D1A;--ink2:#5C5850;--line:#E3DDD0;
-  --gold:#9A7B3E;--gold2:#C9A45C;--green:#1F3A33;--green2:#2F6B5A;--red:#B5402F;
-  --serif:'Noto Serif TC','Noto Serif CJK TC',serif;--sans:'Noto Sans TC','Noto Sans CJK TC',sans-serif;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{background:var(--paper);color:var(--ink);font-family:var(--sans);line-height:1.7;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-a{color:inherit;text-decoration:none}
-.wrap{max-width:1140px;margin:0 auto;padding:0 20px}
-.eb{font-size:12.5px;letter-spacing:.28em;color:var(--gold);font-weight:700}
-h2{font-family:var(--serif);font-weight:900;font-size:clamp(28px,4.4vw,46px);line-height:1.28;margin:8px 0 10px}
-.sub{color:var(--ink2);font-size:clamp(15px,1.8vw,17px)}
-section{padding:96px 0}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:999px;font-weight:700;font-size:15.5px;transition:transform .25s,box-shadow .25s}
-.btn:hover{transform:translateY(-2px)}
-.b-dark{background:var(--green);color:#F3EEE2;box-shadow:0 10px 24px rgba(31,58,51,.22)}
-.b-ghost{border:1.5px solid var(--ink)}
-.b-line{background:#06C755;color:#fff;box-shadow:0 10px 24px rgba(6,199,85,.25)}
-.rv{opacity:0;transform:translateY(26px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
-.rv.in{opacity:1;transform:none}
-
-/* ===== header with service tabs ===== */
-header{position:sticky;top:0;z-index:50;background:rgba(250,248,243,.93);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:18px;height:62px}
-.logo{font-family:var(--serif);font-weight:900;font-size:18px;white-space:nowrap}
-.tabs{display:flex;gap:4px;margin:0 auto;background:var(--paper2);padding:4px;border-radius:999px}
-.tabs a{font-size:14px;font-weight:700;color:var(--ink2);padding:7px 15px;border-radius:999px;white-space:nowrap;transition:.25s}
-.tabs a:hover{color:var(--ink)}
-.tabs a.on{background:var(--ink);color:var(--paper)}
-header .btn{padding:8px 16px;font-size:13.5px}
-@media(max-width:860px){
-  header .wrap{flex-wrap:wrap;height:auto;padding-top:10px;padding-bottom:10px;gap:8px}
-  .tabs{order:3;width:100%;overflow-x:auto;margin:0;scrollbar-width:none}
-  .tabs::-webkit-scrollbar{display:none}
-  header .btn{display:none}
-  .tabs a{padding:7px 11px;font-size:13px}
-}
-
-/* ===== hero ===== */
-.hero{padding:70px 0 90px;position:relative;overflow:hidden}
-.hero:before{content:'';position:absolute;right:-200px;top:-160px;width:640px;height:640px;border-radius:50%;background:radial-gradient(circle,rgba(201,164,92,.17),transparent 65%);pointer-events:none}
-.hgrid{display:grid;grid-template-columns:1fr 1.08fr;gap:54px;align-items:center}
-@media(max-width:900px){.hgrid{grid-template-columns:1fr;gap:40px}}
-.hero h1{font-family:var(--serif);font-weight:900;font-size:clamp(42px,6.6vw,78px);line-height:1.14;margin:14px 0 18px}
-.hero h1 em{font-style:normal;color:var(--gold);background:linear-gradient(transparent 72%,rgba(201,164,92,.3) 72%)}
-.hero .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-.chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:26px}
-.chips span{font-size:13px;font-weight:700;border:1px solid var(--line);background:var(--sheet);padding:5px 12px;border-radius:999px;color:var(--ink2)}
-.chips b{color:var(--gold)}
-
-/* browser frame */
-.br{background:var(--sheet);border-radius:14px;box-shadow:0 30px 70px rgba(40,35,25,.16),0 0 0 1px rgba(0,0,0,.04);overflow:hidden}
-.br .bar{height:32px;background:#EEEAE1;display:flex;align-items:center;gap:6px;padding:0 12px}
-.br .bar i{width:10px;height:10px;border-radius:50%;background:#D3CCBE}
-.br .bar span{flex:1;margin-left:8px;height:18px;border-radius:6px;background:#fff;font-size:10.5px;color:#9a948a;line-height:18px;padding:0 10px;overflow:hidden;white-space:nowrap}
-
-/* build demo */
-.build .vp{height:400px;position:relative;overflow:hidden}
-.build .pg{position:absolute;left:0;right:0;top:0;padding:18px;transition:transform 1.4s cubic-bezier(.5,0,.2,1)}
-.blk{position:relative;border:1.5px dashed #CFC7B6;border-radius:10px;margin-bottom:12px;transition:all .7s;background:transparent;overflow:hidden}
-.blk .lb{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:15px;color:#A39A88;letter-spacing:.06em;transition:opacity .5s}
-.blk .ct{opacity:0;transition:opacity .6s .2s}
-.b-nav{height:30px}
-.b-hero{height:150px}
-.b-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.b-row .blk{height:88px;margin:0}
-.b-price{height:74px;margin-top:12px}
-.b-cta{height:46px;width:56%;margin:12px auto 0;border-radius:999px}
-.b-more{height:110px}
-/* stage 1: content */
-.build.s1 .lb,.build.s2 .lb,.build.s3 .lb{opacity:0}
-.build.s1 .ct,.build.s2 .ct,.build.s3 .ct{opacity:1}
-/* stage 2: visual */
-.build.s2 .blk,.build.s3 .blk{border:1.5px solid transparent}
-.build.s2 .b-hero,.build.s3 .b-hero{background:linear-gradient(120deg,#EBDDC8,#F7F1E6 55%,#DCE6DD)}
-.build.s2 .b-row .blk,.build.s3 .b-row .blk{background:#fff;box-shadow:0 6px 16px rgba(40,35,25,.08)}
-.build.s2 .b-price,.build.s3 .b-price{background:var(--green);color:#F3EEE2}
-.build.s2 .b-cta,.build.s3 .b-cta{background:var(--gold2);color:var(--ink)}
-.build.s2 .b-nav,.build.s3 .b-nav{border-bottom:1px solid var(--line);border-radius:0}
-.build.s2 .b-more,.build.s3 .b-more{background:var(--paper2)}
-.build.s3 .pg{transform:translateY(-150px)}
-.build .ct{height:100%;padding:10px 14px;font-size:12px}
-.b-nav .ct{display:flex;justify-content:space-between;align-items:center;padding:0 10px;font-weight:900;font-family:var(--serif)}
-.b-nav .ct small{font-family:var(--sans);font-weight:500;color:#999;font-size:10.5px}
-.b-hero .ct{padding:18px 20px}
-.b-hero .ct b{display:block;font-family:var(--serif);font-size:24px;line-height:1.3}
-.b-hero .ct p{color:#6b6157;margin-top:6px}
-.b-row .ct b{display:block;font-size:13px}
-.b-row .ct span{color:#8a7f73;font-size:11px}
-.b-row .ct em{display:block;font-style:normal;font-family:var(--serif);font-weight:900;color:var(--gold);font-size:16px;margin-top:6px}
-.b-price .ct{display:flex;align-items:center;justify-content:space-between;padding:0 18px}
-.b-price .ct b{font-family:var(--serif);font-size:24px}
-.b-cta .ct{display:flex;align-items:center;justify-content:center;font-weight:900;font-size:14px}
-.b-more .ct{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:12px}
-.b-more .ct div{border-radius:8px}
-.steps4{display:flex;gap:6px;margin-top:16px}
-.steps4 div{flex:1;text-align:center;font-size:13px;font-weight:700;color:#A39A88;padding:9px 4px;border-radius:10px;border:1px solid var(--line);background:var(--sheet);transition:.4s}
-.steps4 div b{display:block;font-family:var(--serif);font-size:16px}
-.steps4 div.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.steps4 div.on b{color:var(--gold2)}
-.build.s3 .b-cta{animation:pulse 1.2s infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(201,164,92,.25)}}
-
-/* ===== framework ===== */
-.fw{background:var(--green);color:#F3EEE2;text-align:center}
-.fw .eb{color:var(--gold2)}
-.fw .sub{color:rgba(243,238,226,.72)}
-.vs{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:44px;text-align:left}
-@media(max-width:800px){.vs{grid-template-columns:1fr}}
-.vs>div{border-radius:20px;padding:24px;border:1px solid rgba(243,238,226,.16)}
-.vs h3{font-family:var(--serif);font-size:22px;margin-bottom:4px;display:flex;align-items:center;gap:10px}
-.vs h3 i{font-style:normal;font-size:12px;font-family:var(--sans);padding:3px 10px;border-radius:999px}
-.vs .bad h3 i{background:rgba(181,64,47,.25);color:#F1A79A}
-.vs .good{background:rgba(255,255,255,.05);border-color:rgba(201,164,92,.45)}
-.vs .good h3 i{background:rgba(201,164,92,.25);color:var(--gold2)}
-.vs p{font-size:14px;color:rgba(243,238,226,.65)}
-.mini{margin-top:18px;height:220px;border-radius:12px;background:#F7F4EC;position:relative;overflow:hidden}
-.mini .m{position:absolute;left:14px;right:14px;border-radius:7px;transition:all 1s cubic-bezier(.5,0,.2,1);display:flex;align-items:center;padding:0 10px;font-size:11.5px;font-weight:700;color:#5c5850}
-/* bad: template boxes, content overflows */
-.bad .m{background:#E4DFD3}
-.bad .m.x{background:#F3D3CC;color:var(--red)}
-.bad .m.x:after{content:'✕';margin-left:auto;font-weight:900}
-.good .m{background:#E9E2D2}
-.good .m.k{background:var(--green2);color:#fff}
-.good .m.g{background:var(--gold2);color:var(--ink);justify-content:center}
-.qs{display:flex;justify-content:center;gap:10px;margin-top:30px;flex-wrap:wrap}
-.qs span{font-family:var(--serif);font-weight:700;font-size:17px;padding:8px 18px;border-radius:999px;border:1px solid rgba(201,164,92,.5);color:var(--gold2)}
-
-/* ===== cases ===== */
-.ctabs{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 18px}
-.ctabs button{font:inherit;font-weight:700;font-size:14.5px;border:1px solid var(--line);background:var(--sheet);padding:9px 18px;border-radius:999px;cursor:pointer;color:var(--ink2);transition:.25s}
-.ctabs button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-.cgrid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:30px;align-items:start}
-@media(max-width:900px){.cgrid{grid-template-columns:1fr}}
-.cmpbox{position:relative;border-radius:0 0 14px 14px;overflow:hidden;user-select:none;touch-action:pan-y;cursor:ew-resize;background:#fff}
-.cmpbox .scale{position:absolute;left:0;top:0;width:800px;height:480px;transform-origin:0 0}
-.cmpbox .lay{position:absolute;inset:0;overflow:hidden}
-.cmpbox .after{clip-path:inset(0 0 0 50%)}
-.handle{position:absolute;top:0;bottom:0;width:3px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.08);left:50%;transform:translateX(-50%);z-index:4;pointer-events:none}
-.handle:after{content:'⇆';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;border-radius:50%;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center;font-weight:900;color:var(--ink)}
-.tagx{position:absolute;bottom:12px;z-index:5;font-size:12px;font-weight:900;padding:4px 12px;border-radius:999px;pointer-events:none}
-.tagx.l{left:12px;background:rgba(181,64,47,.92);color:#fff}
-.tagx.r{right:12px;background:rgba(31,58,51,.92);color:#fff}
-.hint{font-size:13px;color:var(--ink2);margin-top:10px}
-.focus{background:var(--green);color:#F3EEE2;border-radius:16px;padding:18px 20px;margin-bottom:6px}
-.focus small{font-size:12px;letter-spacing:.15em;color:var(--gold2);font-weight:700}
-.focus b{display:block;font-family:var(--serif);font-size:23px;line-height:1.35;margin:4px 0 6px}
-.focus p{font-size:13.5px;color:rgba(243,238,226,.75);line-height:1.6}
-.chg{list-style:none}
-.chg li{display:grid;grid-template-columns:34px 1fr;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);opacity:0;transform:translateX(10px);transition:.5s}
-.chg li.in{opacity:1;transform:none}
-.chg i{width:30px;height:30px;border-radius:50%;background:var(--green2);color:#fff;font-style:normal;font-weight:900;font-size:13px;display:flex;align-items:center;justify-content:center}
-.chg s{display:block;color:#a69f93;font-size:13.5px;text-decoration-color:rgba(181,64,47,.6)}
-.chg b{font-size:16px}
-/* mock page shared */
-.mk{width:800px;height:480px;font-family:var(--sans);overflow:hidden;position:relative}
-.mk .ser{font-family:var(--serif)}
-
-/* ===== motion demos ===== */
-.mgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:40px}
-@media(max-width:960px){.mgrid{grid-template-columns:repeat(2,1fr)}}
-@media(max-width:520px){.mgrid{grid-template-columns:1fr}}
-.mc{background:var(--sheet);border:1px solid var(--line);border-radius:18px;overflow:hidden}
-.mc .stage{height:190px;background:var(--paper2);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center}
-.mc .tx{padding:14px 16px 16px}
-.mc b{font-family:var(--serif);font-size:18px;display:block}
-.mc .tx span{font-size:13.5px;color:var(--ink2)}
-.cnt{font-family:var(--serif);font-weight:900;font-size:58px;color:var(--green);line-height:1}
-.cnt small{font-size:20px;color:var(--gold)}
-.cntl{font-size:12px;color:var(--ink2);text-align:center;margin-top:6px}
-.rows{width:78%}
-.rows div{height:30px;border-radius:8px;background:#fff;margin-bottom:9px;box-shadow:0 4px 10px rgba(0,0,0,.05);opacity:0;animation:rin 4s infinite;display:flex;align-items:center;padding:0 10px;gap:8px;font-size:11.5px;font-weight:700;color:#6b6157}
-.rows div i{width:14px;height:14px;border-radius:4px;background:var(--gold2)}
-.rows div:nth-child(2){animation-delay:.35s}.rows div:nth-child(3){animation-delay:.7s}
-@keyframes rin{0%{opacity:0;transform:translateY(16px)}15%,80%{opacity:1;transform:none}100%{opacity:0}}
-.sw{background:#fff;border-radius:14px;padding:12px;width:80%;box-shadow:0 6px 16px rgba(0,0,0,.06)}
-.sw .t{display:flex;background:var(--paper2);border-radius:999px;padding:3px;position:relative;font-size:12px;font-weight:700}
-.sw .t span{flex:1;text-align:center;padding:5px;position:relative;z-index:1;transition:color .3s}
-.sw .t:before{content:'';position:absolute;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);background:var(--ink);border-radius:999px;transition:transform .4s}
-.sw.b .t:before{transform:translateX(100%)}
-.sw .t span.on{color:#fff}
-.sw .pr{display:flex;justify-content:space-between;align-items:baseline;margin-top:12px;font-size:12px;color:#6b6157}
-.sw .pr b{font-family:var(--serif);font-size:24px;color:var(--gold);transition:opacity .3s}
-.ph{width:110px;height:170px;border-radius:18px;background:#1b1b18;padding:5px;position:relative}
-.ph .s{width:100%;height:100%;border-radius:14px;background:#fff;overflow:hidden;position:relative}
-.ph .sc{animation:scr 5s ease-in-out infinite;padding:8px}
-.ph .sc div{height:30px;border-radius:5px;background:var(--paper2);margin-bottom:6px}
-.ph .sc div:first-child{height:50px;background:linear-gradient(120deg,#EBDDC8,#DCE6DD)}
-@keyframes scr{0%,15%{transform:none}50%,65%{transform:translateY(-120px)}100%{transform:none}}
-.ph .stk{position:absolute;left:8px;right:8px;bottom:8px;height:20px;border-radius:10px;background:var(--green);color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center}
-
-.adm{display:grid;grid-template-columns:1.25fr 1fr;gap:28px;align-items:center;margin-top:40px}
-@media(max-width:860px){.adm{grid-template-columns:1fr}}
-.panel{display:grid;grid-template-columns:120px 1fr;min-height:330px}
-.panel .side{background:#1F2B28;color:rgba(243,238,226,.7);padding:16px 12px;font-size:12px}
-.panel .side b{display:block;color:#F3EEE2;font-family:var(--serif);font-size:15px;margin-bottom:14px}
-.panel .side div{padding:7px 10px;border-radius:8px;margin-bottom:4px}
-.panel .side div.on{background:rgba(201,164,92,.22);color:var(--gold2);font-weight:700}
-.panel .main{padding:18px 20px;background:#FBFAF7}
-.panel h4{font-size:15px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
-.panel h4 span{font-size:11px;font-weight:500;color:#999}
-.fld{margin-bottom:12px}
-.fld label{display:block;font-size:11.5px;color:#888;font-weight:700;margin-bottom:4px}
-.fld .in{background:#fff;border:1.5px solid #E2DCCF;border-radius:9px;padding:8px 11px;font-size:14px;min-height:38px;transition:border-color .3s,box-shadow .3s}
-.fld .in.typing{border-color:var(--gold2);box-shadow:0 0 0 3px rgba(201,164,92,.2)}
-.fld .in .cur{display:inline-block;width:1.5px;height:15px;background:var(--ink);vertical-align:-2px;margin-left:1px;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-.tg2{display:flex;align-items:center;gap:10px;font-size:13.5px}
-.tg2 i{width:38px;height:22px;border-radius:99px;background:#D8D2C5;position:relative;transition:.3s}
-.tg2 i:after{content:'';position:absolute;left:3px;top:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:.3s}
-.tg2.on i{background:var(--green2)}.tg2.on i:after{transform:translateX(16px)}
-.save{margin-top:6px;display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;font-weight:700;font-size:13.5px;padding:9px 18px;border-radius:9px;transition:transform .15s}
-.save.press{transform:scale(.94)}
-.saved{font-size:12px;color:var(--green2);font-weight:700;margin-left:10px;opacity:0;transition:.3s}
-.saved.on{opacity:1}
-.pv{width:250px;margin:0 auto;border-radius:34px;background:#151513;padding:9px;box-shadow:0 30px 60px rgba(40,35,25,.2)}
-.pv .s{height:430px;border-radius:26px;overflow:hidden;background:#FBF7F0;position:relative}
-.pv .hd2{padding:18px 16px 14px;background:linear-gradient(180deg,#EBDDC8,#FBF7F0)}
-.pv .hd2 small{font-size:9.5px;letter-spacing:.2em;color:#9A6B3E;font-weight:700}
-.pv .hd2 b{display:block;font-family:var(--serif);font-size:19px;line-height:1.3;margin:4px 0}
-.pv .note{margin:0 14px;border-radius:10px;padding:8px 10px;font-size:11.5px;font-weight:700;background:#fff;border:1px solid #EADFCF;transition:background .4s}
-.pv .cd{margin:8px 14px 0;background:#fff;border:1px solid #EADFCF;border-radius:12px;padding:10px 12px;display:flex;justify-content:space-between;align-items:center;font-size:12px}
-.pv .cd em{font-style:normal;font-family:var(--serif);font-weight:900;color:#9A6B3E;font-size:16px;transition:background .4s;border-radius:6px;padding:0 4px}
-.pv .full{display:none;font-size:10px;font-weight:900;background:#B5402F;color:#fff;border-radius:99px;padding:2px 8px;margin-left:6px}
-.pv .full.on{display:inline-block}
-.flash{background:rgba(201,164,92,.35)!important}
-.pv .bt{position:absolute;left:12px;right:12px;bottom:12px;background:#2b2723;color:#fff;text-align:center;border-radius:14px;padding:10px;font-size:12.5px;font-weight:700}
-.adm-pts{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-.adm-pts span{font-size:13.5px;font-weight:700;padding:7px 14px;border-radius:999px;background:var(--sheet);border:1px solid var(--line)}
-
-/* ===== site types ===== */
-.types{background:var(--paper2)}
-.tgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:40px}
-@media(max-width:860px){.tgrid{grid-template-columns:1fr}}
-.tcard{background:var(--sheet);border:1px solid var(--line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column}
-.tcard .vis{background:#EDE8DE;padding:18px 18px 0}
-.tcard .vis .br{border-radius:12px 12px 0 0;box-shadow:0 -1px 0 rgba(0,0,0,.04),0 18px 40px rgba(40,35,25,.14)}
-.tbox{position:relative;overflow:hidden}
-.tbox>.tv{position:absolute;left:0;top:0;width:480px;height:270px;transform-origin:0 0;overflow:hidden;font-family:var(--sans)}
-.tcard .tx{padding:20px 22px 22px}
-.tcard .no{font-family:var(--serif);color:var(--gold);font-weight:900;font-size:14px}
-.tcard h3{font-family:var(--serif);font-size:23px;margin:2px 0 4px}
-.tcard .fit{font-size:13.5px;color:var(--ink2)}
-.tcard .fit b{color:var(--ink)}
-.tcard ul{list-style:none;display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.tcard li{font-size:12.5px;font-weight:700;padding:5px 11px;border-radius:999px;background:var(--paper2)}
-.tcard .warn{margin-top:12px;font-size:12.5px;background:rgba(181,64,47,.08);color:#8a3426;border-radius:10px;padding:9px 12px;line-height:1.55}
-.tcard .warn b{display:block}
-/* T1 showcase */
-.t1{background:#0E0E10;color:#F2EEE6}
-.t1 .glow{position:absolute;inset:0;background:radial-gradient(70% 80% at 75% 30%,rgba(214,92,52,.5),transparent 60%),radial-gradient(60% 60% at 15% 85%,rgba(60,90,120,.4),transparent 60%)}
-.t1 .nv{position:absolute;left:22px;right:22px;top:16px;display:flex;justify-content:space-between;font-size:10px;letter-spacing:.3em}
-.t1 h5{position:absolute;left:22px;top:50px;font-family:var(--serif);font-size:30px;line-height:1.1;font-weight:900}
-.t1 .grid{position:absolute;left:22px;right:22px;bottom:18px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
-.t1 .grid div{height:62px;border-radius:6px;opacity:.55;transition:all .5s;position:relative}
-.t1 .grid div.on{opacity:1;transform:translateY(-6px);box-shadow:0 10px 20px rgba(0,0,0,.4)}
-.t1 .grid div span{position:absolute;left:6px;bottom:4px;font-size:9px;opacity:0;transition:.4s}
-.t1 .grid div.on span{opacity:1}
-/* T2 event */
-.t2{background:#F5F8F2;color:#24302A}
-.t2 .hd{height:92px;background:linear-gradient(120deg,#7FA77F,#C9DDB0);position:relative;padding:14px 18px;color:#fff}
-.t2 .hd b{font-family:var(--serif);font-size:22px;display:block}
-.t2 .hd small{font-size:10px;letter-spacing:.2em}
-.t2 .cd{position:absolute;right:16px;top:18px;background:#fff;color:#2F5D3A;border-radius:10px;padding:6px 10px;text-align:center;font-size:9px}
-.t2 .cd b{display:block;font-family:var(--serif);font-size:20px;color:#2F5D3A}
-.t2 .tl{position:absolute;left:18px;right:18px;top:110px;height:3px;background:#D6E2CF}
-.t2 .tl i{position:absolute;top:-4px;width:11px;height:11px;border-radius:50%;background:#2F5D3A;transition:left 1s ease}
-.t2 .st{position:absolute;top:126px;width:105px;font-size:10.5px;text-align:center}
-.t2 .st b{display:block;font-size:12px}
-.t2 .st.on b{color:#C0573A}
-.t2 .phs{position:absolute;left:18px;right:18px;bottom:16px;height:62px;overflow:hidden;border-radius:10px}
-.t2 .phs .rail{display:flex;gap:8px;transition:transform .8s ease}
-.t2 .phs .rail div{flex:0 0 140px;height:62px;border-radius:10px}
-/* T3 registration + payment */
-.t3{background:#FFF9F1;color:#2b2723}
-.t3 .lf{position:absolute;left:18px;top:18px;width:200px}
-.t3 .lf b{font-family:var(--serif);font-size:19px;display:block;line-height:1.25}
-.t3 .lf .meta{font-size:10.5px;color:#8a7f73;margin:6px 0 12px}
-.t3 .seat{background:#2b2723;color:#fff;border-radius:12px;padding:10px 12px}
-.t3 .seat small{font-size:10px;opacity:.7}
-.t3 .seat div{font-family:var(--serif);font-size:28px;color:#F0A35E;line-height:1.1}
-.t3 .seat .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.2);margin-top:6px;overflow:hidden}
-.t3 .seat .bar i{display:block;height:100%;background:#F0A35E;transition:width .6s}
-.t3 .rt{position:absolute;right:18px;top:18px;width:222px;height:234px;background:#fff;border-radius:14px;box-shadow:0 8px 20px rgba(120,70,30,.12);padding:14px;overflow:hidden}
-.t3 .steps{display:flex;gap:4px;margin-bottom:12px}
-.t3 .steps i{flex:1;height:4px;border-radius:2px;background:#EADFCF;transition:.3s}
-.t3 .steps i.on{background:#D3542F}
-.t3 .pane{position:absolute;left:14px;right:14px;top:34px;transition:all .45s;opacity:0;transform:translateX(30px)}
-.t3 .pane.on{opacity:1;transform:none}
-.t3 .f{border:1.5px solid #EADFCF;border-radius:8px;height:30px;margin-bottom:8px;font-size:11px;display:flex;align-items:center;padding:0 9px;color:#8a7f73}
-.t3 .pay{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:8px}
-.t3 .pay div{border:1.5px solid #EADFCF;border-radius:8px;padding:8px 4px;text-align:center;font-size:10.5px;font-weight:700}
-.t3 .pay div.on{border-color:#D3542F;background:#FBE9E4}
-.t3 .btn3{background:#D3542F;color:#fff;border-radius:9px;text-align:center;padding:9px;font-size:12px;font-weight:700}
-.t3 .ok{text-align:center;padding-top:20px}
-.t3 .ok .c{width:56px;height:56px;border-radius:50%;background:#2F6B5A;margin:0 auto 10px;display:flex;align-items:center;justify-content:center}
-.t3 .ok .c svg{width:28px;height:28px;stroke:#fff;stroke-width:3;fill:none}
-.t3 .ok b{font-family:var(--serif);font-size:16px}
-.t3 .ok p{font-size:10.5px;color:#8a7f73;margin-top:4px}
-/* T4 interactive learning */
-.t4{background:linear-gradient(180deg,#E8EFE4,#F6F1E4);color:#2b2723}
-.t4 .scene{position:absolute;left:0;right:0;bottom:0;height:92px;background:linear-gradient(180deg,#B9CFA8,#8DB07C)}
-.t4 .tree{position:absolute;bottom:70px;width:56px;height:56px;border-radius:50%;background:#5E8C55}
-.t4 .tree::after{content:'';position:absolute;left:24px;top:48px;width:8px;height:26px;background:#7A5A3A}
-.t4 .hut{position:absolute;left:300px;bottom:62px;width:90px;height:52px;background:#C9A271}
-.t4 .hut::before{content:'';position:absolute;left:-12px;top:-30px;border-left:57px solid transparent;border-right:57px solid transparent;border-bottom:32px solid #8a5a3a}
-.t4 .who{position:absolute;bottom:58px;width:30px;height:46px;transition:left 1.2s ease}
-.t4 .who .hd2{width:22px;height:22px;border-radius:50%;background:#F2C9A0;margin:0 auto}
-.t4 .who .bd{width:30px;height:24px;border-radius:12px 12px 4px 4px;background:#D3542F;margin-top:-2px}
-.t4 .bub{position:absolute;left:18px;right:18px;top:16px;background:#fff;border-radius:14px;padding:12px 14px;box-shadow:0 6px 16px rgba(0,0,0,.08);font-size:12px;line-height:1.55}
-.t4 .bub b{font-family:var(--serif);font-size:14px;display:block;margin-bottom:4px}
-.t4 .ch{display:flex;gap:6px;margin-top:8px}
-.t4 .ch span{flex:1;text-align:center;border:1.5px solid #D9CFBD;border-radius:8px;padding:5px;font-size:11px;font-weight:700;transition:.3s}
-.t4 .ch span.ok{background:#2F6B5A;border-color:#2F6B5A;color:#fff}
-.t4 .ch span.no{opacity:.4}
-.t4 .stars{position:absolute;right:18px;bottom:12px;display:flex;gap:3px}
-.t4 .stars svg{width:18px;height:18px;fill:#D9CFBD;transition:fill .3s}
-.t4 .stars svg.on{fill:#E4A04A}
-/* real works */
-.wk{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:40px}
-@media(max-width:800px){.wk{grid-template-columns:1fr}}
-.wk a{display:block;background:var(--sheet);border:1px solid var(--line);border-radius:20px;overflow:hidden;transition:transform .35s,box-shadow .35s}
-.wk a:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(40,35,25,.1)}
-.wk .im{height:220px;background:#EDE8DE;display:flex;align-items:center;justify-content:center;overflow:hidden}
-.wk .im img{width:100%;height:100%;object-fit:contain;padding:14px}
-.wk .bd{padding:18px 20px 20px}
-.wk small{font-size:12px;letter-spacing:.12em;color:var(--gold);font-weight:700}
-.wk b{display:block;font-family:var(--serif);font-size:20px;margin:2px 0}
-.wk span{font-size:13.5px;color:var(--ink2)}
-.wk em{display:inline-block;margin-top:8px;font-style:normal;font-size:12px;font-weight:700;background:var(--paper2);border-radius:999px;padding:3px 10px}
-
-/* T4 interactive map */
-.t4m{background:#EAF0E2;color:#2b2723}
-.t4m .mapbg{position:absolute;inset:0;width:100%;height:100%}
-.t4m .prog{position:absolute;left:12px;top:10px;background:#fff;border-radius:10px;padding:5px 10px;font-size:11px;box-shadow:0 3px 10px rgba(0,0,0,.08);display:flex;gap:8px;align-items:center}
-.t4m .st4{display:flex;gap:2px}.t4m .st4 svg{width:13px;height:13px;fill:#D9CFBD;transition:fill .3s}.t4m .st4 svg.on{fill:#E4A04A}
-.t4m .pin{position:absolute;transform:translate(-50%,-100%);border:0;background:none;padding:0;cursor:pointer;font:inherit;display:flex;flex-direction:column;align-items:center}
-.t4m .pin i{width:26px;height:26px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:#D3542F;box-shadow:0 4px 8px rgba(0,0,0,.2);display:block;position:relative;transition:background .3s}
-.t4m .pin i::after{content:'';position:absolute;left:8px;top:8px;width:10px;height:10px;border-radius:50%;background:#fff}
-.t4m .pin::before{content:'';position:absolute;bottom:-6px;width:30px;height:10px;border-radius:50%;background:rgba(211,84,47,.3);animation:pls 1.8s infinite}
-@keyframes pls{0%{transform:scale(.5);opacity:1}100%{transform:scale(1.6);opacity:0}}
-.t4m .pin span{order:-1;font-size:10.5px;font-weight:700;background:#fff;border-radius:6px;padding:1px 6px;margin-bottom:4px;box-shadow:0 2px 6px rgba(0,0,0,.08);white-space:nowrap}
-.t4m .pin.done i{background:#2F6B5A}.t4m .pin.done::before{display:none}
-.t4m .pin.cur i{transform:rotate(-45deg) scale(1.2)}
-.t4m .info{position:absolute;right:12px;top:12px;bottom:12px;width:178px;background:#fff;border-radius:14px;box-shadow:0 10px 24px rgba(0,0,0,.14);padding:12px;transform:translateX(220px);transition:transform .45s cubic-bezier(.3,1.2,.5,1)}
-.t4m .info.on{transform:none}
-.t4m .info .ic{width:44px;height:44px;border-radius:12px;background:#F6EFE2;display:flex;align-items:center;justify-content:center;animation:bob 1.6s ease-in-out infinite}
-.t4m .info .ic svg{width:30px;height:30px;fill:none;stroke:#8a5a3a;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-@keyframes bob{50%{transform:translateY(-3px) rotate(-3deg)}}
-.t4m .info b{display:block;font-family:var(--serif);font-size:15px;margin-top:6px}
-.t4m .info p{font-size:10.5px;line-height:1.55;color:#5c5850;margin-top:3px}
-.t4m .qz{margin-top:8px;border-top:1px dashed #E3DDD0;padding-top:7px}
-.t4m .qz small{font-size:10px;font-weight:700;display:block;margin-bottom:5px}
-.t4m .op{display:flex;gap:5px}
-.t4m .op button{flex:1;border:1.5px solid #D9CFBD;background:#fff;border-radius:7px;padding:5px 2px;font:inherit;font-size:10.5px;font-weight:700;cursor:pointer;transition:.25s}
-.t4m .op button.ok{background:#2F6B5A;border-color:#2F6B5A;color:#fff}
-.t4m .op button.ng{background:#FBE9E4;border-color:#D3542F;color:#B03A2E;animation:shk .3s}
-@keyframes shk{25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
-.t4m .stp{position:absolute;right:12px;bottom:10px;border:2px solid #B03A2E;color:#B03A2E;font-weight:900;font-size:11px;padding:1px 8px;border-radius:6px;transform:rotate(-8deg) scale(1.6);opacity:0;transition:all .3s cubic-bezier(.3,1.6,.5,1)}
-.t4m .stp.on{opacity:1;transform:rotate(-8deg) scale(1)}
-.t4m .hint4{position:absolute;left:12px;bottom:10px;font-size:10.5px;font-weight:700;color:#2F6B5A;background:rgba(255,255,255,.85);border-radius:6px;padding:2px 8px;transition:opacity .3s}
-.wk em.dz{background:rgba(201,164,92,.18);color:#7a5f2c}
-.faq3 details{border-bottom:1px solid var(--line);padding:18px 0}
-.faq3 summary{cursor:pointer;font-family:var(--serif);font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
-.faq3 summary::-webkit-details-marker{display:none}
-.faq3 summary::after{content:'+';color:var(--gold);font-size:24px;line-height:1;transition:transform .3s}
-.faq3 details[open] summary::after{transform:rotate(45deg)}
-.faq3 p{margin-top:8px;color:var(--ink2);font-size:15.5px}
-/* ===== pain ===== */
-.pain{margin-top:40px;display:grid;gap:12px}
-.pr2{display:grid;grid-template-columns:1fr 46px 1fr;align-items:center;gap:10px;background:var(--sheet);border:1px solid var(--line);border-radius:16px;padding:18px 22px}
-.pr2 .a{color:var(--ink2);font-size:15.5px;position:relative;width:max-content;max-width:100%}
-.pr2 .a:after{content:'';position:absolute;left:0;top:52%;height:2px;background:rgba(181,64,47,.7);width:0;transition:width .7s .3s}
-.pr2.in .a:after{width:100%}
-.pr2 .ar{text-align:center;color:var(--gold);font-weight:900;font-size:20px}
-.pr2 .b{font-family:var(--serif);font-weight:900;font-size:17.5px;color:var(--green)}
-@media(max-width:640px){.pr2{grid-template-columns:1fr;gap:4px}.pr2 .ar{text-align:left;transform:rotate(90deg);width:20px}}
-
-/* ===== price ===== */
-.price{background:var(--paper2)}
-.plans{display:grid;grid-template-columns:1fr 1fr 1.25fr;gap:18px;margin-top:40px}
-.plan.demo{border:2px dashed var(--gold2)}
-@media(max-width:1080px) and (min-width:801px){.plans{grid-template-columns:1fr 1fr}.plan.main{grid-column:1/-1}}
-.plan.demo .tg{color:#8a5a1c}
-@media(max-width:800px){.plans{grid-template-columns:1fr}}
-.plan{background:var(--sheet);border:1px solid var(--line);border-radius:22px;padding:30px 28px;position:relative}
-.plan.main{background:var(--green);color:#F3EEE2;border:0}
-.plan .tg{font-size:12.5px;font-weight:700;letter-spacing:.15em;color:var(--gold)}
-.plan.main .tg{color:var(--gold2)}
-.plan h3{font-family:var(--serif);font-size:25px;margin-top:4px}
-.plan .p{font-family:var(--serif);font-weight:900;font-size:46px;line-height:1.1;margin:10px 0 4px}
-.plan .p small{font-size:18px;margin:0 3px}
-.plan .nt{font-size:13.5px;opacity:.72}
-.plan ul{list-style:none;margin-top:18px;display:flex;flex-wrap:wrap;gap:8px}
-.plan li{font-size:13.5px;font-weight:700;padding:6px 12px;border-radius:999px;background:var(--paper2)}
-.plan.main li{background:rgba(255,255,255,.1)}
-.plan li.hl{background:var(--gold2);color:var(--ink)}
-.addon{margin-top:18px;border-top:1px dashed rgba(243,238,226,.25);padding-top:14px}
-.addon b{display:block;font-family:var(--serif);font-size:17px;color:var(--gold2)}
-.addon span{font-size:13px;opacity:.8}
-.badge{position:absolute;top:-13px;right:24px;background:var(--gold2);color:var(--ink);font-weight:900;font-size:12.5px;padding:4px 13px;border-radius:999px}
-.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
-@media(max-width:700px){.flow{grid-template-columns:repeat(2,1fr)}}
-.flow div{background:var(--sheet);border:1px solid var(--line);border-radius:14px;padding:14px 16px;font-size:13px;color:var(--ink2)}
-.flow b{display:block;font-family:var(--serif);font-size:16px;color:var(--ink)}
-.flow b i{font-style:normal;color:var(--gold);margin-right:6px}
-.foot-note{font-size:13px;color:var(--ink2);margin-top:14px}
-.foot-note b{color:var(--gold)}
-
-/* ===== family ===== */
-.fam{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:38px}
-@media(max-width:800px){.fam{grid-template-columns:1fr}}
-.fam a{border-radius:20px;overflow:hidden;position:relative;min-height:190px;padding:22px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;transition:transform .35s,box-shadow .35s}
-.fam a:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(0,0,0,.15)}
-.fam small{font-size:12px;letter-spacing:.2em;opacity:.75;font-weight:700}
-.fam b{font-family:var(--serif);font-size:22px;margin:4px 0 2px}
-.fam span{font-size:13.5px;opacity:.85}
-.fam i{position:absolute;right:20px;top:18px;font-style:normal;font-size:20px}
-
-/* ===== contact ===== */
-.ct2{background:var(--green);color:#F3EEE2;text-align:center}
-.ct2 .eb{color:var(--gold2)}
-.ct2 .acts{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:28px}
-.ct2 .b-ghost{border-color:rgba(243,238,226,.5)}
-.perk{display:inline-block;margin-top:18px;font-size:13.5px;color:var(--gold2);border:1px solid rgba(201,164,92,.45);border-radius:999px;padding:5px 15px}
-footer{background:#172c26;color:rgba(243,238,226,.55);font-size:13px;padding:22px 0;text-align:center}
-footer a{color:rgba(243,238,226,.85)}
-.line-fab{position:fixed;right:16px;bottom:16px;z-index:40;display:none}
-@media(max-width:700px){.line-fab{display:inline-flex}section{padding:76px 0}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv,.chg li{opacity:1!important;transform:none!important}}
-</style>
-<link rel="stylesheet" href="../shared/amei-nav.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Service", "name": "一頁式網站製作", "serviceType": "網頁設計", "url": "https://ameinew07149-sys.github.io/AMEI-takescases/web/", "provider": {"@type": "ProfessionalService", "@id": "https://ameinew07149-sys.github.io/AMEI-takescases/#amei", "name": "AMEI 阿梅｜活動企劃", "url": "https://ameinew07149-sys.github.io/AMEI-takescases/"}, "areaServed": [{"@type": "City", "name": "高雄市"}, {"@type": "City", "name": "台南市"}, {"@type": "City", "name": "屏東縣"}], "description": "企劃出身的一頁式網站：先搭框架再設計，資訊展示、活動動態、短期報名、互動教學四種類型。", "offers": [{"@type": "Offer", "name": "架構健檢", "priceCurrency": "TWD", "price": "2000", "description": "下單製作全額折抵"}, {"@type": "Offer", "name": "提案用 DEMO", "priceCurrency": "TWD", "price": "2000", "description": "得標後全額折抵製作費"}, {"@type": "Offer", "name": "一頁式網站", "priceCurrency": "TWD", "price": "8000", "description": "起"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "一頁式網站製作多少錢？", "acceptedAnswer": {"@type": "Answer", "text": "NT$8,000 起，依區塊數量與功能報價。包含架構健檢、框架與文案順序、基本視覺設計、捲動動態、手機優先設計，以及風格與整體佈局修改 3 次。"}}, {"@type": "Question", "name": "什麼是架構健檢？", "acceptedAnswer": {"@type": "Answer", "text": "NT$2,000，標出現有網頁讓人看不懂、會卻步的地方，提供區塊順序建議並挑出可以放大的特點，含 30 分鐘線上說明。下單製作可全額折抵。"}}, {"@type": "Question", "name": "投標或申請補助需要網站 Demo 怎麼辦？", "acceptedAnswer": {"@type": "Answer", "text": "提案用 DEMO NT$2,000：首屏加 2 個重點區塊，套入計畫名稱與主色，附書審用 QR code 與截圖，連結保留至評選結束，得標後全額折抵製作費。"}}, {"@type": "Question", "name": "上線後可以自己改內容嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以加購專屬編輯後台，登入後就能改文字、價格、公告與照片，依可編輯欄位另行報價。"}}, {"@type": "Question", "name": "可以串接金流線上收費嗎？", "acceptedAnswer": {"@type": "Answer", "text": "可以評估。金流平台的申請審核、交易手續費、退款流程與後台維護都要算進成本；報名量不大時，表單加轉帳對帳可能更划算，會先評估再報價。"}}, {"@type": "Question", "name": "修改 3 次怎麼算？", "acceptedAnswer": {"@type": "Answer", "text": "針對整體風格與佈局的調整，每一輪彙整後算 1 次；錯字、文字替換等小修正不計入次數。"}}]}</script>
 <link rel="icon" href="../shared/amei-icon.svg" type="image/svg+xml">
 <link rel="icon" href="../shared/favicon-48.png" sizes="48x48" type="image/png">
 <link rel="apple-touch-icon" href="../shared/apple-touch-icon.png">
+<meta name="theme-color" content="#FBEFD0">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+Hei+HK:wght@400;500;700&family=Noto+Serif+TC:wght@900&family=Noto+Sans+TC:wght@400;700;900&display=swap">
+<link rel="stylesheet" href="../shared/amei-v6.css">
 </head>
-<body>
-
-<header class="amei-top"><div class="in">
-  <a class="lg" href="../">AMEI 阿梅<small>活動企劃</small></a>
-  <nav class="tb" aria-label="AMEI 服務"><a href="../">企劃服務</a><a href="../party/">婚禮・尾牙</a><a href="../seaside/">活動互動<span class="d">APP</span></a><a href="../web/" class="on" aria-current="page">一頁式網站</a></nav>
-  <a class="ln" href="https://lin.ee/y8NnuAy" target="_blank" rel="noopener">LINE 洽詢</a>
-</div></header>
-
-<!-- HERO -->
-<section class="hero"><div class="wrap hgrid">
-  <div>
-    <div class="eb rv">ONE-PAGE WEBSITE</div>
-    <h1 class="rv">看得懂，<br>才會<em>按下去</em>。</h1>
-    <p class="sub rv">一眼看懂的一頁式網站：<b>先搭框架，兼顧美感。</b></p>
-    <div class="acts rv">
-      <a class="btn b-dark" href="#price">架構健檢 NT$2,000 →</a>
-      <a class="btn b-ghost" href="#cases">看改版前後</a>
-    </div>
-    <div class="chips rv"><span><b>50+</b> 份企劃</span><span><b>100+</b> 場活動</span><span>修改 <b>3</b> 次</span></div>
+<body data-tone="y">
+<header class="top" id="top">
+  <a class="logo" href="../">AMEI 阿梅</a>
+  <nav id="nav" aria-label="主選單"><a href="../#services">服務</a><a href="../party/">婚禮尾牙</a><a href="../seaside/">活動互動</a><a href="../web/" aria-current="page">網站</a><a href="../#works">做過的活動</a><a href="#fees">價錢</a></nav>
+  <a class="btn" href="#ask">詢問<span id="n-top" hidden></span></a>
+  <button type="button" class="menu" id="menu-b" aria-expanded="false" aria-controls="nav">選單</button>
+</header>
+<main>
+<section class="hero">
+  <div class="say"><h1>看得懂，<br>才會按下去。</h1>
+    <p>先弄清楚誰會來看、在意什麼、看完要做什麼，排好順序再設計。客人不用想，就知道下一步。</p>
+    <div class="acts"><a class="btn" href="#fees">看價錢</a><a class="btn o" href="#cases">看改版前後</a></div></div>
+  <div class="set" role="img" aria-label="網站框架稿，和做好的開店試算網站">
+    <div class="disc"></div>
+    <div class="frame" style="width:calc(var(--u)*17);height:calc(var(--u)*24);left:calc(50% - var(--u)*27);bottom:calc(50% - var(--u)*18);font-size:calc(var(--u)*1.06);grid-template-rows:3fr 2.2fr 2.2fr 1.5fr;transform:rotate(-6deg);box-shadow:0 calc(var(--u)*1.4) calc(var(--u)*3.2) rgba(110,80,10,.2)"><i>誰在看？<br>他想要什麼？</i><i>你的不同</i><i>多少錢？</i><i>下一步</i></div>
+    <div class="win" style="width:calc(var(--u)*38);left:calc(50% - var(--u)*13);top:calc(50% - var(--u)*20);font-size:calc(var(--u)*1.2)"><img src="../img/home/startup.webp" width="1500" height="938" alt=""></div>
+    <div class="phone" style="width:calc(var(--u)*13.5);left:calc(50% + var(--u)*9);bottom:calc(50% - var(--u)*23);font-size:calc(var(--u)*.82)"><img src="img/startup-m.webp" width="700" height="1515" alt=""></div>
   </div>
-  <div class="rv">
-    <div class="br build s0" id="build">
-      <div class="bar"><i></i><i></i><i></i><span>your-brand.github.io</span></div>
-      <div class="vp"><div class="pg">
-        <div class="blk b-nav"><div class="lb">導覽</div><div class="ct">小島陶藝<small>課程　作品　預約</small></div></div>
-        <div class="blk b-hero"><div class="lb">誰在看？他想要什麼？</div><div class="ct"><b>週末 2 小時，<br>捏出你的第一個杯子</b><p>零基礎可・作品燒好寄到家</p></div></div>
-        <div class="b-row">
-          <div class="blk"><div class="lb">你的不同</div><div class="ct"><b>手捏體驗</b><span>2 小時</span><em>1,200</em></div></div>
-          <div class="blk"><div class="lb">你的不同</div><div class="ct"><b>拉坯體驗</b><span>含上釉</span><em>1,800</em></div></div>
-          <div class="blk"><div class="lb">你的不同</div><div class="ct"><b>親子同樂</b><span>1 大 1 小</span><em>2,000</em></div></div>
-        </div>
-        <div class="blk b-price"><div class="lb">多少錢？</div><div class="ct"><span>體驗課</span><b>NT$1,200 起</b></div></div>
-        <div class="blk b-cta"><div class="lb">下一步</div><div class="ct">立即預約週末體驗 →</div></div>
-        <div class="blk b-more" style="margin-top:12px"><div class="lb">信任：作品・評價</div><div class="ct"><div style="background:linear-gradient(135deg,#C8A98A,#8E6E52)"></div><div style="background:linear-gradient(135deg,#A9B8B0,#6E837A)"></div><div style="background:linear-gradient(135deg,#E2D3BC,#B59B78)"></div></div></div>
-      </div></div>
-    </div>
-    <div class="steps4" id="bsteps"><div class="on"><b>01</b>框架</div><div><b>02</b>內容</div><div><b>03</b>視覺</div><div><b>04</b>動態</div></div>
+</section>
+
+<section class="part" id="cases">
+  <h2 class="cl"><span>同樣的內容，</span><span>換個順序就不一樣</span></h2>
+  <p class="lead">拖動中間的把手，比較改版前後。這三個是虛構的示範。</p>
+  <div class="tabs" id="ctabs" role="tablist" aria-label="切換示範" style="--c:var(--ink);margin-top:26px"></div>
+  <div class="cmpg">
+    <div class="win" style="font-size:18px;box-shadow:0 20px 50px rgba(60,50,20,.16)"><span id="curl" hidden></span><div class="cmp" id="cmp"><div class="scale" id="scale"><div class="lay before" id="lb"></div><div class="lay after" id="la"></div></div><div class="knob" id="hd"></div><span class="side" style="left:12px">改版前</span><span class="side" style="right:12px">改版後</span></div></div>
+    <div class="chg"><h3 id="fb"></h3><p id="fw"></p><ul id="chg"></ul></div>
   </div>
-</div></section>
+</section>
 
-<!-- CASES -->
-<section id="cases"><div class="wrap">
-  <div class="eb rv">BEFORE ／ AFTER</div>
-  <h2 class="rv">不同的網站，要的東西不一樣</h2>
-  <p class="sub rv">沒有一套公式。先判斷這類網站最重要的是什麼，再決定框架和美感。<br>拖動把手比較，情境皆為虛構示範。</p>
-  <div class="ctabs rv" id="ctabs"></div>
-  <div class="cgrid">
-    <div class="rv">
-      <div class="br"><div class="bar"><i></i><i></i><i></i><span id="curl"></span></div>
-        <div class="cmpbox" id="cmp"><div class="scale" id="scale">
-          <div class="lay before" id="lb"></div><div class="lay after" id="la"></div>
-        </div><div class="handle" id="hd"></div><span class="tagx l">改版前</span><span class="tagx r">改版後</span></div>
-      </div>
-      <div class="hint">← 拖動比較 →</div>
-    </div>
-    <div><div class="focus rv" id="focus"><small>這類網站最重要的是</small><b id="fb"></b><p id="fw"></p></div><ul class="chg" id="chg"></ul></div>
+<section class="part" id="types">
+  <h2>先看你需要哪一種網站</h2>
+  <ul class="kinds"><li><b>展示作品</b><span>影像公司、設計工作室、個人作品集</span><p>先做好第一眼的風格和作品分類</p></li><li><b>活動資訊</b><span>小旅行、走讀、季節限定活動</span><p>先做好行程、倒數和即時公告</p></li><li><b>短期報名</b><span>工作坊、講座、市集攤位招募</span><p>先做好報名表和剩餘名額</p></li><li><b>教學導覽</b><span>地方文史、社區導覽、校園教學</span><p>先做好地圖和解說，加上小遊戲</p></li></ul>
+  <p class="note">要在線上收費的話，金流的審核、手續費和退款都要算進成本。報名量不大時，表單加轉帳通常比較划算，我會先幫你評估。</p>
+</section>
+
+<section class="edit" id="admin">
+  <div><h2>上線之後，自己就能改</h2><p class="lead" style="color:#48524E">加購編輯後台，就能像填表單一樣改文字、價格和公告。改改看，示範的手機畫面會跟著變。</p>
+    <div class="form"><label>最新公告<input type="text" id="e-note" maxlength="24" value="週末班開放報名中"></label><label>手捏體驗的價格<input type="text" id="e-price" maxlength="6" inputmode="numeric" value="1,200"></label><label class="ck"><input type="checkbox" id="e-full">拉坯體驗已額滿</label></div></div>
+  <div class="phone"><div class="site"><h4>週末 2 小時，<br>捏出你的第一個杯子</h4><p class="nt" id="s-note">週末班開放報名中</p><div class="cd"><span>手捏體驗<small>2 小時</small></span><b id="s-price">1,200</b></div><div class="cd"><span>拉坯體驗<small>含上釉</small></span><b id="s-full">1,800</b></div><div class="cd"><span>親子同樂<small>1 大 1 小</small></span><b>2,000</b></div><p class="bt">預約週末體驗</p></div></div>
+</section>
+
+<section class="part" id="works">
+  <h2>做過的網站</h2>
+  <div class="made">
+    <a href="https://justtwohow123.wixsite.com/tauyaun-summer-map" target="_blank" rel="noopener"><img src="https://static.wixstatic.com/media/3db37c_96ec330237bd4662b402508ff31bf327%7Emv2.png/v1/fit/w_2500,h_1330,al_c/3db37c_96ec330237bd4662b402508ff31bf327%7Emv2.png" alt="桃源涼夏風味旅圖網站首頁" loading="lazy"><b>桃源涼夏風味旅圖</b><span>高雄市桃源區公所的產業行銷網站，與設計師合作。整理各里景點、店家、旅宿和時令作物。</span></a>
+    <a href="https://justtwohow123.wixsite.com/tauyaun-summer-map/webinar-registration" target="_blank" rel="noopener"><img src="https://static.wixstatic.com/media/3db37c_a608bc57ef3145a7a5eec651db788d99~mv2.png/v1/fill/w_658,h_624,al_c,lg_1,q_90,enc_avif,quality_auto/3db37c_a608bc57ef3145a7a5eec651db788d99~mv2.png" alt="桃源精品咖啡頁面主視覺" loading="lazy"><b>桃源精品咖啡</b><span>同網站的專題頁，與設計師合作，影片由我剪輯。</span></a>
+    <a href="../startup/"><img src="../img/home/startup.webp" alt="開店試算網站" loading="lazy"><b>開店試算</b><span>給想開店的人，填四個數字就知道每月大約賺多少。免費使用。</span></a>
   </div>
-</div></section>
+</section>
 
-<!-- FRAMEWORK -->
-<section class="fw"><div class="wrap">
-  <div class="eb rv">THE DIFFERENCE</div>
-  <h2 class="rv">框架清楚，一眼看懂，<br>加速成交！</h2>
-  <p class="sub rv">版型誰都能套。決定客人留不留下來的，是順序。</p>
-  <div class="vs">
-    <div class="bad rv"><h3>先套版型，再塞內容<i>常見做法</i></h3><p>格子先決定好，內容硬擠進去</p>
-      <div class="mini" id="mbad">
-        <div class="m" style="top:14px;height:44px">大圖輪播：歡迎光臨</div>
-        <div class="m" style="top:66px;height:52px">關於我們（三段文字）</div>
-        <div class="m" style="top:126px;height:36px">相簿</div>
-        <div class="m" style="top:170px;height:36px">聯絡方式</div>
-      </div></div>
-    <div class="good rv"><h3>先定框架，再設計<i>阿梅的做法</i></h3><p>依客人的問題排順序，再上視覺</p>
-      <div class="mini" id="mgood">
-        <div class="m" style="top:14px;height:44px">大圖輪播：歡迎光臨</div>
-        <div class="m" style="top:66px;height:52px">關於我們（三段文字）</div>
-        <div class="m" style="top:126px;height:36px">相簿</div>
-        <div class="m" style="top:170px;height:36px">聯絡方式</div>
-      </div></div>
+<section class="part" id="flow">
+  <h2>從健檢到上線</h2>
+  <ol class="steps"><li><b>1. 健檢</b><p>看你現在的網站或資料，找出客人會離開的地方。</p></li><li><b>2. 框架稿</b><p>先確認順序，才開始設計。</p></li><li><b>3. 製作</b><p>風格和佈局可以修改 3 次。</p></li><li><b>4. 上線</b><p>附更新說明，之後自己也能處理。</p></li></ol>
+</section>
+
+<section class="part" id="fees"><i id="plans" class="at"></i><i id="price" class="at"></i>
+  <h2>方案和價錢</h2>
+  <p class="lead">可以先健檢或先做 DEMO，合適再往下做，費用都能折抵。</p>
+  <div class="plans"><div class="pl"><h3>架構健檢<small>先試試看，下單製作全額折抵</small></h3><p class="amt" data-price="web0">2,000</p><ul><li>標出客人會離開的地方</li><li>區塊順序建議</li><li>挑出你可以放大的特點</li><li>30 分鐘線上說明</li></ul><button type="button" class="btn" data-pick="web0" aria-pressed="false">選這個</button></div><div class="pl"><h3>投標用 DEMO<small>投標、申請補助用，得標後全額折抵</small></h3><p class="amt" data-price="web1">2,000</p><ul><li>首屏加 2 個重點區塊</li><li>套入計畫名稱和主色</li><li>書審用 QR code 和截圖</li><li>連結保留到評選結束</li></ul><button type="button" class="btn" data-pick="web1" aria-pressed="false">選這個</button></div><div class="pl"><h3>一頁式網站<small>依區塊數量和功能報價</small></h3><p class="amt" data-price="web2">8,000 <small>起</small></p><ul><li>含架構健檢</li><li>框架和文案順序</li><li>視覺設計和捲動動態</li><li>手機優先</li><li>風格和佈局修改 3 次</li></ul><button type="button" class="btn" data-pick="web2" aria-pressed="false">選這個</button></div></div>
+  <div class="fees">
+    <div><h3 class="add">可以加購</h3><ul class="items"><li><label><strong>專屬編輯後台</strong><small>登入就能改文字、價格、公告和照片</small><span class="cost quote">另行報價</span><input type="checkbox" data-pick="admin" aria-label="選 專屬編輯後台"></label></li><li><label><strong>與設計師合作</strong><small>繪製特色圖樣、設計版面編排</small><span class="cost quote">另行報價</span><input type="checkbox" data-pick="art" aria-label="選 與設計師合作"></label></li></ul><p class="note">每輪修改彙整後算 1 次，錯字等小修正不計。單位是新台幣，可以開收據。</p><h3 class="add" style="margin-top:44px">先想這三件事，會做得更快</h3><ul class="prep"><li>主要是誰會來看？</li><li>他在意什麼？</li><li>看完之後，希望他做什麼？</li></ul></div>
+    <div class="cart" id="ask"><i id="contact" class="at"></i><h3>你選了</h3><p class="none" id="m-none">還沒選。不確定也沒關係，直接在下面寫給我。</p><ol id="m-list"></ol>
+      <div class="sum" id="m-sum" hidden><span>大約</span><b id="m-total"></b></div><p class="tip" id="m-tip" hidden></p>
+      <form class="req" id="req" novalidate>
+        <label>怎麼稱呼你<input name="name" required maxlength="50" autocomplete="name"></label>
+        <label>電子信箱<input name="email" type="email" required maxlength="100" autocomplete="email" inputmode="email"></label>
+        <label>電話或 LINE（選填）<input name="contact" maxlength="50"></label>
+        <label>需要哪一種<select name="type"><option value="">請選擇</option><option>展示作品</option><option>活動資訊</option><option>短期報名</option><option>教學導覽</option><option>投標、申請補助</option><option>還不確定</option></select></label>
+        <label>想補充的<textarea name="need" rows="4" maxlength="2000" placeholder="現在的網站連結、主要是誰會看、希望他看完做什麼"></textarea></label>
+        <div class="hp" aria-hidden="true"><label>網站（請勿填寫）<input name="website" tabindex="-1" autocomplete="off"></label></div>
+        <div class="send"><button class="btn" type="submit">送出詢問</button><button class="btn line" type="button" id="copy">複製，用 LINE 傳</button></div>
+        <p class="form-msg" role="status"></p>
+        <p class="privacy-note">資料只用來回覆這次詢問和報價，不會給第三方；要刪除來信說一聲就好。</p>
+      </form></div>
   </div>
-  <div class="qs rv"><span>誰在看？</span><span>他在意什麼？</span><span>看完要做什麼？</span></div>
-</div></section>
+</section>
 
-<!-- TYPES -->
-<section class="types" id="types"><div class="wrap">
-  <div class="eb rv">SITE TYPES</div>
-  <h2 class="rv">四種網站，各有該先做好的事</h2>
-  <p class="sub rv">先判斷你是哪一種，再決定框架、功能和預算。</p>
-  <div class="tgrid">
-    <article class="tcard rv"><div class="vis"><div class="br"><div class="bar"><i></i><i></i><i></i><span>lightdot-studio.tw</span></div><div class="tbox"><div class="tv t1" id="ty1"><div class="glow"></div><div class="nv"><b>LIGHTDOT</b><span>WORKS　ABOUT　CONTACT</span></div><h5>每一格畫面，<br>都是品牌的聲音。</h5>
-<div class="grid"><div style="background:linear-gradient(135deg,#3b2a24,#B5532F)"><span>咖啡品牌</span></div><div style="background:linear-gradient(135deg,#1f2c38,#5E86A8)"><span>科技新創</span></div><div style="background:linear-gradient(135deg,#2b2b22,#A8915A)"><span>社區紀錄</span></div><div style="background:linear-gradient(135deg,#2a1d2b,#8B5A8F)"><span>音樂 MV</span></div></div></div></div></div></div>
-<div class="tx"><div class="no">TYPE 01</div><h3>資訊展示型</h3><div class="fit"><b>適合：</b>影像公司、設計工作室、個人作品集</div><ul><li>第一眼的風格</li><li>作品分類瀏覽</li><li>預約估價</li></ul></div></article>
-    <article class="tcard rv"><div class="vis"><div class="br"><div class="bar"><i></i><i></i><i></i><span>slowtrip-cijin.tw</span></div><div class="tbox"><div class="tv t2" id="ty2"><div class="hd"><small>SLOW TRIP ・ 11/22</small><b>旗津半日小旅行</b><div class="cd">距離出發<b id="ty2d">3</b>天</div></div>
-<div class="tl"><i id="ty2i" style="left:0"></i></div><div class="st" style="left:18px"><b>09:30</b>集合・老街口</div><div class="st" style="left:130px"><b>11:00</b>手作體驗</div><div class="st" style="left:242px"><b>12:30</b>漁村午餐</div><div class="st" style="left:354px"><b>14:30</b>港邊散步</div>
-<div class="phs"><div class="rail" id="ty2r"><div style="background:linear-gradient(135deg,#9BC3A8,#4F8A72)"></div><div style="background:linear-gradient(135deg,#F2C27A,#D3542F)"></div><div style="background:linear-gradient(135deg,#A9C6D9,#3D7585)"></div><div style="background:linear-gradient(135deg,#E6D3B3,#B08A5A)"></div><div style="background:linear-gradient(135deg,#9BC3A8,#4F8A72)"></div><div style="background:linear-gradient(135deg,#F2C27A,#D3542F)"></div></div></div></div></div></div></div>
-<div class="tx"><div class="no">TYPE 02</div><h3>活動動態型</h3><div class="fit"><b>適合：</b>小旅行、走讀、季節限定活動</div><ul><li>行程時間軸</li><li>倒數與即時公告</li><li>活動照片輪播</li></ul></div></article>
-    <article class="tcard rv"><div class="vis"><div class="br"><div class="bar"><i></i><i></i><i></i><span>pottery-workshop.tw</span></div><div class="tbox"><div class="tv t3" id="ty3"><div class="lf"><b>手作陶杯<br>週末工作坊</b><div class="meta">12/7（六）14:00・NT$1,200</div>
-<div class="seat"><small>剩餘名額</small><div id="ty3n">6</div><div class="bar"><i id="ty3b" style="width:70%"></i></div></div></div>
-<div class="rt"><div class="steps"><i class="on"></i><i></i><i></i></div>
-<div class="pane on" id="ty3a"><div class="f">姓名　王小明</div><div class="f">手機　0912-345-678</div><div class="f">人數　1 位</div><div class="btn3">下一步：付款</div></div>
-<div class="pane" id="ty3p"><div style="font-size:11px;font-weight:700;margin-bottom:8px">選擇付款方式</div><div class="pay"><div class="on">信用卡</div><div>ATM 轉帳</div><div>LINE Pay</div><div>超商代碼</div></div><div class="btn3">確認付款 NT$1,200</div></div>
-<div class="pane" id="ty3o"><div class="ok"><div class="c"><svg viewBox="0 0 24 24"><path d="M5 12l5 5 9-10"/></svg></div><b>報名完成</b><p>收據已寄到信箱<br>後台自動記錄付款狀態</p></div></div>
-</div></div></div></div></div>
-<div class="tx"><div class="no">TYPE 03</div><h3>短期報名型</h3><div class="fit"><b>適合：</b>工作坊、講座、市集攤位招募</div><ul><li>報名表單</li><li>名額即時更新</li><li>線上付款</li></ul><div class="warn"><b>串接金流前，先評估建置與維護成本</b>金流平台的申請審核、交易手續費、退款流程與後台維護都要算進去。報名量不大時，「表單＋轉帳對帳」可能更划算，會先幫你評估再報價。</div></div></article>
-    <article class="tcard rv"><div class="vis"><div class="br"><div class="bar"><i></i><i></i><i></i><span>oldstreet-quest.tw</span></div><div class="tbox"><div class="tv t4m" id="ty4">
-<svg class="mapbg" viewBox="0 0 480 270" aria-hidden="true"><rect width="480" height="270" fill="#EAF0E2"/><path d="M0 238 C90 214,160 252,250 232 S400 206,480 226 V270 H0z" fill="#BFD8E0"/><path d="M380 0 C400 70,360 130,400 270" stroke="#BFD8E0" stroke-width="18" fill="none"/>
-<path d="M52 156 C90 150,120 98,148 90 S236 112,244 152 M148 90 C144 130,142 170,148 210" stroke="#fff" stroke-width="6" fill="none" stroke-linecap="round"/>
-<path d="M52 156 C90 150,120 98,148 90 S236 112,244 152 M148 90 C144 130,142 170,148 210" stroke="#D9CFBD" stroke-width="6" fill="none" stroke-dasharray="2 10" stroke-linecap="round"/>
-<circle cx="50" cy="60" r="16" fill="#C9DDB0"/><circle cx="70" cy="48" r="12" fill="#B9D3A0"/><circle cx="330" cy="50" r="14" fill="#C9DDB0"/></svg>
-<div class="prog"><b>走讀進度 <span id="ty4n">0</span>/4</b><span class="st4"><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"/></svg><svg viewBox="0 0 24 24"><path d="M12 2l3 6.5 7 .8-5.2 4.8 1.5 7L12 17.6 5.7 21l1.5-7L2 9.3l7-.8z"/></svg></span></div>
-<button type="button" class="pin" data-i="0" style="left:52px;top:150px" aria-label="老街米店"><i></i><span>老街米店</span></button><button type="button" class="pin" data-i="1" style="left:148px;top:78px" aria-label="百年廟埕"><i></i><span>百年廟埕</span></button><button type="button" class="pin" data-i="2" style="left:244px;top:146px" aria-label="港邊燈塔"><i></i><span>港邊燈塔</span></button><button type="button" class="pin" data-i="3" style="left:148px;top:206px" aria-label="糖廠煙囪"><i></i><span>糖廠煙囪</span></button>
-<div class="info" id="ty4c"><div class="ic"><svg viewBox="0 0 48 48" id="ty4ic"></svg></div><b id="ty4t"></b><p id="ty4p"></p>
-<div class="qz"><small id="ty4q"></small><div class="op" id="ty4o"></div></div><div class="stp" id="ty4s">✓ 蓋章</div></div>
-<span class="hint4" id="ty4h">點地圖上的地點看看 →</span>
-</div></div></div></div>
-<div class="tx"><div class="no">TYPE 04</div><h3>互動教學型</h3><div class="fit"><b>適合：</b>在地文史介紹、社區導覽、校園教學</div><ul><li>地圖點擊探索</li><li>解說小動畫</li><li>闖關蓋章小遊戲</li></ul></div></article>
-  </div>
-</div></section>
-
-<!-- MOTION -->
-<section style="padding-top:20px"><div class="wrap">
-  <div class="eb rv">MOTION</div>
-  <h2 class="rv">動態，只用在幫助理解的地方</h2>
-  <div class="mgrid">
-    <div class="mc rv"><div class="stage" style="flex-direction:column"><div class="cnt"><span id="cnt">0</span><small>+</small></div><div class="cntl">位學員上過課</div></div><div class="tx"><b>數字跳動</b><span>讓實績被看見</span></div></div>
-    <div class="mc rv"><div class="stage"><div class="rows"><div><i></i>報名</div><div><i></i>上課</div><div><i></i>取件</div></div></div><div class="tx"><b>依序出現</b><span>流程一步一步懂</span></div></div>
-    <div class="mc rv"><div class="stage"><div class="sw" id="sw"><div class="t"><span class="on">單堂</span><span>4 堂套票</span></div><div class="pr"><span id="swl">手捏體驗</span><b id="swp">1,200</b></div></div></div><div class="tx"><b>切換比較</b><span>不用私訊問價</span></div></div>
-    <div class="mc rv"><div class="stage"><div class="ph"><div class="s"><div class="sc"><div></div><div></div><div></div><div></div><div></div><div></div><div></div></div><div class="stk">預約 →</div></div></div></div><div class="tx"><b>固定按鈕</b><span>想報名時不卡住</span></div></div>
-  </div>
-</div></section>
-
-<!-- ADMIN -->
-<section style="padding-top:20px" id="admin"><div class="wrap">
-  <div class="eb rv">EDIT IT YOURSELF</div>
-  <h2 class="rv">上線之後，你自己就能改</h2>
-  <p class="sub rv">專屬編輯後台：登入、改字、按儲存，網站馬上更新。不用碰程式，也不用開試算表。</p>
-  <div class="adm">
-    <div class="br rv"><div class="bar"><i></i><i></i><i></i><span>your-brand.github.io/admin</span></div>
-      <div class="panel">
-        <div class="side"><b>小島陶藝</b><div class="on">課程與價格</div><div>最新公告</div><div>作品照片</div><div>聯絡資訊</div></div>
-        <div class="main">
-          <h4>課程與價格<span>上次更新：剛剛</span></h4>
-          <div class="fld"><label>最新公告</label><div class="in" id="aNote">週末班開放報名中</div></div>
-          <div class="fld"><label>手捏體驗 價格</label><div class="in" id="aPrice">1,200</div></div>
-          <div class="fld"><div class="tg2" id="aFull"><i></i>拉坯體驗 已額滿</div></div>
-          <span class="save" id="aSave">儲存並發布</span><span class="saved" id="aSaved">✓ 已更新網站</span>
-        </div>
-      </div></div>
-    <div class="rv"><div class="pv"><div class="s">
-      <div class="hd2"><small>KOJIMA POTTERY</small><b>週末 2 小時，<br>捏出你的第一個杯子</b></div>
-      <div class="note" id="pNote">📢 週末班開放報名中</div>
-      <div class="cd"><div><b>手捏體驗</b><div style="font-size:10px;color:#8a7f73">2 小時</div></div><em id="pPrice">1,200</em></div>
-      <div class="cd"><div><b>拉坯體驗</b><span class="full" id="pFull">已額滿</span><div style="font-size:10px;color:#8a7f73">含上釉</div></div><em>1,800</em></div>
-      <div class="cd"><div><b>親子同樂</b><div style="font-size:10px;color:#8a7f73">1 大 1 小</div></div><em>2,000</em></div>
-      <div class="bt">立即預約週末體驗</div>
-    </div></div></div>
-  </div>
-  <div class="adm-pts rv"><span>🔐 帳號密碼登入</span><span>✏️ 只開放需要改的欄位</span><span>📱 手機也能改</span><span>⚡ 存檔即更新</span></div>
-</div></section>
-
-<!-- PAIN -->
-<section style="padding-top:20px"><div class="wrap">
-  <div class="eb rv">PAIN ／ FIX</div>
-  <h2 class="rv">常見卡關，先幫你避開</h2>
-  <div class="pain">
-    <div class="pr2 rv"><div class="a">需求說不清，來回改十幾次</div><div class="ar">→</div><div class="b">第一次會談就用企劃方式對齊</div></div>
-    <div class="pr2 rv"><div class="a">很漂亮，但看不懂在賣什麼</div><div class="ar">→</div><div class="b">第一屏 3 秒講清楚</div></div>
-    <div class="pr2 rv"><div class="a">套版跟同業長一樣，只能比價</div><div class="ar">→</div><div class="b">挑出你的不同，放第一眼</div></div>
-    <div class="pr2 rv"><div class="a">修改次數沒講好，越改越貴</div><div class="ar">→</div><div class="b">風格與佈局 3 次，寫進報價</div></div>
-    <div class="pr2 rv"><div class="a">上線後改一個字都要找人</div><div class="ar">→</div><div class="b">專屬後台，像填表單一樣自己改</div></div>
-  </div>
-</div></section>
-
-<!-- WORKS -->
-<section id="works"><div class="wrap">
-  <div class="eb rv">REAL WORKS</div>
-  <h2 class="rv">實際做過的網站</h2>
-  <p class="sub rv">受公部門委託，與設計師合作製作，點開就是實際上線的網站。</p>
-  <div class="wk"><a class="rv" href="https://justtwohow123.wixsite.com/tauyaun-summer-map" target="_blank" rel="noopener"><div class="im"><img src="https://static.wixstatic.com/media/3db37c_96ec330237bd4662b402508ff31bf327%7Emv2.png/v1/fit/w_2500,h_1330,al_c/3db37c_96ec330237bd4662b402508ff31bf327%7Emv2.png" alt="桃源涼夏風味旅圖網站首頁" loading="lazy"></div><div class="bd"><small>高雄市桃源區公所・產業行銷網站</small><b>桃源涼夏風味旅圖 ↗</b><span>整理各里景點、店家、旅宿與時令作物，讓遊客查得到、用得上</span><br><em>資訊展示型・產業行銷</em> <em class="dz">與設計師合作製作</em></div></a><a class="rv" href="https://justtwohow123.wixsite.com/tauyaun-summer-map/webinar-registration" target="_blank" rel="noopener"><div class="im"><img src="https://static.wixstatic.com/media/3db37c_a608bc57ef3145a7a5eec651db788d99~mv2.png/v1/fill/w_658,h_624,al_c,lg_1,q_90,enc_avif,quality_auto/3db37c_a608bc57ef3145a7a5eec651db788d99~mv2.png" alt="桃源精品咖啡頁面主視覺" loading="lazy"></div><div class="bd"><small>同網站專題頁</small><b>桃源精品咖啡 ↗</b><span>113 年第一屆精品咖啡示範評鑑專題，影片由我剪輯</span><br><em>資訊展示型・專題頁</em> <em class="dz">與設計師合作製作</em></div></a></div>
-</div></section>
-
-<!-- PRICE -->
-<section class="price" id="price"><div class="wrap">
-  <div class="eb rv">PRICING</div>
-  <h2 class="rv">先健檢、先做 Demo，合拍再製作</h2>
-  <div class="plans">
-    <div class="plan rv"><div class="tg">先試試看</div><h3>架構健檢</h3><div class="p"><small>NT$</small>2,000</div><div class="nt">下單製作全額折抵</div>
-      <ul><li>標出卻步點</li><li>區塊順序建議</li><li>挑出你的特點</li><li>30 分鐘線上說明</li></ul></div>
-    <div class="plan demo rv"><div class="tg">投標・申請補助用</div><h3>提案用 DEMO</h3><div class="p"><small>NT$</small>2,000</div><div class="nt">得標後全額折抵製作費</div>
-      <ul><li>首屏＋2 個重點區塊</li><li>套入計畫名稱與主色</li><li>書審用 QR code＋截圖</li><li>連結保留至評選結束</li></ul></div>
-    <div class="plan main rv"><span class="badge">最常選</span><div class="tg">一次做好</div><h3>一頁式網站</h3><div class="p"><small>NT$</small>8,000<small>起</small></div><div class="nt">依區塊數量與功能報價</div>
-      <ul><li>含架構健檢</li><li>框架與文案順序</li><li>基本視覺設計</li><li>捲動動態</li><li>手機優先</li><li class="hl">風格與佈局修改 3 次</li></ul>
-      <div class="addon"><b>＋ 專屬編輯後台</b><span>登入就能改文字、價格、公告與照片｜依可編輯欄位另行報價</span></div>
-      <div class="addon"><b>＋ 專屬設計師合作</b><span>由合作設計師繪製特色圖樣、設計版面編排，展現個人風格｜另行報價</span></div></div>
-  </div>
-  <div class="flow">
-    <div class="rv"><b><i>01</i>健檢</b>找出卻步點</div>
-    <div class="rv"><b><i>02</i>框架稿</b>確認順序才動工</div>
-    <div class="rv"><b><i>03</i>製作</b>可修改 3 次</div>
-    <div class="rv"><b><i>04</i>上線</b>附更新說明</div>
-  </div>
-  <p class="foot-note rv">＊每輪修改彙整後算 1 次，錯字等小修正不計。</p>
-</div></section>
-
-<!-- FAMILY -->
-<section><div class="wrap">
-  <div class="eb rv">MORE FROM AMEI</div>
-  <h2 class="rv">我的其他服務</h2>
-  <div class="fam">
-    <a class="rv" href="../" style="background:linear-gradient(150deg,#2a2a26,#12343B)"><i>↗</i><small>企劃服務</small><b>標案・社區企劃</b><span>50+ 份企劃、活動攝影</span></a>
-    <a class="rv" href="../party/" style="background:linear-gradient(150deg,#3a2418,#15100e)"><i>↗</i><small>婚禮・尾牙</small><b>三端連動互動套組</b><span>祝福牆・問答・燈海｜NT$3,800 起</span></a>
-    <a class="rv" href="../seaside/" style="background:linear-gradient(150deg,#3D7585,#1C3F4B)"><i>↗</i><small>市集・走讀</small><b>活動互動APP製作</b><span>集章・導覽・問答・抽獎｜NT$8,000 起</span></a>
-  </div>
-</div></section>
-
-<!-- FAQ -->
-<section id="faq" style="padding-top:20px"><div class="wrap" style="max-width:860px">
-  <div class="eb rv">FAQ</div>
-  <h2 class="rv">常見問題</h2>
-  <div class="faq3 rv"><details><summary>一頁式網站製作多少錢？</summary><p>NT$8,000 起，依區塊數量與功能報價。包含架構健檢、框架與文案順序、基本視覺設計、捲動動態、手機優先設計，以及風格與整體佈局修改 3 次。</p></details><details><summary>什麼是架構健檢？</summary><p>NT$2,000，標出現有網頁讓人看不懂、會卻步的地方，提供區塊順序建議並挑出可以放大的特點，含 30 分鐘線上說明。下單製作可全額折抵。</p></details><details><summary>投標或申請補助需要網站 Demo 怎麼辦？</summary><p>提案用 DEMO NT$2,000：首屏加 2 個重點區塊，套入計畫名稱與主色，附書審用 QR code 與截圖，連結保留至評選結束，得標後全額折抵製作費。</p></details><details><summary>上線後可以自己改內容嗎？</summary><p>可以加購專屬編輯後台，登入後就能改文字、價格、公告與照片，依可編輯欄位另行報價。</p></details><details><summary>可以串接金流線上收費嗎？</summary><p>可以評估。金流平台的申請審核、交易手續費、退款流程與後台維護都要算進成本；報名量不大時，表單加轉帳對帳可能更划算，會先評估再報價。</p></details><details><summary>修改 3 次怎麼算？</summary><p>針對整體風格與佈局的調整，每一輪彙整後算 1 次；錯字、文字替換等小修正不計入次數。</p></details></div>
-</div></section>
-
-<!-- CONTACT -->
-<section class="ct2" id="contact"><div class="wrap">
-  <div class="eb rv">CONTACT</div>
-  <h2 class="rv">先聊聊，你想讓誰看見？</h2>
-  <div class="acts rv">
-    <a class="btn b-line" href="https://lin.ee/y8NnuAy" target="_blank" rel="noopener">加入 LINE 好友洽詢</a>
-    <a class="btn b-ghost" href="mailto:ameinew07149@gmail.com">Email 詢問</a>
-  </div>
-  <div class="perk rv">加入 LINE 好友洽詢，另有優惠</div>
-  <p class="rv" style="margin-top:18px;font-size:14px"><a href="../startup/" style="text-decoration:underline;text-underline-offset:3px">準備開店？先用「小資開店試算」算算看 →</a></p>
-</div></section>
-
-<footer><div class="wrap">AMEI 阿梅｜活動企劃・把想法變成能玩的活動　·　<a href="../startup/">小資開店試算</a>　·　<a href="../">回到企劃服務主頁</a></div></footer>
-<a class="btn b-line line-fab" href="https://lin.ee/y8NnuAy" target="_blank" rel="noopener">LINE 洽詢</a>
-
+<section class="part faq" id="faq"><h2>常見問題</h2><div><details><summary>一頁式網站製作多少錢？</summary><p>NT$8,000 起，依區塊數量與功能報價。包含架構健檢、框架與文案順序、基本視覺設計、捲動動態、手機優先設計，以及風格與整體佈局修改 3 次。</p></details>
+<details><summary>什麼是架構健檢？</summary><p>NT$2,000，標出現有網頁讓人看不懂、會卻步的地方，提供區塊順序建議並挑出可以放大的特點，含 30 分鐘線上說明。下單製作可全額折抵。</p></details>
+<details><summary>投標或申請補助需要網站 Demo 怎麼辦？</summary><p>提案用 DEMO NT$2,000：首屏加 2 個重點區塊，套入計畫名稱與主色，附書審用 QR code 與截圖，連結保留至評選結束，得標後全額折抵製作費。</p></details>
+<details><summary>上線後可以自己改內容嗎？</summary><p>可以加購專屬編輯後台，登入後就能改文字、價格、公告與照片，依可編輯欄位另行報價。</p></details>
+<details><summary>可以串接金流線上收費嗎？</summary><p>可以評估。金流平台的申請審核、交易手續費、退款流程與後台維護都要算進成本；報名量不大時，表單加轉帳對帳可能更划算，會先評估再報價。</p></details>
+<details><summary>修改 3 次怎麼算？</summary><p>針對整體風格與佈局的調整，每一輪彙整後算 1 次；錯字、文字替換等小修正不計入次數。</p></details></div></section>
+</main>
+<footer class="end">
+  <div><h2>先聊聊，你想讓誰看見？</h2><a class="btn line" href="https://lin.ee/y8NnuAy" target="_blank" rel="noopener">加 LINE 問阿梅</a></div>
+  <ul><li>© 2026 AMEI 阿梅，高雄</li><li><a class="mail-link" href="#ask">ameinew07149［at］gmail.com</a></li><li><a href="../">首頁</a></li><li><a href="../party/">婚禮尾牙</a></li><li><a href="../seaside/">活動互動</a></li><li><a href="../web/">網站</a></li><li><a href="../startup/">開店試算（免費）</a></li></ul>
+</footer>
+<div class="dock" id="dock"><p>選了 <span id="d-n">0</span> 項<b id="d-t"></b></p><a class="btn" href="#ask">去詢問</a></div>
+<script src="../shared/amei-v6.js"></script>
 <script>
-const $=s=>document.querySelector(s), RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
-/* reveal */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,sib=[...el.parentElement.children].filter(x=>x.classList.contains('rv'));el.style.transitionDelay=Math.min(sib.indexOf(el),5)*90+'ms';el.classList.add('in');io.unobserve(el)}),{threshold:.15});
-document.querySelectorAll('.rv').forEach(el=>io.observe(el));
-
-/* hero build loop */
-(()=>{const b=$('#build'),st=[...document.querySelectorAll('#bsteps div')];let i=0;
- const go=()=>{b.className='br build s'+i;st.forEach((d,k)=>d.classList.toggle('on',k===i));i=(i+1)%4};
- go();if(!RM)setInterval(go,2600);})();
-
-/* framework mini demos */
-(()=>{
- const bad=[...document.querySelectorAll('#mbad .m')],good=[...document.querySelectorAll('#mgood .m')];
- const badSeq=[
-  [{t:'大圖輪播：歡迎光臨'},{t:'關於我們（三段文字）'},{t:'相簿'},{t:'聯絡方式'}],
-  [{t:'大圖輪播：歡迎光臨',x:1},{t:'關於我們（文字太長，被截斷…',x:1},{t:'課程和價格塞進相簿說明',x:1},{t:'聯絡方式（一行小字）',x:1}]];
- const goodPos=[[14,44],[66,52],[126,36],[170,36]];
- const goodFinal=[{t:'週末 2 小時，捏出第一個杯子',c:'k',top:14,h:44},{t:'三種課程＋價格',top:66,h:40},{t:'作品・學員評價',top:114,h:40},{t:'立即預約 →',c:'g',top:164,h:40}];
- let s=0;
- function tick(){
-  const B=badSeq[s%2];bad.forEach((m,k)=>{m.textContent=B[k].t;m.classList.toggle('x',!!B[k].x)});
-  good.forEach((m,k)=>{m.className='m';if(s%2){const g=goodFinal[k];m.textContent=g.t;if(g.c)m.classList.add(g.c);m.style.top=g.top+'px';m.style.height=g.h+'px'}else{m.textContent=badSeq[0][k].t;m.style.top=goodPos[k][0]+'px';m.style.height=goodPos[k][1]+'px'}});
-  s++;
- }
- tick();setTimeout(()=>{tick();if(!RM)setInterval(tick,3200)},1400);
-})();
-
-/* cases */
-const CASES=[
+const ITEMS = {
+  web0:{ name:'架構健檢', price:2000, group:'p', prep:'現在的網站或粉專連結' },
+  web1:{ name:'投標用網站 DEMO', price:2000, group:'p', prep:'計畫名稱、評選日期' },
+  web2:{ name:'一頁式網站', price:8000, up:1, group:'p', prep:'現在的網站或粉專連結、主要是誰會來看、現有的照片和文字' },
+  admin:{ name:'專屬編輯後台', price:0, quote:1 },
+  art:{ name:'與設計師合作', price:0, quote:1 }
+};
+ameiAsk({ items:ITEMS, source:'一頁式網站頁', service:f => '一頁式網站' + (f.elements.type.value ? '・' + f.elements.type.value : ''), extra:[['type','網站類型']] });
+/* 自己改內容的示範 */
+$('#e-note').addEventListener('input', e => { $('#s-note').textContent = e.target.value; $('#s-note').hidden = !e.target.value; });
+$('#e-price').addEventListener('input', e => { const n = +e.target.value.replace(/\D/g, ''); $('#s-price').textContent = n ? money(n) : ''; });
+$('#e-full').addEventListener('change', e => { $('#s-full').textContent = e.target.checked ? '已額滿' : '1,800'; $('#s-full').className = e.target.checked ? 'off' : ''; });
+/* 改版前後的示範內容 */
+const BA=[
  {name:'陶藝教室',url:'kojima-pottery.tw',focus:'零基礎的人敢不敢報名',why:'客人在意的是「我做得到嗎、要花多少」。先給答案，再談理念。',
   before:`<div class="mk" style="background:#fff;color:#444">
    <div style="background:#7a5c8f;color:#fff;text-align:center;padding:14px;font-size:24px;font-weight:900;letter-spacing:6px">小島陶藝</div>
@@ -786,70 +192,21 @@ const CASES=[
  let first=true;function fit(){const w=cmp.clientWidth,s=w/800;sc.style.transform=`scale(${s})`;cmp.style.height=480*s+'px'}
  function sweep(){if(RM){setPos(50);return}cancelAnimationFrame(anim);const t0=performance.now();const kf=[[0,94],[1100,94],[2500,6],[3300,6],[3900,4]];
   const step=t=>{const e=t-t0;let p=kf[kf.length-1][1];for(let k=1;k<kf.length;k++){if(e<=kf[k][0]){const [a,pa]=kf[k-1],[b,pb]=kf[k];const r=(e-a)/(b-a),ez=r<.5?2*r*r:1-Math.pow(-2*r+2,2)/2;p=pa+(pb-pa)*ez;break}}setPos(p);if(e<kf[kf.length-1][0])anim=requestAnimationFrame(step)};anim=requestAnimationFrame(step)}
- function show(i){const c=CASES[i];lb.innerHTML=c.before;la.innerHTML=c.after;curl.textContent=c.url;
-  [...tabs.children].forEach((b,k)=>b.classList.toggle('on',k===i));
+ function show(i){const c=BA[i];lb.innerHTML=c.before;la.innerHTML=c.after;curl.textContent=c.url;
+  [...tabs.children].forEach((b,k)=>b.setAttribute('aria-selected',k===i));
   $('#fb').textContent=c.focus;$('#fw').textContent=c.why;
-  chg.innerHTML=c.chg.map((x,k)=>`<li><i>${k+1}</i><div><s>${x[0]}</s><b>${x[1]}</b></div></li>`).join('');
-  [...chg.children].forEach((li,k)=>setTimeout(()=>li.classList.add('in'),200+k*220));fit();sweep()}
- tabs.innerHTML=CASES.map((c,i)=>`<button type="button">${c.name}</button>`).join('');
- [...tabs.children].forEach((b,i)=>b.onclick=()=>show(i));
+  chg.innerHTML=c.chg.map((x,k)=>`<li><s>${x[0]}</s><b>${x[1]}</b></li>`).join('');
+  fit();sweep()}
+ tabs.innerHTML=BA.map((c,i)=>`<button type="button" role="tab">${c.name}</button>`).join('');
+ [...tabs.children].forEach((b,i)=>b.onclick=()=>{first=false;show(i)});
  let drag=false;const at=e=>{const r=cmp.getBoundingClientRect();setPos((e.clientX-r.left)/r.width*100)};
  cmp.addEventListener('pointerdown',e=>{drag=true;cancelAnimationFrame(anim);cmp.setPointerCapture(e.pointerId);at(e)});
  cmp.addEventListener('pointermove',e=>{if(drag)at(e)});
  cmp.addEventListener('pointerup',()=>drag=false);cmp.addEventListener('pointercancel',()=>drag=false);
  addEventListener('resize',fit);
- lb.innerHTML=CASES[0].before;la.innerHTML=CASES[0].after;curl.textContent=CASES[0].url;$('#fb').textContent=CASES[0].focus;$('#fw').textContent=CASES[0].why;fit();setPos(94);
- tabs.children[0].classList.add('on');
- const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){show(0);o.disconnect()}},{threshold:.35});o.observe(cmp);
-})();
-
-/* motion demos */
-(()=>{const el=$('#cnt');let run=false;
- const count=()=>{const t0=performance.now();const f=t=>{const r=Math.min((t-t0)/1600,1);el.textContent=Math.round(800*(1-Math.pow(1-r,3)));if(r<1)requestAnimationFrame(f)};requestAnimationFrame(f)};
- const o=new IntersectionObserver(es=>{if(es[0].isIntersecting&&!run){run=true;count();if(!RM)setInterval(count,4200)}});o.observe(el);
- const sw=$('#sw'),sp=sw.querySelectorAll('.t span'),p=$('#swp');let b=0;
- if(!RM)setInterval(()=>{b^=1;sw.classList.toggle('b',!!b);sp[0].classList.toggle('on',!b);sp[1].classList.toggle('on',!!b);p.style.opacity=0;setTimeout(()=>{p.textContent=b?'4,200':'1,200';p.style.opacity=1},200)},2200);
-})();
-/* admin demo */
-(()=>{const aN=$('#aNote'),aP=$('#aPrice'),aF=$('#aFull'),sv=$('#aSave'),ok=$('#aSaved'),pN=$('#pNote'),pP=$('#pPrice'),pF=$('#pFull');
- const W=ms=>new Promise(r=>setTimeout(r,ms));
- async function type(el,txt){el.classList.add('typing');el.innerHTML='<span class="cur"></span>';for(const ch of txt){el.innerHTML=el.textContent+ch+'<span class="cur"></span>';await W(90)}await W(250);el.classList.remove('typing');el.textContent=txt}
- async function del(el){el.classList.add('typing');let t=el.textContent;while(t.length){t=t.slice(0,-1);el.innerHTML=t+'<span class="cur"></span>';await W(35)}}
- async function cycle(v){
-  await del(aN);await type(aN,v.note);await W(300);
-  await del(aP);await type(aP,v.price);await W(300);
-  aF.classList.toggle('on',v.full);await W(600);
-  sv.classList.add('press');await W(160);sv.classList.remove('press');ok.classList.add('on');
-  pN.textContent='📢 '+v.note;pP.textContent=v.price;pF.classList.toggle('on',v.full);
-  [pN,pP].forEach(e=>e.classList.add('flash'));await W(900);[pN,pP].forEach(e=>e.classList.remove('flash'));
-  await W(1600);ok.classList.remove('on');
- }
- const V=[{note:'12 月聖誕杯限定班開跑！',price:'1,500',full:true},{note:'週末班開放報名中',price:'1,200',full:false}];
- let run=false;const o=new IntersectionObserver(async es=>{if(!es[0].isIntersecting||run||RM)return;run=true;let i=0;while(true){await cycle(V[i%2]);i++;await W(800)}});o.observe($('#admin'));
-})();
-
-/* site types demos */
-(()=>{
- const boxes=[...document.querySelectorAll('.tbox')];
- const fitT=()=>boxes.forEach(b=>{const s=b.clientWidth/480;b.style.height=270*s+'px';b.firstElementChild.style.transform=`scale(${s})`});
- fitT();addEventListener('resize',fitT);
- const W=ms=>new Promise(r=>setTimeout(r,ms));
- const onV=(el,fn)=>{const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){o.disconnect();fn()}},{threshold:.3});o.observe(el)};
- onV($('#ty1'),()=>{const g=[...document.querySelectorAll('#ty1 .grid div')];let i=0;g[0].classList.add('on');if(!RM)setInterval(()=>{g.forEach(x=>x.classList.remove('on'));i=(i+1)%g.length;g[i].classList.add('on')},1400)});
- onV($('#ty2'),()=>{const dot=$('#ty2i'),st=[...document.querySelectorAll('#ty2 .st')],rail=$('#ty2r'),d=$('#ty2d');let i=0;const step=()=>{st.forEach((x,k)=>x.classList.toggle('on',k===i));dot.style.left=(i*112+48)+'px';rail.style.transform=`translateX(${-i*148}px)`;d.textContent=3-Math.min(i,3)<1?'今':3-i;i=(i+1)%4};step();if(!RM)setInterval(step,1700)});
- onV($('#ty3'),async()=>{const a=$('#ty3a'),p=$('#ty3p'),o=$('#ty3o'),st=[...document.querySelectorAll('#ty3 .steps i')],n=$('#ty3n'),b=$('#ty3b');let left=6;
-  const show=k=>{[a,p,o].forEach((x,j)=>x.classList.toggle('on',j===k));st.forEach((x,j)=>x.classList.toggle('on',j<=k))};
-  if(RM){show(2);return}
-  while(true){show(0);await W(1800);show(1);await W(1800);show(2);left=left>1?left-1:6;n.textContent=left;b.style.width=(left/20*100+40)+'%';await W(2200)}});
- onV($('#ty4'),async()=>{const D=[{"n": "老街米店", "t": "開業 80 年的碾米店，老闆每天清晨四點就開機碾米。", "q": "米店靠什麼機器把稻穀變成白米？", "o": ["碾米機", "咖啡機"], "a": 0, "ic": "<rect x=\"10\" y=\"20\" width=\"28\" height=\"20\" rx=\"2\"/><path d=\"M6 20l18-12 18 12\"/><path d=\"M20 40V30h8v10\"/>"}, {"n": "百年廟埕", "t": "廟前廣場是社區的客廳，節慶時會擺滿流水席。", "q": "廟埕節慶時最常擺什麼？", "o": ["溜冰場", "流水席"], "a": 1, "ic": "<path d=\"M6 18h36M10 18l14-10 14 10M12 18v20M36 18v20M8 38h32M20 38V26h8v12\"/>"}, {"n": "港邊燈塔", "t": "守護漁船回港的白色燈塔，傍晚最適合拍照。", "q": "燈塔最重要的功能是？", "o": ["指引船隻", "收集雨水"], "a": 0, "ic": "<path d=\"M19 40l3-26h4l3 26z\"/><path d=\"M18 14h12M21 8h6v6h-6zM14 40h20\"/><path d=\"M30 10l8-3M30 13l8 2\" stroke-dasharray=\"2 2\"/>"}, {"n": "糖廠煙囪", "t": "日治時期的糖廠遺址，紅磚煙囪仍矗立在田中央。", "q": "糖廠以前主要生產什麼？", "o": ["鐵釘", "砂糖"], "a": 1, "ic": "<path d=\"M20 40l2-30h6l2 30z\"/><path d=\"M8 40h32M22 18h6M21 28h8\"/><path d=\"M27 8c2-3 6-3 7-6\"/>"}];const pins=[...document.querySelectorAll('#ty4 .pin')],card=$('#ty4c'),stars=[...document.querySelectorAll('#ty4 .st4 svg')],hint=$('#ty4h');let done=new Set(),user=false,busy=false;
-  const upd=()=>{$('#ty4n').textContent=done.size;stars.forEach((x,k)=>x.classList.toggle('on',k<done.size))};
-  function open(i){const d=D[i];pins.forEach((p,k)=>p.classList.toggle('cur',k===i));$('#ty4ic').innerHTML=d.ic;$('#ty4t').textContent=d.n;$('#ty4p').textContent=d.t;$('#ty4q').textContent='小問題：'+d.q;$('#ty4s').classList.remove('on');
-   const o=$('#ty4o');o.innerHTML='';d.o.forEach((t,k)=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.onclick=e=>{if(e.isTrusted)user=true;answer(i,k,b)};o.append(b)});card.classList.add('on');hint.style.opacity=0}
-  function answer(i,k,b){if(k===D[i].a){b.classList.add('ok');$('#ty4s').classList.add('on');done.add(i);pins[i].classList.add('done');upd()}else{b.classList.add('ng');setTimeout(()=>b.classList.remove('ng'),500)}}
-  pins.forEach((p,i)=>p.addEventListener('click',e=>{if(e.isTrusted)user=true;open(i)}));
-  if(RM)return;let i=0;
-  while(!user){await W(1200);if(user)break;open(i);await W(1500);if(user)break;const bs=[...$('#ty4o').children];answer(i,D[i].a,bs[D[i].a]);await W(1800);if(user)break;i=(i+1)%4;if(i===0){await W(600);done.clear();pins.forEach(p=>p.classList.remove('done'));upd()}}
- });
+ lb.innerHTML=BA[0].before;la.innerHTML=BA[0].after;curl.textContent=BA[0].url;$('#fb').textContent=BA[0].focus;$('#fw').textContent=BA[0].why;chg.innerHTML=BA[0].chg.map(x=>`<li><s>${x[0]}</s><b>${x[1]}</b></li>`).join('');fit();setPos(94);
+ tabs.children[0].setAttribute('aria-selected','true');
+ const o=new IntersectionObserver(es=>{if(es[0].isIntersecting){if(first)show(0);o.disconnect()}},{threshold:.35});o.observe(cmp);
 })();
 </script>
 </body>
