@@ -28,6 +28,12 @@ bash encode.sh frames-a a.wav amei-party-30s-1080p.mp4
 ffmpeg -i amei-party-30s-1080p.mp4 -vf fps=30 -c:v libx264 -preset slower -crf 28 -pix_fmt yuv420p -c:a aac -b:a 112k -movflags +faststart ../../party/promo-30s.mp4
 ```
 
+網頁裡的介面圖（婚禮尾牙頁 `f1`–`f4`、`styles/`，活動互動頁 `mode/`）也用同一批畫面產生，demo 改版後執行這行就會一起更新：
+
+```bash
+node web-images.mjs
+```
+
 檢查單一畫面：`node stills.mjs a out.png 2.9,10.5,22.6`（秒數）。
 
 ## 要改的地方

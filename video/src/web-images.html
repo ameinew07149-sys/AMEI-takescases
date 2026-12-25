@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><link rel="stylesheet" href="film.css"><style>
+html,body{width:1400px;height:auto;overflow:visible;background:#000}
+.f{position:relative;width:1400px;height:868px;overflow:hidden;background:radial-gradient(ellipse at 62% 34%,#4f3725,#231710 55%,#130d0a);font-family:"Noto Sans TC",sans-serif}
+.f canvas{position:absolute;inset:0}
+.w{position:absolute;border-radius:12px;overflow:hidden;box-shadow:0 0 0 7px #0a0706,0 0 90px 10px rgba(240,236,205,.28)}.w img{display:block;width:100%}
+.pl{position:absolute;z-index:5;font-weight:700;font-size:25px;letter-spacing:.1em;color:#f6dca0;background:#1a1310;border:2px solid rgba(228,183,94,.55);border-radius:99px;padding:5px 24px}
+.con{position:absolute;left:484px;top:624px;width:872px;height:206px;border-radius:14px;overflow:hidden;background:#f3f1e6;box-shadow:0 0 0 2px rgba(228,183,94,.35),0 30px 60px rgba(0,0,0,.4)}
+.con img{position:absolute;left:0;top:0;width:872px;filter:blur(7px);transform:scale(1.03);opacity:.85}
+.con b{position:absolute;left:50%;top:54%;transform:translate(-50%,-50%);background:#1b1310;color:#fff;font-size:25px;font-weight:700;border-radius:99px;padding:10px 32px;letter-spacing:.05em}
+.dot{position:absolute;height:0;border-top:4px dashed rgba(228,183,94,.8)}.dot::after{content:"";position:absolute;right:-6px;top:-11px;width:18px;height:18px;border-radius:50%;background:#f0b84e;box-shadow:0 0 16px #f0b84e}
+.dot.v{height:auto;width:0;border-top:0;border-left:4px dashed rgba(228,183,94,.8)}.dot.v::after{right:-7px;top:auto;bottom:-8px}
+.e{position:absolute;z-index:6;filter:drop-shadow(0 8px 10px rgba(0,0,0,.35))}
+.phw{position:absolute;transform-origin:0 0}
+#f4{height:847px;background:radial-gradient(ellipse at 50% 30%,#3b291d,#17100c 75%)}
+.sk{position:absolute;width:420px}.sk h4{font-size:29px;color:#fff;font-weight:700;margin-bottom:14px;display:flex;align-items:center;gap:14px}.sk h4 span{font-size:21px;color:#e4b75e;border:2px solid rgba(228,183,94,.5);border-radius:99px;padding:1px 16px;font-weight:500;letter-spacing:.1em}
+.sk .sw{width:404px;border-radius:9px;overflow:hidden;box-shadow:0 22px 44px rgba(0,0,0,.5)}.sk .sw img{width:100%;display:block}
+</style></head><body>
+<div class="f" id="f1"></div><div class="f" id="f2"></div><div class="f" id="f3"></div><div class="f" id="f4"></div>
+<script>
+(()=>{ const $=s=>document.querySelector(s), rng=s=>()=>{ s=(s+0x6D2B79F5)>>>0; let t=s; t=Math.imul(t^(t>>>15),t|1); t^=t+Math.imul(t^(t>>>7),t|61); return ((t^(t>>>14))>>>0)/4294967296; };
+const ph=(f,h=824)=>`<div class="ph" style="--phh:${h}px"><div class="scr"><img src="gen/cap/${f}.png"></div><div class="glare"></div></div>`;
+const hand=(x,y,s=1,r=-18)=>`<div class="hand" style="left:${x-96}px;top:${y-14}px;transform-origin:96px 14px;transform:rotate(${r}deg) scale(${s});z-index:7">${HAND}</div>`;
+const HAND=`<svg viewBox="0 0 230 420" width="230" height="420"><path d="M44 250c-4 60 18 100 40 122h104c14-40 22-84 14-150-4-28-44-32-52-12-6-24-42-26-50-4z" fill="#F3C9A5"/><path d="M52 262c-30-32-52-44-44-62 8-16 36-2 62 26z" fill="#F3C9A5"/><rect x="66" y="8" width="60" height="250" rx="30" fill="#F3C9A5"/><rect x="77" y="17" width="38" height="40" rx="18" fill="#FBE6D6"/><path d="M126 212c4 16 4 30 0 46M160 216c4 14 4 28 0 40" stroke="rgba(120,60,30,.28)" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M70 366h132l10 54H60z" fill="#2F3A4F"/><rect x="66" y="356" width="140" height="22" rx="10" fill="#fff"/></svg>`;
+const three=(id,p,w,c,extra='')=>{ $('#'+id).innerHTML=`<canvas width="1400" height="868"></canvas><div class="phw" style="left:34px;top:46px;transform:scale(.96)">${ph(p)}</div><div class="w" style="left:484px;top:74px;width:872px"><img src="gen/cap/${w}.png"></div><div class="con"><img src="gen/cap/${c}.png"><b>完整版功能</b></div><span class="pl" style="left:60px;top:22px">賓客手機</span><span class="pl" style="left:510px;top:20px">投影牆・即時同步</span><span class="pl" style="left:510px;top:600px">主持後台</span><div class="dot" style="left:434px;top:300px;width:44px"></div><div class="dot v" style="left:1130px;top:572px;height:46px"></div>${extra}`;
+  const x=$('#'+id+' canvas').getContext('2d'), r=rng(id.charCodeAt(1)*7); for(let i=0;i<20;i++){ x.globalAlpha=.05+r()*.12; x.fillStyle=['#ffd98a','#ef9d8f','#fff3d6'][i%3]; x.beginPath(); x.arc(r()*1400,r()*868,24+r()*70,0,7); x.fill(); } };
+const em=(e,x,y,s,r=0)=>`<span class="e" style="left:${x}px;top:${y}px;font-size:${s}px;transform:rotate(${r}deg)">${e}</span>`;
+three('f1','web-g-done','w-cards','web-ctrl-cards',em('❤️',846,478,54,-10)+em('🎉',952,492,50,8)+em('❤️',1040,440,40,12)+em('👏',902,420,42,-6));
+three('f2','g-ok','web-w-quiz','web-ctrl-quiz');
+three('f3','web-g-light','web-w-light','web-ctrl-light');
+const SK=[['forest','森林系','婚禮'],['minimal','簡約白','婚禮'],['retro','復古港風','婚禮'],['classic','經典喜慶','尾牙'],['logistics','物流運輸','尾牙'],['tech','科技產業','尾牙']];
+$('#f4').innerHTML=SK.map(([k,n,o],i)=>`<div class="sk" style="left:${38+i%3*455}px;top:${i<3?34:440}px"><h4>${n}<span>${o}</span></h4><div class="sw"><img src="gen/cap/skin-w-${k}.png"></div><div class="phw" style="left:314px;top:124px;transform:scale(.29)">${ph('skin-g-'+k)}</div></div>`).join('');
+window.READY=(async()=>{ await document.fonts.ready; await Promise.all([...document.images].map(i=>i.decode())); return 1; })();
+})();
+</script></body></html>
