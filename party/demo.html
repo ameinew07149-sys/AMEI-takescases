@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>拾光互動遊戲｜婚禮．尾牙</title>
+<title>AMEI 互動套組｜婚禮．尾牙試玩</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&family=Noto+Sans+TC:wght@200;300;400;500;700;900&family=Noto+Serif+TC:wght@500;700;900&family=Cactus+Classical+Serif&family=Chiron+Hei+HK:wght@400;700&family=Chiron+Sung+HK:wght@500;900&family=JetBrains+Mono:wght@500;700&family=Saira+Stencil+One&display=swap">
@@ -856,11 +856,11 @@ main.duo #v-wall{position:sticky;top:12px}
 <body>
 
 <nav class="occ-tabs" id="occ-tabs" aria-label="場合">
-  <button type="button" class="occ-tab" data-occ="wedding">💐 婚禮互動<small>拾光祝福牆．賓客遊戲</small></button>
+  <button type="button" class="occ-tab" data-occ="wedding">💐 婚禮互動<small>祝福牆．賓客遊戲</small></button>
   <button type="button" class="occ-tab" data-occ="weiya">🧧 尾牙互動<small>產業套組．主持展示</small></button>
 </nav>
 <header class="topbar">
-  <div class="brand"><span class="brand-name" id="brand-name">拾光互動遊戲</span><span class="demo-tag" id="brand-tag">展示版</span></div>
+  <div class="brand"><span class="brand-name" id="brand-name">AMEI 互動套組</span><span class="demo-tag" id="brand-tag">展示版</span></div>
   <nav class="seg" id="view-seg" aria-label="切換畫面">
     <button type="button" data-view="duo" class="on">同步展示</button>
     <button type="button" data-view="guest">賓客手機</button>
@@ -1238,7 +1238,7 @@ function setOcc(o){
   brand(); fillGameSelect(); S.me.dept=null; S.me.side=null;
 }
 function brand(){
-  $('#brand-name').textContent = S.occ==='wedding' ? '拾光互動遊戲' : '尾牙互動套組';
+  $('#brand-name').textContent = 'AMEI 互動套組';
   $('#brand-tag').textContent = S.occ==='wedding' ? '婚禮展示版' : KITS[S.kit].label+'．'+KITS[S.kit].desc;
 }
 function setTpl(t){
