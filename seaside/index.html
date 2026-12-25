@@ -339,7 +339,7 @@ section.sec{padding:84px 0}
 .hero-grid.v2 .lead{font-size:1.02rem;margin:14px 0 22px}
 .tagline{display:flex;flex-wrap:wrap;gap:6px;margin-top:18px}
 .tagline span{font-size:.8rem;padding:.2em .8em;border-radius:99px;background:var(--sheet);border:1px solid var(--line);color:var(--soft)}
-@media (max-width:860px){.hero-grid.v2{grid-template-columns:1fr}.vid{max-width:420px;margin:0 auto}}
+@media (max-width:860px){.hero-grid.v2{grid-template-columns:1fr}.vid{max-width:720px;margin:0 auto}}
 
 /* 三端連動 */
 .trio{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
@@ -574,8 +574,8 @@ footer .r{margin-left:auto}
       <div class="tagline"><span>市集集章</span><span>走讀導覽</span><span>教學問答</span><span>問卷抽獎</span><span>NT$8,000 起</span></div>
     </div>
     <div class="vid reveal">
-      <video id="promo" muted loop playsinline autoplay preload="metadata" poster="img/poster-h.webp" aria-label="活動互動APP製作介紹影片">
-        <source src="promo-h.mp4" type="video/mp4">
+      <video id="promo" muted loop playsinline autoplay preload="metadata" width="1920" height="1080" poster="img/promo-30s.webp" aria-label="活動互動APP製作 30 秒介紹影片">
+        <source src="promo-30s.mp4" type="video/mp4">
       </video>
     </div>
   </div>
@@ -907,10 +907,9 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 renderCases(document.getElementById('case-list'), '../', 'seaside');
 document.querySelectorAll('#case-list .reveal').forEach(el=>io.observe(el));
 
-/* 首屏影片：手機用直式版 */
+/* 首屏影片 */
 (function(){
   const v = document.getElementById('promo'); if (!v) return;
-  if (matchMedia('(max-width:860px)').matches) { v.poster = 'img/poster-v.webp'; v.querySelector('source').src = 'promo-v.mp4'; v.load(); }
   if (matchMedia('(prefers-reduced-motion:reduce)').matches) { v.removeAttribute('autoplay'); v.controls = true; }
   else v.play().catch(() => { v.controls = true; });
 })();

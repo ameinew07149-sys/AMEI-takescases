@@ -2,9 +2,9 @@
 
 | 檔案 | 內容 |
 |---|---|
-| `amei-party-30s-web.mp4` | 婚禮・尾牙互動套組，1920×1080，30 fps，網站用輕量版 |
-| `amei-stamp-30s-web.mp4` | 活動互動 APP・集點套裝，1920×1080，30 fps，網站用輕量版 |
-| `amei-*-poster.jpg` | 影片封面 |
+| `../party/promo-30s.mp4` | 婚禮・尾牙互動套組，1920×1080，30 fps，網站首屏使用 |
+| `../seaside/promo-30s.mp4` | 活動互動 APP・集點套裝，1920×1080，30 fps，網站首屏使用 |
+| `../party/img/promo-30s.webp`、`../seaside/img/promo-30s.webp` | 影片封面 |
 | `src/` | 影片原始檔，可以改字、改秒數後重新輸出 |
 
 畫面使用網站上現行的 demo（`party/demo.html`、`seaside/*.html`）實際操作擷取，所以 demo 改版後重新執行一次，影片就會跟著更新。人物照片是 `people.js` 畫的插畫；配樂和音效由 `music.py` 合成，沒有使用外部素材。
@@ -20,6 +20,12 @@ node build.mjs && node cap.mjs && node cap2.mjs   # 從 demo 擷取畫面
 node render.mjs a frames-a                        # a＝婚禮尾牙，b＝集點
 python3 music.py a frames-a/sfx.json a.wav
 bash encode.sh frames-a a.wav amei-party-30s-1080p.mp4
+```
+
+網站用的輕量版：
+
+```bash
+ffmpeg -i amei-party-30s-1080p.mp4 -vf fps=30 -c:v libx264 -preset slower -crf 28 -pix_fmt yuv420p -c:a aac -b:a 112k -movflags +faststart ../../party/promo-30s.mp4
 ```
 
 檢查單一畫面：`node stills.mjs a out.png 2.9,10.5,22.6`（秒數）。
