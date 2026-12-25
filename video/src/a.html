@@ -1,0 +1,243 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>婚禮・尾牙互動套組 30s</title>
+<link rel="stylesheet" href="film.css">
+<style>
+:root{--serif:"Noto Serif TC",serif;--gold:#e4b75e;--gold2:#f6dca0;--rose:#ef9d8f;--ink:#f6efe4;--bg:#15100e}
+.h{font-family:var(--serif);font-weight:900;color:var(--ink);letter-spacing:.03em}
+.h em{font-style:normal;color:var(--gold)}
+.g .c{background:linear-gradient(180deg,#fbe9bd,#e4b75e 60%,#c9973c);-webkit-background-clip:text;background-clip:text;color:transparent}
+.shade{text-shadow:0 4px 30px rgba(0,0,0,.65)}
+.pill{display:inline-block;font-weight:700;font-size:34px;letter-spacing:.08em;padding:12px 32px;border-radius:99px;background:var(--gold);color:#2a1c10}
+/* 會場 */
+.venue{position:absolute;inset:0;transform-origin:960px 430px}
+.wallbox{position:absolute;left:320px;top:70px;width:1280px;height:720px;border-radius:6px;overflow:hidden;background:#1a1310;box-shadow:0 0 0 10px #0a0706,0 0 160px 30px var(--glow,rgba(228,183,94,.35))}
+.wallbox iframe,.wallbox>img{position:absolute;left:0;top:0;width:1280px;height:720px;border:0}
+.idle{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 40%,#3a2a20,#17100d 75%)}
+/* 第三鏡 */
+#s3 .bgc{position:absolute;inset:0;background:radial-gradient(ellipse at 34% 45%,#6b4a2e,#2a1a12 48%,#120c0a 85%)}
+.verb{position:absolute;left:1090px;display:flex;align-items:center;gap:30px}
+.verb .h{font-size:124px}
+.verb .n{font-family:var(--serif);font-weight:700;font-size:34px;color:var(--gold);width:52px}
+/* 第四鏡 */
+#s4 .bgc{position:absolute;inset:0;background:radial-gradient(ellipse at 70% 30%,#4a3423,#1d130e 55%,#0f0a08)}
+.bigbtn{position:absolute;left:960px;top:560px;width:860px;height:260px;margin:-130px 0 0 -430px;border-radius:130px;background:linear-gradient(180deg,#f9e0a6,#e4b75e 55%,#c08f36);box-shadow:0 26px 0 #7d5a1e,0 60px 90px rgba(0,0,0,.55),inset 0 6px 0 rgba(255,255,255,.55);display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-weight:900;font-size:104px;color:#2a1c10;letter-spacing:.08em}
+#s5 iframe{position:absolute;left:0;top:0;width:1280px;height:720px;border:0;transform-origin:0 0;transform:scale(1.5)}
+/* 第六鏡 */
+.skbg{position:absolute;inset:0}
+.skw{position:absolute;left:96px;top:226px;width:1240px;height:697.5px;border-radius:10px;overflow:hidden;box-shadow:0 50px 100px -20px rgba(0,0,0,.55)}
+.skw img{position:absolute;inset:0;width:100%;height:100%}
+.call{position:absolute;border:7px solid #fff;border-radius:18px;box-shadow:0 0 0 6px rgba(20,12,8,.45),inset 0 0 0 3px rgba(20,12,8,.3)}
+.chips{position:absolute;left:96px;top:962px;display:flex;gap:12px}
+.chip{font-weight:700;font-size:32px;padding:10px 25px;border-radius:99px;border:3px solid currentColor;letter-spacing:.06em;position:relative}
+.tag{position:absolute;right:96px;top:92px;font-weight:700;font-size:38px;letter-spacing:.08em}
+.grid6{position:absolute;left:150px;top:80px;width:1620px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+.grid6 img{width:100%;border-radius:10px;box-shadow:0 24px 50px rgba(0,0,0,.5);display:block}
+/* 片尾 */
+#s7{background:radial-gradient(ellipse at 34% 40%,#3a281b,#15100e 60%,#0c0807)}
+.qrcard{position:absolute;left:1330px;top:270px;width:420px;height:520px;border-radius:30px;background:#fffdf8;box-shadow:0 40px 90px rgba(0,0,0,.5);text-align:center;color:#2a1c10;padding:44px 44px 0}
+.qrcard img{width:332px;height:332px;display:block}
+.qrcard b{display:block;font-size:38px;margin-top:26px;letter-spacing:.1em}
+.note{position:absolute;right:40px;bottom:26px;font-size:20px;color:rgba(255,255,255,.55);letter-spacing:.08em}
+</style></head><body><div id="stage">
+
+<!-- 1・2 會場開場 → 掃碼加入 -->
+<section class="shot" id="s1"><div class="venue" id="v1"><canvas class="full" id="v1bg" width="1920" height="1080"></canvas>
+  <div class="wallbox" id="w1"><iframe id="wq"></iframe><div class="idle" id="idle1"></div>
+    <div class="abs h kt" id="t1a" style="left:0;width:1280px;text-align:center;top:180px;font-size:140px">婚禮、尾牙，</div>
+    <div class="abs h kt" id="t1b" style="left:0;width:1280px;text-align:center;top:360px;font-size:140px">只能坐著看？</div>
+    <div class="abs h g kt" id="t1c" style="left:0;width:1280px;text-align:center;top:270px;font-size:134px">這次，全場一起玩</div></div>
+  <canvas class="full" id="v1cr" width="1920" height="1080"></canvas></div>
+  <div class="abs" id="lowfade" style="inset:auto 0 0 0;height:470px;background:linear-gradient(180deg,transparent,rgba(10,6,4,.92) 62%)"></div>
+  <div class="abs h kt shade" id="t2" style="left:100px;top:812px;font-size:118px">掃 <em>QR code</em> 就加入</div>
+  <div class="abs" id="p2pill" style="left:104px;top:974px"><span class="pill">不用下載 App</span></div>
+  <div class="abs" id="ph2w" style="left:1400px;top:150px"></div>
+</section>
+
+<!-- 3 照片裝飾 -->
+<section class="shot" id="s3"><div class="bgc"></div><canvas class="full" id="s3bk" width="1920" height="1080"></canvas>
+  <div class="abs" id="ph3w" style="left:420px;top:128px;transform-origin:207px 412px"></div>
+  <div class="abs" id="ring3" style="left:300px;top:200px;width:210px"></div><img class="abs" id="badge3" src="gen/cap/badge.png" style="left:800px;top:470px;width:270px">
+  <div class="verb" id="vb1" style="top:170px"><span class="n">01</span><span class="h kt">拍照</span></div>
+  <div class="verb" id="vb2" style="top:350px"><span class="n">02</span><span class="h kt">加相框</span></div>
+  <div class="verb" id="vb3" style="top:530px"><span class="n">03</span><span class="h kt">貼貼紙</span></div>
+  <div class="verb" id="vb4" style="top:710px"><span class="n">04</span><span class="h kt">寫祝福</span></div>
+  <div class="abs" id="flash3" style="inset:0;background:#fff;opacity:0"></div>
+</section>
+
+<!-- 3b 照片上牆 -->
+<section class="shot" id="s3b"><div class="venue" id="v3"><canvas class="full" id="v3bg" width="1920" height="1080"></canvas>
+  <div class="wallbox" id="w3" style="--glow:rgba(240,240,215,.42)"><img src="gen/cap/w-cards-before.png"><img id="w3after" src="gen/cap/w-cards.png"></div>
+  <canvas class="full" id="v3cr" width="1920" height="1080"></canvas></div>
+  <img class="abs" id="fly" src="gen/cap/photo.jpg" style="left:0;top:0;width:368px;height:430px;object-fit:cover;object-position:50% 42%;border:14px solid #fff;box-sizing:content-box;box-shadow:0 30px 70px rgba(0,0,0,.5)">
+  <canvas class="full" id="cf3" width="1920" height="1080"></canvas><div id="hearts3"></div>
+  <div class="abs" style="inset:auto 0 0 0;height:420px;background:linear-gradient(180deg,transparent,rgba(10,6,4,.92) 62%)"></div>
+  <div class="abs h kt shade" id="t3" style="left:0;width:1920px;text-align:center;top:852px;font-size:136px">送出，<em>立刻上大螢幕</em></div>
+</section>
+
+<!-- 4 搶答 -->
+<section class="shot" id="s4"><div class="bgc"></div><canvas class="full" id="s4bk" width="1920" height="1080"></canvas>
+  <div id="s4a"><div class="abs h kt" id="t4" style="left:0;width:1920px;text-align:center;top:180px;font-size:132px">主持人<em>一鍵出題</em></div><div class="bigbtn" id="btn4">開始搶答</div></div>
+  <div id="s4b" class="abs" style="inset:0">
+    <div class="abs h kt" id="t4b" style="left:90px;top:120px;font-size:136px">全場</div><div class="abs h g kt" id="t4c" style="left:90px;top:290px;font-size:136px">手機搶答</div>
+    <div class="abs h kt" id="t4d" style="left:90px;top:120px;font-size:120px">越快答對</div><div class="abs h g kt" id="t4e" style="left:90px;top:280px;font-size:120px">分數越高</div>
+    <div class="abs" id="w4" style="left:730px;top:56px;width:1120px;height:630px"><div class="wallbox" style="left:0;top:0;transform-origin:0 0;transform:scale(.875);--glow:rgba(240,240,215,.35)"><iframe id="wq4"></iframe></div></div>
+    <div id="phs4"></div><canvas class="full" id="cf4" width="1920" height="1080"></canvas>
+  </div>
+</section>
+
+<!-- 5 燈海 -->
+<section class="shot" id="s5"><iframe id="wl"></iframe><canvas class="full" id="s5cr" width="1920" height="1080"></canvas></section>
+
+<!-- 6 客製 -->
+<section class="shot" id="s6"><div id="sk"></div>
+  <div class="call" id="call6"></div>
+  <div class="abs" id="s6b" style="inset:0;background:radial-gradient(ellipse at 50% 35%,#4a3423,#15100e 70%)"><div class="grid6" id="g6"></div><div class="abs h kt" id="t6b" style="left:0;width:1920px;text-align:center;top:872px;font-size:120px">每一場，<em>都長得不一樣</em></div></div>
+</section>
+
+<!-- 7 片尾 -->
+<section class="shot" id="s7"><canvas class="full" id="s7bk" width="1920" height="1080"></canvas>
+  <img class="abs" id="ico7" src="gen/amei-icon.svg" style="left:150px;top:210px;width:120px">
+  <div class="abs" id="br7" style="left:296px;top:226px;color:#f6dca0;font-size:42px;font-weight:700;letter-spacing:.1em;line-height:1.35">AMEI 阿梅<br><span style="font-size:28px;color:#bcae9b;font-weight:500">婚禮・尾牙互動套組</span></div>
+  <div class="abs h g kt" id="t7a" style="left:144px;top:400px;font-size:166px">互動體驗</div><div class="abs h g kt" id="t7b" style="left:144px;top:600px;font-size:166px">為你而設</div>
+  <div class="abs" id="ln7" style="left:150px;top:842px;font-size:38px;color:#f6efe4;letter-spacing:.06em">賓客手機 × 投影牆 × 主持後台，即時連動</div>
+  <div class="abs" id="ln7b" style="left:150px;top:912px;font-size:38px;font-weight:700;color:#e4b75e;letter-spacing:.06em">LINE 洽詢　lin.ee/y8NnuAy</div>
+  <div class="qrcard" id="qr7"><img src="gen/qr-party.svg"><b>掃碼試玩</b></div>
+</section>
+<div class="note" id="note" style="opacity:0">畫面為示範內容</div>
+</div>
+<script src="gen/gsap.min.js"></script><script src="people.js"></script><script src="harness.js"></script><script src="film.js"></script>
+<script>
+(()=>{ const {$,$$,tl,shot,draw,S,kin,pop,seq,ripple,tap,phone,rng,clamp,lerp,ease,confetti}=FILM;
+/* ---------- 會場背景與人群 ---------- */
+function venueBG(cv,tint='#e4b75e'){ const x=cv.getContext('2d'), g=x.createLinearGradient(0,0,0,1080); g.addColorStop(0,'#1d1410'); g.addColorStop(.5,'#3a271b'); g.addColorStop(1,'#140d0a'); x.fillStyle=g; x.fillRect(0,0,1920,1080);
+  // 天花板燈
+  const r=rng(9); for(let row=0;row<5;row++) for(let i=0;i<=16;i++){ const y=16+row*34, px=960+(i-8)*(150-row*16), R=20-row*2.6, q=x.createRadialGradient(px,y,0,px,y,R*3); q.addColorStop(0,'rgba(255,226,160,.9)'); q.addColorStop(.25,'rgba(255,205,120,.4)'); q.addColorStop(1,'rgba(255,190,90,0)'); x.fillStyle=q; x.beginPath(); x.arc(px,y,R*3,0,7); x.fill(); }
+  // 側簾
+  for(const sd of [0,1]) for(let i=0;i<7;i++){ const px=sd?1920-i*46-46:i*46; const q=x.createLinearGradient(px,0,px+46,0); q.addColorStop(0,'#2a1812'); q.addColorStop(.5,'#5b3626'); q.addColorStop(1,'#21120d'); x.fillStyle=q; x.globalAlpha=.8-i*.09; x.fillRect(px,0,46,860); } x.globalAlpha=1; }
+const R0=rng(77), CROWD=[]; // 由遠到近
+for(let row=0;row<7;row++){ const s=.42+row*row*.036+row*.09, y=700+row*46+row*row*4.2, gap=150*s, n=Math.ceil(2100/gap); for(let i=0;i<n;i++){ CROWD.push({row,s,x:-60+i*gap+(R0()-.5)*gap*.5+(row%2)*gap*.5,y:y+(R0()-.5)*16*s,h:R0(),arm:R0()<.62,sd:R0()<.5?-1:1,ph:R0()*6.28,lag:R0()}); } }
+const sprite=(()=>{const m={};return col=>{ if(m[col]) return m[col]; const c=document.createElement('canvas'); c.width=c.height=256; const x=c.getContext('2d'); x.fillStyle=col; x.fillRect(0,0,256,256); x.globalCompositeOperation='destination-in'; const g=x.createRadialGradient(128,128,0,128,128,128); g.addColorStop(0,'rgba(0,0,0,.95)'); g.addColorStop(.22,'rgba(0,0,0,.55)'); g.addColorStop(.55,'rgba(0,0,0,.14)'); g.addColorStop(1,'rgba(0,0,0,0)'); x.fillStyle=g; x.fillRect(0,0,256,256); return m[col]=c; };})();
+function crowd(cv,t,{lit=()=>0,col=()=>'#ffd98a',rim='rgba(255,214,140,.35)',lift=()=>1,from=0,dy=0,glow=0,base=['#1c1310','#080504']}={}){ const x=cv.getContext('2d'); x.clearRect(0,0,1920,1080); x.save(); x.translate(0,dy);
+  for(const p of CROWD){ if(p.row<from) continue; const {s}=p, sw=Math.sin(t*2.2+p.ph)*4*s, L=p.arm?clamp(lit(p,t)):0, up=p.arm?ease(lift(p,t)):0, px=p.x+sw, py=p.y; const k=p.row/6;
+    x.save(); x.translate(px,py); x.scale(s,s); const g=x.createLinearGradient(0,-60,0,220); g.addColorStop(0,base[0]); g.addColorStop(.6,base[1]); x.fillStyle=g; x.strokeStyle=rim; x.lineWidth=3;
+    // 舉起的手臂＋手機
+    if(up>.02){ const hx=p.sd*74, hy=lerp(120,-118-p.h*50,up); x.strokeStyle=base[1]; x.lineWidth=30; x.lineCap='round'; x.beginPath(); x.moveTo(p.sd*66,120); x.lineTo(hx,hy+34); x.stroke();
+      if(L>0){ x.globalAlpha=L*(glow||.6); const G=330; x.drawImage(sprite(col(p,t)),hx-G/2,hy-G/2,G,G); x.globalAlpha=1; }
+      x.fillStyle='#0c0a0a'; x.beginPath(); x.roundRect(hx-23,hy-44,46,84,9); x.fill(); x.fillStyle=L>0?col(p,t):'#2a2220'; x.globalAlpha=L>0?.35+.65*L:1; x.beginPath(); x.roundRect(hx-18,hy-38,36,72,5); x.fill(); x.globalAlpha=1; x.fillStyle=base[1]; x.beginPath(); x.arc(hx,hy+42,18,0,7); x.fill(); }
+    x.fillStyle=g; x.beginPath(); x.moveTo(-98,260); x.bezierCurveTo(-98,96,-62,72,-24,66); x.lineTo(24,66); x.bezierCurveTo(62,72,98,96,98,260); x.fill(); x.strokeStyle=rim; x.lineWidth=3; x.beginPath(); x.moveTo(-88,140); x.bezierCurveTo(-80,86,-54,74,-26,68); x.moveTo(26,68); x.bezierCurveTo(54,74,80,86,88,140); x.stroke();
+    x.fillStyle=g; x.beginPath(); if(p.h<.34){ x.ellipse(0,14,48,58,0,0,7); } else if(p.h<.62){ x.ellipse(0,20,43,48,0,0,7); x.moveTo(24,-40); x.arc(0,-40,24,0,7);} else x.ellipse(0,20,42,48,0,0,7); x.fill(); x.beginPath(); x.arc(0,18,44,Math.PI*1.12,Math.PI*1.88); x.stroke(); x.restore(); }
+  x.restore(); }
+function bokeh(cv,seed,cols,n=26){ const r=rng(seed), B=Array.from({length:n},()=>({x:r()*1920,y:r()*1080,r:30+r()*110,c:cols[Math.floor(r()*cols.length)],a:.05+r()*.16,v:8+r()*22,p:r()*6})); return t=>{ const x=cv.getContext('2d'); x.clearRect(0,0,1920,1080); B.forEach(b=>{ x.globalAlpha=b.a*(.75+.25*Math.sin(t*1.7+b.p)); x.fillStyle=b.c; x.beginPath(); x.arc(b.x+Math.sin(t*.5+b.p)*24,((b.y-b.v*t)%1240+1240)%1240-80,b.r,0,7); x.fill(); }); x.globalAlpha=1; }; }
+venueBG($('#v1bg')); venueBG($('#v3bg'));
+
+/* ========== 1・2  0–6s ========== */
+shot('s1',0,6);
+kin('#t1a',0,{st:.012,d:.3,out:1.8}); kin('#t1b',0.5,{st:.04,out:1.84}); kin('#t1c',2.06,{st:.04,out:3.04});
+tl.fromTo('#v1',{scale:1.02,y:6},{scale:1.1,y:0,duration:3.4,ease:'sine.inOut'},0); tl.to('#v1',{scale:1.1,x:-150,y:-4,duration:.7,ease:'power3.inOut'},3.25); tl.to('#v1',{scale:1.13,duration:2.1,ease:'none'},3.95);
+tl.fromTo('#idle1',{opacity:1},{opacity:0,duration:.25},3.34); tl.set('#w1',{'--glow':'rgba(228,183,94,.22)'},0); tl.to('#w1',{'--glow':'rgba(240,240,215,.5)',duration:.4},3.3);
+const dist=p=>Math.hypot(p.x-960,(p.y-880)*1.5)/1150;
+draw(0,6,t=>crowd($('#v1cr'),t,{lift:p=>(t-(p.x>930&&p.x<1040&&p.row===4?1.5:1.9+dist(p)*.95))*3.2,lit:p=>(t-(p.x>930&&p.x<1040&&p.row===4?1.72:2.05+dist(p)*.95))*5,rim:`rgba(255,214,140,${.2+.16*clamp((t-2)*1.2)})`,dy:lerp(0,95,ease((t-3.25)/.7)),glow:lerp(.75,.4,clamp((t-3.2)*2))}));
+S(0.02,'hit',.6); S(0.5,'hit',.5); S(1.72,'ding',.8); S(2.0,'rise',.9); for(let i=0;i<9;i++) S(2.12+i*.11,'spark',.5);
+$('#ph2w').innerHTML=phone('ph2',[['form','g-form'],['join','g-join']]);
+$('#ph2 .scr').insertAdjacentHTML('beforeend',`<div id="cam2" class="abs" style="inset:0;background:#23201e"><img src="gen/cap/w-cards-before.png" style="position:absolute;width:1700px;left:-1035px;top:120px;filter:brightness(.5) blur(5px)"><div class="abs" style="left:75px;top:250px;width:240px;height:240px;background:#fff;padding:22px;border-radius:14px"><img src="gen/qr-party.svg" style="width:196px;display:block"></div><svg class="abs" id="br2" style="left:45px;top:220px" width="300" height="300" fill="none" stroke="#ffd36b" stroke-width="9" stroke-linecap="round"><path d="M8 60V28Q8 8 28 8H60M240 8h32q20 0 20 20v32M292 240v32q0 20-20 20h-32M60 292H28q-20 0-20-20v-32"/></svg><div class="abs" style="left:0;width:390px;text-align:center;top:600px;color:#fff;font-size:24px;font-weight:700;letter-spacing:.1em">對準 QR code</div></div>`);
+tl.fromTo('#ph2w',{y:1000,rotation:14,rotationY:-30},{y:0,rotation:3,rotationY:-12,duration:.75,ease:'power4.out',immediateRender:true},3.45); tl.to('#ph2w',{rotation:1,rotationY:-5,y:-10,duration:1.8,ease:'none'},4.2);
+tl.fromTo('#br2',{scale:1.35,opacity:.3,transformOrigin:'50% 50%'},{scale:1,opacity:1,duration:.35,ease:'back.out(2)'},4.05); tl.set('#cam2',{opacity:0},4.5); seq($('#ph2'),[[0,'[data-k=form]'],[5.0,'[data-k=join]']]);
+S(3.45,'whoosh',.8); S(4.45,'beep',1);
+kin('#t2',3.7,{st:.03}); pop('#p2pill',4.5); S(4.5,'pop',.7); tl.fromTo('#lowfade',{opacity:0},{opacity:1,duration:.4},3.5);
+for(let i=0;i<11;i++) S(4.0+i*.16,'tick',.35);
+S(5.0,'pop',.8);
+
+/* ========== 3  6–9.25s ========== */
+shot('s3',6,9.3); draw(6,9.3,bokeh($('#s3bk'),5,['#ffd98a','#ef9d8f','#fff3d6']));
+$('#ph2 [data-k=join]').style.cssText='transform:scale(1.34);transform-origin:195px 330px';
+$('#ph3w').innerHTML=phone('ph3',[['0','g-ed0'],['1','g-ed1'],['2','g-ed2'],['3','g-ed4'],['c','g-comp']]);
+tl.set('#ph3w',{scale:1.24},0); tl.fromTo('#ph3w',{rotationY:26,rotation:-7,y:60},{rotationY:12,rotation:-3,y:0,duration:3,ease:'power2.out',immediateRender:false},6);
+tl.fromTo('#flash3',{opacity:.95},{opacity:0,duration:.35,ease:'power2.out',immediateRender:false},6.0); S(6.0,'shutter',1);
+seq($('#ph3'),[[0,'[data-k="0"]'],[6.5,'[data-k="1"]'],[7.0,'[data-k="2"]'],[7.5,'[data-k="3"]'],[8.25,'[data-k="c"]']]);
+[['#vb1',6.02],['#vb2',6.5],['#vb3',7.0],['#vb4',7.5]].forEach(([v,t],i)=>{ kin($(v+' .kt'),t,{st:.05,d:.35}); tl.fromTo(v+' .n',{opacity:0},{opacity:1,duration:.1},t); tl.fromTo(v,{color:'#e4b75e'},{x:0,duration:.01},t); tl.fromTo(v+' .c',{color:'#f6dca0'},{color:'#e4b75e',duration:.05,immediateRender:false},t); const nx=[6.5,7,7.5][i]; if(nx) tl.to(v+' .c',{color:'#8d7a63',duration:.25},nx); tl.to(v+' .c',{color:'#f6dca0',duration:.2},8.1+i*.06); });
+[6.5,7.0,7.5].forEach(t=>{ tl.fromTo('#ph3',{scale:1.05},{scale:1,duration:.3,ease:'back.out(3)',immediateRender:false},t); S(t,'stamp',.9); });
+tl.set('#ring3',{opacity:0},0); tl.set('#ring3',{opacity:1},6.66); tl.fromTo('#ring3',{x:-420,y:-160,scale:2.6,rotation:-70},{x:190,y:20,scale:.46,rotation:-12,duration:.34,ease:'power2.in',immediateRender:false},6.66); tl.set('#ring3',{opacity:0},7.0);
+tl.set('#badge3',{opacity:0},0); tl.set('#badge3',{opacity:1},7.16); tl.fromTo('#badge3',{x:700,y:-420,scale:2.2,rotation:70},{x:-150,y:-30,scale:.46,rotation:4,duration:.34,ease:'power2.in',immediateRender:false},7.16); tl.set('#badge3',{opacity:0},7.5);
+S(8.25,'whoosh',.4); tap($('#ph3w'),12+284,12+768,8.75,{color:'#e4b75e',sound:'tap'}); S(8.8,'send',1);
+tl.to('#ph3w',{scale:1.5,x:260,y:-560,rotation:-10,opacity:1,duration:.4,ease:'power3.in'},8.92);
+
+/* ========== 3b 照片上牆 9.25–12s ========== */
+shot('s3b',9.3,12.02);
+tl.fromTo('#v3',{scale:1.22},{scale:1.08,duration:1.0,ease:'power2.out'},9.3); tl.to('#v3',{scale:1.13,duration:1.8,ease:'none'},10.3);
+{ // 牆上照片中心（牆座標 234,407）→ 舞台座標（venue scale 1.08，原點 960,430）
+  const cx=320+234, cy=70+407, k=1.08, fx=960+(cx-960)*k, fy=430+(cy-430)*k; const W=368+28,H=430+28;
+  tl.fromTo('#fly',{x:960-W/2,y:470-H/2,scale:2.7,rotation:-14,opacity:1},{x:fx-W/2,y:fy-H/2,scale:k*.985,rotation:2.7,duration:.68,ease:'power3.in',immediateRender:true},9.3); tl.set('#fly',{opacity:0},10.0); }
+tl.set('#w3after',{opacity:0},0); tl.set('#w3after',{opacity:1},10.0);
+tl.fromTo('#w3',{x:0,y:0},{keyframes:[{x:-14,y:10,duration:.04},{x:12,y:-8,duration:.05},{x:-7,y:4,duration:.05},{x:0,y:0,duration:.08}],immediateRender:false},10.0); S(9.35,'whoosh',1); S(10.0,'impact',1);
+tl.fromTo('#w3',{'--glow':'rgba(255,250,220,1)'},{'--glow':'rgba(240,240,215,.42)',duration:.7,immediateRender:false},10.0);
+confetti($('#cf3'),10.0,{x:560,y:470,n:130,life:2.05});
+kin('#t3',10.0,{st:.035}); S(10.0,'crowd',.9);
+draw(9.3,12.02,t=>crowd($('#v3cr'),t,{lift:p=>p.h>.35?1:0,lit:p=>.8,glow:.32,dy:105,col:()=> '#ffe9b8',rim:'rgba(250,248,220,.36)'}));
+{ const em=['❤️','🎉','👏','🥂','❤️','💐'], r=rng(21); for(let i=0;i<22;i++){ const d=document.createElement('div'); d.className='abs'; d.textContent=em[i%6]; d.style.cssText=`left:${140+r()*1640}px;top:${800+r()*120}px;font-size:${48+r()*46}px`; $('#hearts3').append(d); const t=10.1+i*.075; tl.fromTo(d,{y:60,scale:.2,opacity:0},{y:-120,scale:1,opacity:1,duration:.25,ease:'back.out(2)',immediateRender:true},t); tl.to(d,{y:-520-r()*320,x:(r()-.5)*180,opacity:0,duration:1.35,ease:'power1.in'},t+.25); if(i%4===0) S(t,'pop',.4);} }
+
+/* ========== 4  12–17s ========== */
+shot('s4',12.02,17); draw(12,17,bokeh($('#s4bk'),8,['#ffd98a','#8fb89a','#ef9d8f'],18));
+kin('#t4',12.02,{st:.03,d:.35}); tl.fromTo('#btn4',{scale:.7,opacity:0},{scale:1,opacity:1,duration:.32,ease:'back.out(2)',immediateRender:true},12.05);
+tap($('#s4a'),1080,585,12.55,{color:'#fff',scale:1.7,from:[300,420],inn:.28,sound:'press'}); tl.to('#btn4',{y:20,boxShadow:'0 6px 0 #7d5a1e,0 20px 40px rgba(0,0,0,.55),inset 0 6px 0 rgba(255,255,255,.55)',duration:.06},12.5); tl.to('#btn4',{y:0,duration:.1},12.64);
+tl.set('#s4a',{display:'none'},12.8); tl.set('#s4b',{display:'none'},0); tl.set('#s4b',{display:'block'},12.8); S(12.75,'whoosh',.8);
+tl.fromTo('#w4',{scale:.7,y:-260,rotationX:-30,opacity:0},{scale:1,y:0,rotationX:0,opacity:1,duration:.45,ease:'power4.out',immediateRender:true},12.8);
+kin('#t4b',12.85,{out:14.8}); kin('#t4c',12.95,{out:14.84}); kin('#t4d',15.12); kin('#t4e',15.28);
+const TAPS=[[13.25,0,'g-ok'],[13.5,1,'g-no'],[13.75,0,'g-ok2'],[14.0,2,'g-no'],[14.25,0,'g-ok']];
+{ const host=$('#phs4'), order=[2,0,4,1,3], xs=[-10,366,753,1140,1516], sl=['#2F3A4F','#E9A79B','#7B4F6E','#5E7F6A','#C8574E'], sk=['#F3C9A5','#F7D6B8','#EDBB93','#E2A97E','#F3C9A5'];
+  order.forEach((slot,n)=>{ const [t,k,res]=TAPS[n], id='p4'+slot, w=document.createElement('div'); w.className='abs'; w.style.cssText=`left:${xs[slot]}px;top:${676+Math.abs(slot-2)*14}px;transform-origin:207px 0px;z-index:${slot===2?5:3}`; w.innerHTML=phone(id,[['q','g-q'],['s','g-sent'+k],['r',res]]); host.append(w);
+    tl.set(w,{scale:.66},0); tl.fromTo(w,{y:620,rotation:(slot-2)*9},{y:0,rotation:(slot-2)*2,duration:.5,ease:'back.out(1.3)',immediateRender:true},12.85+slot*.05);
+    seq($('#'+id),[[0,'[data-k=q]'],[t+.06,'[data-k=s]'],[15.0,'[data-k=r]']]);
+    const bx=k%2?282:114, by=k>1?560:235; tap(w,bx+8,by+8,t,{color:'#fff',skin:sk[slot],sleeve:sl[slot],scale:1.25,from:[200,420],inn:.24,sound:'tap'+(n%3)});
+    tl.to(w,{y:-34,duration:.12,ease:'power2.out'},15.0); tl.to(w,{y:0,duration:.3,ease:'bounce.out'},15.12); }); }
+S(15.0,'reveal',1); S(15.05,'crowd',.6); confetti($('#cf4'),15.0,{x:1080,y:560,n:90,life:1.95,seed:8,cols:['#e4b75e','#fff','#62c29a','#ef9d8f']});
+for(let i=0;i<8;i++) S(13.0+i*.25,'clock',.3);
+
+/* ========== 5  17–20s 燈海 ========== */
+shot('s5',17,20);
+const HUE=(x,t)=>`hsl(${(x/4.5+t*80)%360} 90% 65%)`;
+const mode=t=>t<18?'wave':t<19?'sync':'rainbow';
+draw(17,20,t=>{ const u=t-17, m=mode(t); crowd($('#s5cr'),t,{from:3,dy:150-60*ease(u/1.2),lift:()=>1,base:['#0c0a0c','#020203'],rim:'rgba(255,255,255,.14)',
+  col:p=>m==='rainbow'?`hsl(${Math.round(((p.x/4.5+t*80)%360)/12)*12} 90% 65%)`:m==='wave'?'#ffd36b':'#ff8fa3', lit:p=>m==='wave'?.25+.75*Math.max(0,Math.sin(u*Math.PI*2-p.x/300)):m==='sync'?.45+.55*Math.abs(Math.cos(u*Math.PI)):1}); });
+S(17,'boom',1); S(18,'swell',.7); S(19,'swell',.9);
+
+/* ========== 6  20–27s 客製 ========== */
+shot('s6',20,27);
+const SK=[['forest','森林系','婚禮','配色','linear-gradient(120deg,#e9eedf,#aebf9d)','#24361d',null],['minimal','簡約白','婚禮','字型','linear-gradient(120deg,#f7f5f2,#d2ccc3)','#2b2826',[120,236,296,84]],['retro','復古港風','婚禮','相框與標章','linear-gradient(120deg,#1a5148,#0a2621)','#ffe6b8',[146,384,398,480]],['classic','經典喜慶','尾牙','遊戲名稱','linear-gradient(120deg,#7a1814,#2a0706)','#f6dca0',[646,252,176,70]],['logistics','物流運輸','尾牙','公司名稱與 LOGO','linear-gradient(120deg,#f4c21b,#e59a12)','#17191c',[120,232,316,116]],['tech','科技產業','尾牙','題目內容','linear-gradient(120deg,#0f2558,#070d20)','#cfefff',null]];
+{ const sk=$('#sk'); SK.forEach(([id,nm,oc,cp,bg,ink,box],i)=>{ const t=20+i, d=document.createElement('div'); d.className='abs'; d.style.cssText=`inset:0;z-index:${i+1}`; d.innerHTML=`<div class="skbg" style="background:${bg}"></div><div class="skw"><img src="gen/cap/skin-w-${id}.png"></div><div class="abs" style="left:1420px;top:196px;transform-origin:207px 412px">${phone('sk'+i,[['a','skin-g-'+id]])}</div><div class="abs h kt" style="left:96px;top:66px;font-size:112px;color:${ink}">全部，換成你的</div><div class="tag" style="color:${ink}"><span style="opacity:.65">${oc}</span>　${nm}</div><div class="chips" style="color:${ink}">${SK.map((q,j)=>`<span class="chip" style="${j===i?`background:${ink};border-color:${ink};color:${['#f3f1ea','#fff','#0f3a33','#3a0b0b','#f4c21b','#0b1530'][i]}`:''}">${q[3]}</span>`).join('')}</div>`; sk.append(d);
+    if(i){ tl.fromTo(d,{clipPath:'polygon(130% 0,130% 0,100% 100%,100% 100%)'},{clipPath:'polygon(-30% 0,130% 0,100% 100%,-60% 100%)',duration:.32,ease:'power3.inOut',immediateRender:true},t-.14); }
+    tl.fromTo(d.children[1],{scale:.94,rotation:-1.2},{scale:1,rotation:0,duration:.4,ease:'back.out(2.4)',immediateRender:false},t); tl.fromTo(d.children[2],{y:50,rotation:9},{y:0,rotation:3,duration:.45,ease:'back.out(2)',immediateRender:false},t);
+    tl.fromTo(d.querySelectorAll('.chip')[i],{scale:1.25},{scale:1,duration:.3,ease:'back.out(3)',immediateRender:false},t); S(t,i?'flip':'hit',1); });
+  // 框出被換掉的位置
+  const call=$('#call6'); tl.set(call,{opacity:0},0); SK.forEach((s,i)=>{ const t=20+i, b=i===0?[86,216,1260,718]:i===5?[1474,282,312,66]:s[6]; tl.set(call,{left:b[0],top:b[1],width:b[2],height:b[3],rotation:i===5?3:0,borderColor:i===4?'#fff':i<2?'#e08a2c':'#ffd36b'},t+.22); tl.fromTo(call,{opacity:0,scale:1.12},{opacity:1,scale:1,duration:.22,ease:'back.out(3)',immediateRender:false},t+.24); tl.to(call,{opacity:0,duration:.1},t+.84); S(t+.24,'tick',.6); });
+  $('#sk').style.cssText='position:absolute;inset:0'; $('#call6').style.zIndex=20; $('#s6b').style.zIndex=30; }
+kin($('#sk .kt'),19.9,{st:.03,d:.35});
+$('#g6').innerHTML=SK.map(s=>`<img src="gen/cap/skin-w-${s[0]}.png">`).join('');
+tl.set('#s6b',{opacity:0},0); tl.set('#s6b',{opacity:1},25.86); $$('#g6 img').forEach((im,i)=>{ const c=i%3-1; tl.fromTo(im,{scale:2.2,x:-c*500,y:i<3?320:-300,opacity:0},{scale:1,x:0,y:0,opacity:1,duration:.5,ease:'power4.out',immediateRender:true},25.86+i*.025); }); kin('#t6b',25.98,{st:.03,d:.4}); S(25.86,'impact',.8);
+
+/* ========== 7  27–30s 片尾 ========== */
+shot('s7',27,31); draw(27,31,bokeh($('#s7bk'),12,['#ffd98a','#ef9d8f','#fff3d6'],20));
+pop('#ico7',26.8,{rotation:-20}); tl.fromTo('#br7',{opacity:0,x:-40},{opacity:1,x:0,duration:.4,ease:'power3.out',immediateRender:true},26.85);
+kin('#t7a',26.88,{st:.045}); kin('#t7b',27.08,{st:.045}); tl.fromTo('#ln7',{opacity:0,y:24},{opacity:1,y:0,duration:.45,ease:'power3.out',immediateRender:true},27.6);
+tl.fromTo('#ln7b',{opacity:0,y:24},{opacity:1,y:0,duration:.45,ease:'power3.out',immediateRender:true},27.75); tl.fromTo('#qr7',{y:120,rotation:8,opacity:0},{y:0,rotation:0,opacity:1,duration:.5,ease:'back.out(1.6)',immediateRender:true},26.95); S(27,'hit',1); S(27.2,'whoosh',.5); S(28.0,'final',1);
+tl.set('#note',{opacity:0},0); tl.set('#note',{opacity:1},3.6); tl.set('#note',{opacity:0},27); $('#note').style.zIndex=99; tl.set('#note',{color:'rgba(255,255,255,.55)'},0); tl.set('#note',{color:'rgba(40,30,20,.6)'},20); tl.set('#note',{color:'rgba(255,255,255,.55)'},22); tl.set('#note',{color:'rgba(20,15,10,.7)'},24); tl.set('#note',{color:'rgba(255,255,255,.55)'},25);
+tl.set('#note',{left:'auto',right:40,top:'auto',bottom:26},0); tl.set('#note',{right:'auto',left:96,top:610,bottom:'auto'},12.02); tl.set('#note',{left:'auto',right:40,top:'auto',bottom:26},17); tl.set('#note',{right:'auto',left:100,bottom:14},20); tl.set('#note',{left:'auto',right:40,bottom:26},25.86);
+tl.set({}, {}, 30.5);
+
+/* ---------- 即時驅動真實 demo 投影牆 ---------- */
+const NM=['小芸','阿凱','美玲阿姨','室友阿哲','佩佩','志豪','雅婷','表哥阿傑','宜蓁','大舅','小米','Ruby'];
+let kq='',k4=''; let WQ,W4,WL;
+function lobby(n){ if(kq===n) return; kq=n; ev(WQ,`st.phase='lobby'; st.players=${JSON.stringify(NM)}.slice(0,${n}).map((x,i)=>qP(x,i===0)); RW();`); }
+draw(3.2,6,t=>lobby(t<4.0?0:Math.min(12,1+Math.floor((t-4.0)/.16))));
+const ANS=[0,1,0,2,0,0,0,3,0,1,0,0];
+draw(12.8,17,t=>{ const n=t<13.25?0:t>=14.5?12:Math.min(11,1+Math.floor((t-13.25)*8.4)), rv=t>=15, key=rv?'r':'q'+n;
+  if(k4!==key){ k4=key; ev(W4,rv?`st.phase='reveal'; st.players.forEach((p,i)=>p.ans=${JSON.stringify(ANS)}[i]); RW();`:`st.phase='q'; st.i=0; st.players.forEach((p,i)=>p.ans=i<${n}?${JSON.stringify(ANS)}[i]:null); RW();`); }
+  const d=W4.document; if(!rv){ const r=clamp(1-(t-12.9)/2.35,.06,1), b=d.querySelector('#qbar'), s=d.querySelector('#qsec'); b.style.transform=`scaleX(${r})`; s.textContent=Math.ceil(r*12); }
+  else { const c=[0,0,0,0]; ANS.forEach(a=>c[a]++); d.querySelectorAll('.vb-b').forEach((e,i)=>e.style.height=12+108*c[i]/8*FILM.ease((t-15)/.55)+'px'); } });
+draw(17,20,t=>{ const u=t-17, m=mode(t), n=Math.min(1,u/1.1); ev(WL,`st.mode='${m==='wave'?'wave':m}'; st.color='${m==='wave'?'#ffd36b':'#ff8fa3'}'; (()=>{const D=[...st.dots].sort((a,b)=>a.__k-b.__k); D.forEach((d,i)=>d.on=i<D.length*${(.12+.88*n).toFixed(4)});})(); G.light.cnt(); __now=${(u*1000).toFixed(2)}; G.light.frame(__now);`); });
+window.READY=(async()=>{
+  $('#ring3').innerHTML=`<img style="width:100%" src="${(await (await fetch('gen/cap/stk-ring.txt')).text()).replace(/"/g,'&quot;')}">`;
+  [WQ,W4,WL]=await Promise.all([PARTY.open($('#wq'),{game:'quiz'}),PARTY.open($('#wq4'),{game:'quiz'}),PARTY.open($('#wl'),{game:'light'})]);
+  ev(W4,`st.i=0; st.players=${JSON.stringify(NM)}.map((x,i)=>qP(x,i===0));`);
+  ev(WL,`st.msg='每支手機，都是一盞燈'; RW(); st.t0=0; st.dots.forEach(d=>d.__k=Math.random()); document.querySelector('.lt-join').style.display='none'; document.querySelector('.lt-msg').style.fontSize='72px'; document.querySelector('.lt-msg').style.fontFamily='"Noto Serif TC",serif'; document.querySelector('.lt-msg').style.fontWeight=900;`);
+  await FILM.ready(); FILM.seek(0); return FILM.sfx.slice().sort((a,b)=>a[0]-b[0]); })();
+})();
+</script></body></html>

@@ -1,0 +1,5 @@
+node_modules/
+gen/
+frames-*/
+*.wav
+package-lock.json

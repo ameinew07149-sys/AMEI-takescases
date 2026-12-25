@@ -1,0 +1,211 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><title>活動互動 APP・集點套裝 30s</title>
+<link rel="stylesheet" href="film.css">
+<style>
+:root{--hand:"LXGW WenKai TC",serif;--mono:"IBM Plex Mono",monospace;--paper:#E8EDE9;--sheet:#F8F8F2;--ink:#22313A;--sea:#3D7585;--deep:#1C3F4B;--sun:#E4A04A;--roe:#B4613A;--line:#C9D3CF}
+#stage{color:var(--ink)}
+.st{position:absolute;font-family:var(--hand);font-weight:700;letter-spacing:.03em;background:var(--sheet);padding:.02em .32em .06em;box-shadow:0 14px 34px -8px rgba(28,63,75,.45);transform-origin:0 50%}
+.st em{font-style:normal;color:var(--roe)}
+.st.dk{background:var(--ink);color:var(--sheet)} .st.dk em{color:#F2C078}
+.tape{position:absolute;width:170px;height:42px;background:rgba(228,160,74,.62)}
+.paperbg{position:absolute;inset:0;background-color:var(--paper);background-image:linear-gradient(rgba(61,117,133,.09) 2px,transparent 2px),linear-gradient(90deg,rgba(61,117,133,.09) 2px,transparent 2px);background-size:54px 54px}
+.blur{filter:blur(9px);transform:scale(1.04)}
+/* 紙本集章卡 */
+.card6{position:absolute;left:1070px;top:200px;width:760px;height:560px;background:#F6F1E3;border-radius:14px;box-shadow:0 40px 80px -20px rgba(28,40,50,.6);padding:34px 48px}
+.card6 h4{font-family:var(--hand);font-size:52px;text-align:center;letter-spacing:.3em;color:#7b776b;border-bottom:4px dotted #c9c2ae;padding-bottom:16px}
+.card6 .g{display:grid;grid-template-columns:repeat(3,1fr);gap:26px 40px;margin-top:32px;justify-items:center}
+.card6 .g>div{position:relative;width:168px;height:168px;border:5px dashed #cfc8b4;border-radius:50%}
+.card6 .g i{position:absolute;inset:6px;border-radius:50%;border:9px solid #a9543c;color:#a9543c;display:flex;align-items:center;justify-content:center;font:700 74px var(--hand);font-style:normal}
+/* 攤位立牌 */
+.sign{position:absolute;background:var(--sheet);border-radius:18px;box-shadow:0 40px 80px -20px rgba(28,40,50,.55);text-align:center}
+.sign .k{font-family:var(--mono);font-weight:600;color:var(--roe);letter-spacing:.16em;font-size:24px}
+.sign .n{font-family:var(--hand);font-weight:700;font-size:58px}
+.code{font-family:var(--hand);font-weight:700;font-size:150px;letter-spacing:.14em;text-indent:.14em;border:7px dashed var(--sea);border-radius:26px;line-height:1.35}
+.small{font-size:30px;color:#5E6E73;font-weight:500}
+.rays{position:absolute;width:900px;height:900px;border-radius:50%;background:repeating-conic-gradient(rgba(255,236,190,.95) 0 9deg,rgba(255,236,190,0) 9deg 20deg);-webkit-mask-image:radial-gradient(circle,#000 22%,transparent 68%);mask-image:radial-gradient(circle,#000 22%,transparent 68%)}
+.slot{position:absolute;width:132px;height:132px;border-radius:50%;border:5px dashed rgba(34,49,58,.4);background:rgba(248,248,242,.75)}
+.pola{position:absolute;background:#fff;box-shadow:0 50px 90px -20px rgba(28,63,75,.55);padding:30px 30px 0}
+/* 後台 */
+.dash{position:absolute;left:730px;top:70px;width:1110px;height:900px;border-radius:28px;background:var(--sheet);overflow:hidden;box-shadow:0 50px 100px -20px rgba(28,63,75,.6)}
+.dash .hd{height:104px;background:var(--ink);color:#fff;display:flex;align-items:center;padding:0 44px;font-weight:700;font-size:40px;gap:20px}
+.dash .hd i{width:22px;height:22px;border-radius:50%;background:#58c46e}
+.dash .hd span{margin-left:auto;font-weight:500;font-size:26px;opacity:.75}
+.num{position:absolute;top:140px;width:322px;height:176px;border-radius:20px;background:#E6EAEA;padding:20px 28px}
+.num b{display:block;font:600 84px/1.1 var(--mono);letter-spacing:-.02em}.num small{font-size:28px;color:#4d5d63;font-weight:500}
+.feed{position:absolute;left:44px;width:1022px;height:76px;border-radius:16px;background:#E6EAEA;display:flex;align-items:center;padding:0 30px;font-size:32px;font-weight:500}
+.feed span{margin-left:auto;font-size:26px;color:#5E6E73}
+.feed.hot{background:#F9E6CB;box-shadow:inset 0 0 0 4px var(--sun)}
+.chips{position:absolute;display:flex;gap:18px}
+.chip{font-weight:700;font-size:36px;padding:12px 32px;border-radius:99px;background:rgba(248,248,242,.55);color:var(--ink);letter-spacing:.06em}
+.lab{position:absolute;font-family:var(--hand);font-weight:700;font-size:54px;width:414px;text-align:center}
+.qrcard{position:absolute;left:1330px;top:250px;width:420px;height:530px;border-radius:14px;background:#fff;box-shadow:0 40px 80px -20px rgba(28,63,75,.55);text-align:center;padding:50px 44px 0}
+.qrcard img{width:332px;height:332px;display:block}.qrcard b{display:block;font-family:var(--hand);font-size:46px;margin-top:24px;letter-spacing:.1em}
+.note{position:absolute;right:40px;bottom:22px;font-size:20px;letter-spacing:.08em;color:rgba(34,49,58,.72);z-index:99}
+</style></head><body><div id="stage">
+
+<section class="shot" id="b1"><canvas class="full" id="c1" width="1920" height="1080"></canvas>
+  <div class="st kt" id="h1a" style="left:100px;top:210px;font-size:112px">集章活動，</div><div class="st kt" id="h1b" style="left:100px;top:380px;font-size:112px">只是跑點蓋章？</div>
+  <div class="st dk kt" id="h1c" style="left:100px;top:290px;font-size:128px">這次，<em>換個玩法</em></div>
+  <div class="abs" id="flip" style="inset:0;transform-style:preserve-3d;transform-origin:1420px 480px">
+    <div class="card6" id="card6"><h4>集章卡</h4><div class="g"><div><i>章</i></div><div><i>章</i></div><div><i>章</i></div><div></div><div></div><div></div></div></div></div>
+  <div class="abs" id="ph1w" style="left:1213px;top:60px;transform-origin:207px 434px"></div>
+</section>
+
+<section class="shot" id="b2"><canvas class="full" id="c2" width="1920" height="1080"></canvas>
+  <div class="sign" id="sg2" style="left:120px;top:96px;width:540px;height:800px;padding:52px 40px 0"><div class="tape" style="left:185px;top:-20px;transform:rotate(-3deg)"></div><div class="k">QIEDING SEASIDE</div><div class="n" style="margin-top:6px">阿嬤的烏魚子</div>
+    <img src="gen/qr-seaside.svg" style="width:380px;display:block;margin:30px auto 0"><div class="small" style="margin-top:34px">掃描 QR code<br>跟攤主聊兩句，找到本攤暗號</div></div>
+  <div class="st kt" id="h2a" style="left:706px;top:300px;font-size:100px">掃 <em>QR code</em></div><div class="st dk kt" id="h2b" style="left:706px;top:452px;font-size:94px">市集變成遊戲</div>
+  <div class="abs" id="pl2" style="left:712px;top:622px;font-weight:700;font-size:38px;background:var(--sun);color:#2b1c08;padding:12px 34px;border-radius:99px;letter-spacing:.08em">不用下載 App</div>
+  <div class="abs" id="ph2w" style="left:1432px;top:96px;transform-origin:207px 434px"></div>
+</section>
+
+<section class="shot" id="b3"><canvas class="full blur" id="c3" width="1920" height="1080"></canvas><div class="abs" style="inset:0;background:rgba(232,237,233,.5)"></div>
+  <div class="st kt" id="h3a" style="left:90px;top:84px;font-size:90px">攤位<em>找暗號</em></div><div class="st dk kt" id="h3b" style="left:90px;top:222px;font-size:90px">拾起在地故事</div>
+  <div id="signs3"></div><div class="abs" id="ph3w" style="left:762px;top:106px;transform-origin:207px 434px"></div><div id="pops3"></div>
+</section>
+
+<section class="shot" id="b4"><div class="paperbg"></div>
+  <div class="st kt" id="h4a" style="left:100px;top:330px;font-size:112px">貼上今天，</div><div class="st dk kt" id="h4b" style="left:100px;top:500px;font-size:104px">做成<em>自己的圖卡</em></div>
+  <div class="pola" id="pola4" style="left:1090px;top:86px;width:660px;height:900px"><div class="tape" style="left:-50px;top:-8px;transform:rotate(-12deg)"></div><div class="tape" style="right:-60px;top:6px;transform:rotate(16deg);background:rgba(61,117,133,.4)"></div>
+    <div id="photo4" style="width:600px;height:750px;overflow:hidden;position:relative"></div><div class="kt" id="cap4" style="font-family:var(--hand);font-size:56px;text-align:center;margin-top:18px"></div></div><div id="stk4"></div>
+  <div id="fan4"></div><canvas class="full" id="cf4" width="1920" height="1080"></canvas>
+</section>
+
+<section class="shot" id="b5"><canvas class="full blur" id="c5" width="1920" height="1080"></canvas><div class="abs" style="inset:0;background:rgba(28,63,75,.35)"></div>
+  <div class="st kt" id="h5a" style="left:76px;top:100px;font-size:94px">每個動作，</div><div class="st dk kt" id="h5b" style="left:76px;top:246px;font-size:88px">後台<em>即時同步</em></div>
+  <div class="dash" id="dash"><div class="hd"><i></i>主辦後台・市集集章<span>即時同步・示意數據</span></div>
+    <div class="num" style="left:44px"><small>參與人次</small><b id="n1">115</b></div><div class="num" style="left:394px;background:#F9E0BE"><small>拾到貼紙</small><b id="n2">312</b></div><div class="num" style="left:744px"><small>分享圖卡</small><b id="n3">54</b></div>
+    <div class="abs" style="left:44px;top:346px;font-size:30px;font-weight:700">大螢幕照片牆</div><div id="wall5"></div><div id="feeds"></div></div>
+  <div id="phs5"></div><svg class="abs" id="wires" width="1920" height="1080" style="left:0;top:0"></svg>
+</section>
+
+<section class="shot" id="b6"><div id="worlds"></div>
+  <div class="st kt" id="h6a" style="left:90px;top:84px;font-size:118px">換個主題，</div><div class="st dk kt" id="h6b" style="left:90px;top:264px;font-size:118px">就是你的活動</div>
+  <div class="chips" id="chips6" style="left:90px;top:950px"></div>
+</section>
+<section class="shot" id="b6b"><div class="paperbg"></div><div class="abs h" id="phs6"></div>
+  <div class="st dk kt" id="h6c" style="left:0;right:0;margin:auto;width:1500px;text-align:center;top:56px;font-size:104px">四種玩法，<em>單獨用、組合都行</em></div>
+  <div class="abs" id="nt6" style="left:0;width:1920px;text-align:center;top:1020px;font-size:28px;font-weight:500;color:#3f4f55">專屬主視覺與手繪插畫可加購</div>
+</section>
+
+<section class="shot" id="b7"><div class="paperbg"></div><canvas class="abs" id="c7" width="1920" height="250" style="left:0;top:830px"></canvas>
+  <img class="abs" id="ico7" src="gen/amei-icon.svg" style="left:150px;top:150px;width:116px"><div class="abs" id="br7" style="left:290px;top:162px;font-size:42px;font-weight:700;letter-spacing:.08em;line-height:1.35">AMEI 阿梅<br><span style="font-size:28px;color:#5E6E73;font-weight:500">活動互動 APP 製作</span></div>
+  <div class="st kt" id="h7a" style="left:144px;top:326px;font-size:138px">一套手機互動</div><div class="st dk kt" id="h7b" style="left:144px;top:524px;font-size:138px">做成<em>你的活動</em></div>
+  <div class="abs" id="ln7" style="left:150px;top:738px;font-size:38px;font-weight:700;letter-spacing:.04em">LINE 洽詢　<span style="color:var(--roe)">lin.ee/y8NnuAy</span></div>
+  <div class="qrcard" id="qr7"><div class="tape" style="left:125px;top:-22px;transform:rotate(-3deg)"></div><img src="gen/qr-seaside.svg"><b>掃碼試玩</b></div>
+</section>
+<div class="note" id="note" style="opacity:0">畫面為示範內容</div>
+</div>
+<script src="gen/gsap.min.js"></script><script src="gen/kit.js"></script><script src="people.js"></script><script src="film.js"></script>
+<script>
+(()=>{ const {$,$$,tl,shot,draw,S,kin,pop,seq,ripple,tap,phone,rng,clamp,lerp,ease,confetti}=FILM; const H=868;
+/* 高解析貼紙：沿用網站 kit.js 的插畫程式 */
+function sticker(id,C,k=3){ const N=220*k, c=document.createElement('canvas'); c.width=c.height=N; const x=c.getContext('2d'); x.scale(k,k); x.lineCap=x.lineJoin='round'; x.lineWidth=5; x.strokeStyle=C.ink; ART[id](x,C);
+  const w=document.createElement('canvas'); w.width=w.height=N; const wx=w.getContext('2d'); wx.drawImage(c,0,0); wx.globalCompositeOperation='source-in'; wx.fillStyle='#fff'; wx.fillRect(0,0,N,N);
+  const o=document.createElement('canvas'); o.width=o.height=N; const ox=o.getContext('2d'); ox.shadowColor='rgba(28,40,50,.3)'; ox.shadowBlur=6*k; ox.shadowOffsetY=2*k; for(let a=0;a<24;a++) ox.drawImage(w,Math.cos(a/24*6.283)*7*k,Math.sin(a/24*6.283)*7*k); ox.shadowColor='transparent'; ox.drawImage(c,0,0); return o; }
+const STKC={}, stk=(id,th='sea')=>STKC[id]=STKC[id]||sticker(id,PAL[th]);
+/* 標題紙條 */
+function strip(sel,t,{out,rot=0,st=.03}={}){ tl.set(sel,{opacity:0},0); tl.set(sel,{opacity:1},t); tl.fromTo(sel,{clipPath:'inset(-20% 100% -40% -5%)',rotation:rot-2},{clipPath:'inset(-20% -5% -40% -5%)',rotation:rot,duration:.34,ease:'power3.out',immediateRender:false},t); kin(sel,t+.08,{st,d:.4}); if(out!=null){ tl.to(sel,{clipPath:'inset(-20% -5% -40% 105%)',duration:.24,ease:'power3.in'},out); tl.set(sel,{opacity:0},out+.25);} }
+/* 場景 */
+const M={}; ['sea','farm','street','lantern'].forEach(k=>{ const o=Math.random; Math.random=rng(31); M[k]=SCENE[k].movers(1920,1080).map(f=>Object.assign(f,{s:f.s*2.6,v:f.v*3})); Math.random=o; });
+const horizF=(f,t,W)=>{const px=((f.x+f.v*t)%(W+160)+W+160)%(W+160)-80;return[f.d>0?px:W-px,f.y+Math.sin(t*2+f.p)*8]};
+function scene(cv,k,t){ const x=cv.getContext('2d'); if(k==='sea'){ SCENE.sea.draw(x,1920,1080,t*1.4,false,PAL.sea); M.sea.forEach(f=>{const [px,py]=horizF(f,t,1920); fish(x,px,Math.max(620,py),f.s,f.d,f.c);}); } else SCENE[k].anim(x,1920,1080,t*1.4,PAL[k],M[k]); }
+/* 市集攤位 */
+const FOLK=[{skin:'#EDBB93',hair:'bun',hc:'#B9B3AC',top:'shirt',tc:'#7B4F6E',mouth:'big'},{skin:'#F3C9A5',hair:'short',hc:'#2A201B',top:'shirt',tc:'#3E6E62',mouth:'big',glasses:1},{skin:'#F7D6B8',hair:'long',hc:'#5B3A2A',top:'shirt',tc:'#C8674E',mouth:'smile'},{skin:'#F3C9A5',hair:'bob',hc:'#3B2820',top:'shirt',tc:'#EDB64F',mouth:'big'}];
+function stall(x,X,Y,W,c1,c2,p,goods,t,name){ const h=430; x.save(); x.translate(X,Y); x.fillStyle='#7A5A3C'; x.fillRect(16,20,16,h+200); x.fillRect(W-32,20,16,h+200);
+  x.fillStyle='rgba(28,40,50,.18)'; x.fillRect(30,80,W-60,h-120); x.save(); x.beginPath(); x.rect(30,70,W-60,240); x.clip(); PHOTO.person(x,W/2,182+Math.sin(t*2.4+X)*5,.94,p); x.restore();
+  x.fillStyle='#B98B5E'; x.fillRect(0,300,W,30); x.fillStyle=c2; x.fillRect(10,330,W-20,300); x.fillStyle=c1; for(let i=0;i<W-20;i+=68) x.fillRect(10+i,330,34,300); x.fillStyle='rgba(0,0,0,.12)'; x.fillRect(10,330,W-20,18);
+  goods.forEach((g,i)=>x.drawImage(stk(g),i?W-172:42,196,132,132));
+  const n=Math.round(W/62), sw=(W+40)/n; for(let i=0;i<n;i++){ x.fillStyle=i%2?c1:'#FBF7EC'; x.beginPath(); x.moveTo(-20+i*sw,0); x.lineTo(-20+(i+1)*sw,0); x.lineTo(-20+(i+1)*sw,84); x.arc(-20+(i+.5)*sw,84,sw/2,0,Math.PI); x.closePath(); x.fill(); } x.fillStyle='rgba(0,0,0,.1)'; x.fillRect(-20,0,W+40,12);
+  x.restore(); }
+function flags(x,t,y){ x.strokeStyle='#22313A'; x.lineWidth=4; x.beginPath(); x.moveTo(-20,y); x.quadraticCurveTo(960,y+170,1940,y-10); x.stroke(); const cs=['#E4A04A','#3D7585','#F8F8F2','#B4613A']; for(let i=0;i<21;i++){ const u=(i+.5)/21, px=-20+1960*u, py=y*(1-u)*(1-u)+2*u*(1-u)*(y+170)+u*u*(y-10); x.save(); x.translate(px,py); x.rotate(Math.sin(t*3+i)*.14); x.fillStyle=cs[i%4]; x.beginPath(); x.moveTo(-27,0); x.lineTo(27,0); x.lineTo(0,58); x.fill(); x.restore(); } }
+function market(cv,t,dx=0){ scene(cv,'sea',t); const x=cv.getContext('2d'); x.fillStyle='#D9C6A0'; x.fillRect(0,930,1920,150); x.fillStyle='#C9B48A'; x.fillRect(0,930,1920,10); flags(x,t,-6);
+  stall(x,40+dx,640,540,'#3D7585','#E9F0EC',FOLK[0],['wuyu','wuyu'],t); stall(x,690+dx,640,540,'#B4613A','#F6E7D8',FOLK[1],['sampan','pipi'],t); stall(x,1340+dx,640,540,'#E4A04A','#FBF0DA',FOLK[2],['mazu','sunset'],t); }
+
+/* ===== 1  0–3s 紙本集章 → 換個玩法 ===== */
+shot('b1',0,3); draw(0,3,t=>market($('#c1'),t,-t*14));
+strip('#h1a',0.02,{out:1.86,rot:-1.5}); strip('#h1b',0.36,{out:1.9,rot:-1.5}); strip('#h1c',2.1,{rot:-2,st:.05});
+tl.fromTo('#card6',{y:60,rotation:9},{y:0,rotation:4,duration:.5,ease:'power3.out',immediateRender:true},0);
+$$('#card6 i').forEach((e,i)=>{ const t=.5+i*.5; tl.fromTo(e,{scale:3,opacity:0,rotation:-30},{scale:1,opacity:.85,rotation:[-12,8,-6][i],duration:.12,ease:'power4.in',immediateRender:true},t-.12); tl.fromTo('#card6',{y:0},{keyframes:[{y:16,duration:.04},{y:0,duration:.12}],immediateRender:false},t); S(t,'thud',.9); });
+tl.to('#flip',{rotationY:-95,scale:.9,duration:.26,ease:'power2.in'},1.86); tl.set('#flip',{opacity:0},2.12);
+$('#ph1w').innerHTML=phone('ph1',[['a','s-cover-sea']],{h:H}); tl.set('#ph1w',{opacity:0},0); tl.set('#ph1w',{opacity:1},2.1); tl.fromTo('#ph1w',{rotationY:95,scale:.96},{rotationY:0,rotation:4,scale:1.06,duration:.5,ease:'back.out(1.7)',immediateRender:false},2.1); S(1.88,'whoosh',.8); S(2.12,'hit',.8);
+S(0.02,'paper',.6);
+
+/* ===== 2  3–6s 掃碼 ===== */
+shot('b2',3,6); draw(3,6,t=>{ const x=$('#c2').getContext('2d'); x.save(); market($('#c2'),t,-60-t*10); x.restore(); x.fillStyle='rgba(232,237,233,.28)'; x.fillRect(0,0,1920,1080); });
+tl.fromTo('#sg2',{y:1000,rotation:-10},{y:0,rotation:-2.5,duration:.55,ease:'back.out(1.3)',immediateRender:true},3.0); S(3.0,'paper',.8);
+$('#ph2w').innerHTML=phone('ph2',[['a','s-cover-sea'],['b','s-c0']],{h:H});
+$('#ph2 .scr').insertAdjacentHTML('beforeend',`<div id="cam2" class="abs" style="inset:0;background:#6f8f95"><div class="abs" style="left:-30px;top:60px;width:450px;height:900px;background:#F8F8F2;transform:rotate(-3deg);border-radius:18px;filter:brightness(.72)"></div><div class="abs" style="left:65px;top:270px;width:260px;height:260px;background:#fff;padding:24px;border-radius:10px"><img src="gen/qr-seaside.svg" style="width:212px;display:block"></div><svg class="abs" id="br2" style="left:35px;top:240px" width="320" height="320" viewBox="0 0 300 300" fill="none" stroke="#E4A04A" stroke-width="10" stroke-linecap="round"><path d="M8 60V28Q8 8 28 8H60M240 8h32q20 0 20 20v32M292 240v32q0 20-20 20h-32M60 292H28q-20 0-20-20v-32"/></svg><div class="abs" style="left:0;width:390px;text-align:center;top:630px;color:#22313A;font-size:26px;font-weight:700;letter-spacing:.1em">對準 QR code</div></div>`);
+tl.fromTo('#ph2w',{y:1000,rotation:16},{y:0,rotation:3,duration:.6,ease:'power4.out',immediateRender:true},3.3); S(3.3,'whoosh',.7);
+tl.fromTo('#br2',{scale:1.35,opacity:.3,transformOrigin:'50% 50%'},{scale:1,opacity:1,duration:.3,ease:'back.out(2)',immediateRender:true},3.9); tl.set('#cam2',{opacity:0},4.25); S(4.22,'beep',1); tl.fromTo('#ph2',{scale:1.05},{scale:1,duration:.3,ease:'back.out(3)',immediateRender:false},4.25);
+seq($('#ph2'),[[0,'[data-k=a]'],[5.12,'[data-k=b]']]); tap($('#ph2w'),12+195,12+690,5.0,{color:'#E4A04A',sleeve:'#E4A04A'});
+strip('#h2a',3.3,{rot:-1.5}); strip('#h2b',3.6,{rot:-1.5}); pop('#pl2',4.5); S(4.5,'pop',.7);
+
+/* ===== 3  6–12s 三次「找暗號 → 拾起」 ===== */
+shot('b3',6,12); draw(6,12,t=>scene($('#c3'),'sea',t));
+strip('#h3a',6.02,{rot:-1.5}); strip('#h3b',6.2,{rot:-1.5});
+$('#ph3w').innerHTML=phone('ph3',[['0','s-c0'],['1a','s-c1a'],['1b','s-c1b'],['1','s-c1'],['2a','s-c2a'],['2b','s-c2b'],['2','s-c2'],['3a','s-c3a'],['3b','s-c3b'],['3','s-c3']],{h:H});
+tl.fromTo('#ph3w',{y:60,scale:1},{y:0,scale:1.06,duration:.5,ease:'power3.out',immediateRender:true},6);
+const RD=[['wuyu','烏金','阿嬤的烏魚子','烏魚','冬至前後，烏魚隨寒流南下<br>經過西南沿海。',310,68,236],['pipi','琵琶','市集服務台','黑面琵鷺','冬天的茄萣濕地，<br>是黑面琵鷺的落腳處。',478,68,405],['sampan','竹筏','手作攤','舢筏','平底的舢筏吃水淺，<br>適合在濕地水道撐行。',647,68,574]];
+const sq=[[0,'[data-k="0"]']];
+RD.forEach(([id,code,stallN,name,story,by,ix,iy],i)=>{ const t=6+i*2; const n=i+1; sq.push([t+.42,`[data-k="${n}a"]`],[t+.66,`[data-k="${n}b"]`],[t+1.0,`[data-k="${n}"]`]); S(t+.42,'key',.8); S(t+.66,'key',.9);
+  const d=document.createElement('div'); d.className='sign'; d.style.cssText='left:90px;top:420px;width:560px;height:560px;padding:38px 34px 0'; d.innerHTML=`<div class="tape" style="left:195px;top:-20px;transform:rotate(-3deg)"></div><div class="n">${stallN}</div><div class="small" style="margin:8px 0 22px">本攤暗號</div><div class="code">${code}</div>`; $('#signs3').append(d);
+  const m=document.createElement('canvas'); m.width=m.height=160; m.getContext('2d').drawImage(stk(id),0,0,160,160); m.style.cssText='position:absolute;left:215px;bottom:10px;width:130px'; d.append(m);
+  tl.fromTo(d,{x:-760,rotation:-16},{x:0,rotation:[-3,2,-2][i],duration:.42,ease:'back.out(1.4)',immediateRender:true},t+(i?0:.1)); if(i<2) tl.to(d,{y:900,rotation:14,duration:.3,ease:'power2.in'},t+1.78); S(t+.02,'paper',.6);
+  tl.fromTo(d.querySelector('.code'),{scale:1.25,backgroundColor:'#FBE3BD'},{scale:1,backgroundColor:'rgba(251,227,189,0)',duration:.3,ease:'power2.out',immediateRender:false},t+.4);
+  tap($('#ph3w'),12+331,12+by-24,t+.94,{color:'#E4A04A',sleeve:'#3D7585',from:[240,300],inn:.26,hold:.06});
+  // 貼紙從手機跳出來
+  const w=document.createElement('div'); w.className='abs'; w.style.cssText='left:0;top:0;width:1920px;height:1080px'; w.innerHTML=`<div class="rays" style="left:1080px;top:-20px"></div>`; const cv=document.createElement('canvas'); cv.width=cv.height=660; cv.getContext('2d').drawImage(stk(id),0,0); cv.style.cssText='position:absolute;left:1250px;top:150px;width:560px;height:560px'; w.append(cv);
+  const nm=document.createElement('div'); nm.className='st dk'; nm.style.cssText='left:1280px;top:690px;font-size:92px;transform-origin:50% 50%'; nm.textContent=name; w.append(nm); const sr=document.createElement('div'); sr.className='st'; sr.style.cssText='left:1280px;top:826px;font-size:38px;font-weight:400;padding:.3em .6em;line-height:1.45'; sr.innerHTML=story; w.append(sr); $('#pops3').append(w);
+  const T=t+1.0, sx=762+207+(12+ix-207)*1.06-1530, sy=106+434+(12+iy-434)*1.06-430; tl.set(w,{opacity:0},0); tl.set(w,{opacity:1},T); tl.set(w,{opacity:0},i<2?t+2:12);
+  tl.fromTo(cv,{x:sx,y:sy,scale:.15,rotation:-50},{x:0,y:0,scale:1,rotation:[-6,5,-4][i],duration:.42,ease:'back.out(1.8)',immediateRender:false},T); tl.to(cv,{y:-16,duration:.6,ease:'sine.inOut'},T+.42);
+  tl.fromTo(w.children[0],{scale:.1,rotation:0,opacity:0},{scale:1.15,opacity:1,rotation:26,duration:.5,ease:'power3.out',immediateRender:false},T+.05); tl.to(w.children[0],{rotation:44,duration:.6,ease:'none'},T+.55);
+  tl.fromTo(nm,{scale:.3,opacity:0},{scale:1,opacity:1,rotation:-2,duration:.3,ease:'back.out(2.4)',immediateRender:false},T+.16); tl.fromTo(sr,{opacity:0,y:30},{opacity:1,y:0,duration:.25,ease:'power3.out',immediateRender:false},T+.26); S(T,'collect'+n,1); });
+seq($('#ph3'),sq);
+
+/* ===== 4  12–16s 剪貼 → 圖卡 ===== */
+shot('b4',12,16); strip('#h4a',12.02,{rot:-2}); strip('#h4b',12.9,{rot:-2});
+{ const c=PHOTO.make('market',1200,1500); c.style.cssText='width:600px;height:750px;display:block'; $('#photo4').append(c); $('#cap4').textContent='今天的海風很好';
+  tl.fromTo('#pola4',{y:-1100,rotation:-14},{y:0,rotation:-3,duration:.5,ease:'back.out(1.2)',immediateRender:true},12.0); S(12.0,'shutter',.8); S(12.3,'paper',.6);
+  [['wuyu',1230,240,-.18,12.75],['pipi',1625,250,.14,13.25],['sampan',1620,690,-.08,13.75]].forEach(([id,x,y,r,t],i)=>{ const cv=document.createElement('canvas'); cv.width=cv.height=440; cv.getContext('2d').drawImage(stk(id),0,0,440,440); cv.style.cssText=`position:absolute;left:${x-120}px;top:${y-120}px;width:240px;height:240px`; $('#stk4').append(cv);
+    tl.set(cv,{opacity:0},0); tl.set(cv,{opacity:1},t-.25); tl.fromTo(cv,{x:-900+i*120,y:700,scale:2.2,rotation:-60},{x:0,y:0,scale:1,rotation:r*57,duration:.25,ease:'power2.in',immediateRender:false},t-.25); tl.fromTo(cv,{scale:1.22},{scale:1,duration:.22,ease:'back.out(3)',immediateRender:false},t); S(t,'stamp',.9); tl.to(cv,{opacity:0,duration:.08},14.42); });
+  kin('#cap4',13.8,{st:.07,d:.25}); for(let i=0;i<7;i++) S(13.8+i*.07,'tick',.3);
+  tl.to('#pola4',{scale:.5,opacity:0,rotation:8,duration:.14,ease:'power2.in'},14.36);
+  [['s-card3',380,12,-120],['s-card1',-270,-11,-120],['s-card',0,-2,0]].forEach(([f,dx,rot,z],i)=>{ const im=new Image(); im.src=`gen/cap/${f}.jpg`; im.style.cssText=`position:absolute;left:1200px;top:66px;width:532px;border-radius:14px;box-shadow:0 40px 90px -10px rgba(28,63,75,.6)`; $('#fan4').append(im); tl.set(im,{opacity:0},0); const t=i===2?14.5:15.0; tl.set(im,{opacity:1},t); if(i===2) tl.fromTo(im,{scale:.4,rotation:12},{scale:1,rotation:rot,duration:.42,ease:'back.out(1.9)',immediateRender:false},t); else tl.fromTo(im,{x:0,rotation:0,scale:.86},{x:dx*.62,rotation:rot*.8,scale:.86,duration:.45,ease:'back.out(1.6)',immediateRender:false},t); });
+  S(14.5,'collect3',1); S(15.0,'whoosh',.6); confetti($('#cf4'),14.5,{x:1416,y:480,n:120,life:1.5,seed:5,cols:['#E4A04A','#3D7585','#fff','#B4613A']}); }
+
+/* ===== 5  16–20s 後台同步 ===== */
+shot('b5',16,20); draw(16,20,t=>scene($('#c5'),'sea',t)); strip('#h5a',16.02,{rot:-1.5}); strip('#h5b',16.3,{rot:-1.5});
+tl.fromTo('#dash',{x:1300,rotationY:-24},{x:0,rotationY:0,duration:.6,ease:'power4.out',immediateRender:true},16.0); S(16.0,'whoosh',.8);
+{ const ps=[[80,470,'s-c1'],[300,520,'s-c2'],[500,450,'s-final']]; const host=$('#phs5'), sv=$('#wires');
+  const EV=[[17.0,'小芸','拾到「烏魚」',2],[17.5,'阿哲','拾到「黑面琵鷺」',1],[18.0,'佩佩','完成剪貼簿，圖卡上牆',0],[18.5,'小芸','拾到「舢筏」',2],[19.0,'美玲阿姨','完成剪貼簿，圖卡上牆',0]];
+  [['s-c1',70,440,-6],['s-c2',248,470,0],['s-book4',426,440,6]].forEach(([f,x,y,r],i)=>{ const w=document.createElement('div'); w.className='abs'; w.style.cssText=`left:${x}px;top:${y}px;transform-origin:0 0`; w.innerHTML=`<div style="transform:scale(.62);transform-origin:0 0;width:414px;height:${H}px;position:relative">${phone('p5'+i,[['a',f]],{h:H})}</div>`; host.append(w); tl.fromTo(w,{y:760,rotation:r*2},{y:0,rotation:r,duration:.55,ease:'back.out(1.3)',immediateRender:true},16.2+i*.1); });
+  EV.forEach(([t,who,what,hits],i)=>{ const src=[198,376,554][i%3], y0=700, tx=[780,1000,1320][i%3], ty=960-60; const dot=document.createElementNS('http://www.w3.org/2000/svg','circle'); dot.setAttribute('r',17); dot.setAttribute('fill','#F2B45A'); dot.setAttribute('stroke','#fff'); dot.setAttribute('stroke-width',6); sv.append(dot); tl.set(dot,{opacity:0},0); draw(16,20,q=>{ const u=clamp((q-(t-.36))/.36); if(u<=0||u>=1){ dot.style.opacity=0; return; } dot.style.opacity=1; const e=u*u*(3-2*u), X=lerp(src,820,e), Y=lerp(y0,650,e)-Math.sin(e*Math.PI)*190; dot.setAttribute('cx',X); dot.setAttribute('cy',Y); }); S(t,'pop',.8); ripple(host,src,y0,t-.36,'#F2B45A',30);
+    const f=document.createElement('div'); f.className='feed hot'; f.style.top='0'; f.innerHTML=`${who}　${what}<span>剛剛</span>`; $('#feeds').append(f); tl.set(f,{opacity:0},0); draw(16,20,q=>{ let rank=EV.filter(e=>e[0]>t&&e[0]<=q).length, last=EV.filter(e=>e[0]<=q).pop(), k=last?ease((q-last[0])/.22):0; const vis=q>=t; const pos=vis?(rank===0?lerp(-1,0,k):rank-1+k):0; f.style.opacity=vis?(rank===0?k:pos>2.6?0:1):0; f.style.top=(628+pos*88)+'px'; f.className='feed'+(rank===0?' hot':''); f.querySelector('span').textContent=rank===0?'剛剛':rank+' 分鐘前'; }); });
+  const cards=['s-card2','s-card3','s-card','s-card1','s-card2','s-card3']; cards.forEach((c,i)=>{ const im=new Image(); im.src=`gen/cap/${c}.jpg`; im.style.cssText=`position:absolute;left:${44+i*172}px;top:396px;width:158px;height:206px;object-fit:cover;object-position:50% 22%;border-radius:12px`; $('#wall5').append(im); if(i<2){ const t=i===1?18:19; tl.set(im,{opacity:0},0); tl.set(im,{opacity:1},t); tl.fromTo(im,{scale:2.4,rotation:-14},{scale:1,rotation:0,duration:.35,ease:'back.out(1.6)',immediateRender:false},t); tl.fromTo(im,{boxShadow:'0 0 0 8px #E4A04A'},{boxShadow:'0 0 0 0px #E4A04A',duration:.7,immediateRender:false},t+.1);} });
+  draw(16,20,q=>{ const k=clamp((q-16.6)/3); $('#n1').textContent=115+Math.floor(k*12.99); $('#n2').textContent=312+Math.floor(k*32.99); $('#n3').textContent=54+EV.filter(e=>e[0]<=q&&e[3]===0).length+Math.floor(k*3.2); }); }
+
+/* ===== 6  20–24s 換主題 ===== */
+shot('b6',20,24);
+const TH=[['sea','海邊市集','活動名稱',['wuyu','pipi','mazu','sampan']],['farm','稻田市集','配色',['rice','egret','hat','veg']],['street','老街散步','在地故事',['arcade','well','kueh','lantern']],['lantern','社區燈節','點位與暗號',['drum','pinwheel','tanghulu','lotus']]];
+TH.forEach(([k,nm,cp,ids],i)=>{ const t=20+i, C=PAL[k], d=document.createElement('div'); d.className='abs'; d.style.cssText=`inset:0;z-index:${i+1};overflow:hidden`; d.innerHTML=`<canvas class="full" width="1920" height="1080"></canvas>`; $('#worlds').append(d); const cv=d.firstChild; draw(t-.2,t+1.05,q=>scene(cv,k,q));
+  const pw=document.createElement('div'); pw.className='abs'; pw.style.cssText='left:1130px;top:106px;transform-origin:207px 434px'; pw.innerHTML=phone('p6'+i,[['a','s-cover-'+k],['b',k==='sea'?'s-c2':'s-collect-'+k]],{h:H}); d.append(pw); seq(pw,[[0,'[data-k=a]'],[t+.56,'[data-k=b]']]);
+  const spots=[[884,430,-10],[1600,150,10],[1610,560,-8],[868,676,9]]; ids.forEach((id,j)=>{ const c=document.createElement('canvas'); c.width=c.height=480; c.getContext('2d').drawImage(sticker(id,C),0,0,480,480); const [x,y,r]=spots[j]; c.style.cssText=`position:absolute;left:${x}px;top:${y}px;width:${j%3?260:236}px;height:${j%3?260:236}px`; d.append(c); tl.fromTo(c,{scale:0,rotation:r*5},{scale:1,rotation:r,duration:.38,ease:'back.out(2.2)',immediateRender:true},t+.08+j*.06); });
+  const nmE=document.createElement('div'); nmE.className='st'; nmE.style.cssText=`left:90px;top:800px;font-size:76px;color:${C.sheet};background:${C.sea}`; nmE.textContent=nm; d.append(nmE); tl.fromTo(nmE,{x:-700},{x:0,duration:.3,ease:'power4.out',immediateRender:true},t+.05);
+  if(i) tl.fromTo(d,{clipPath:'circle(0px at 1337px 540px)'},{clipPath:'circle(1500px at 1337px 540px)',duration:.4,ease:'power2.inOut',immediateRender:true},t-.18);
+  tl.fromTo(pw,{scale:.94,rotation:-3},{scale:1.07,rotation:2,duration:.4,ease:'back.out(2.2)',immediateRender:false},t); S(t,i?'flip':'hit',1); S(t+.1,'pop',.5); S(t+.56,'tap',.4);
+  const c=document.createElement('span'); c.className='chip'; c.textContent=cp; $('#chips6').append(c); tl.set(c,{backgroundColor:'#22313A',color:'#F8F8F2',scale:1.14},t); tl.to(c,{scale:1,duration:.3},t+.02); });
+['#h6a','#h6b','#chips6'].forEach(q=>$(q).style.zIndex=20); strip('#h6a',20.0,{rot:-1.5}); strip('#h6b',20.22,{rot:-1.5});
+/* 24–27s 四種玩法 */
+shot('b6b',24,27); strip('#h6c',24.02,{st:.02});
+[['市集集章','s-c3'],['走讀導覽','m-tour'],['教學問答','m-quiz'],['問卷抽獎','m-survey']].forEach(([n,f],i)=>{ const t=24+i*.5, w=document.createElement('div'); w.className='abs'; w.style.cssText=`left:${116+i*432}px;top:230px;width:414px;height:900px`; w.innerHTML=`<div class="abs" style="left:0;top:84px;transform:scale(.8);transform-origin:207px 0">${phone('p7'+i,[['a',f]],{h:H})}</div><div class="lab" style="left:0;top:0">${n}</div>`; $('#phs6').append(w);
+  tl.fromTo(w,{y:900,rotation:i%2?8:-8},{y:0,rotation:0,duration:.42,ease:'power4.out',immediateRender:true},t-.1); S(t,'stamp',.8); S(t,'pop',.5); });
+$('#p73').parentElement.insertAdjacentHTML('beforeend',''); tl.fromTo('#nt6',{opacity:0},{opacity:1,duration:.3,immediateRender:true},25.6);
+
+/* ===== 7  27–30s 片尾 ===== */
+shot('b7',27,31); draw(27,31,t=>{ const c=$('#c7'), x=c.getContext('2d'); x.clearRect(0,0,1920,250); const g=x.createLinearGradient(0,20,0,250); g.addColorStop(0,'#5D8E98'); g.addColorStop(1,'#1C3F4B'); x.fillStyle=g; x.beginPath(); x.moveTo(0,40); for(let p=0;p<=1920;p+=16) x.lineTo(p,40+Math.sin(p/110+t*1.8)*15); x.lineTo(1920,250); x.lineTo(0,250); x.fill(); x.strokeStyle='rgba(233,242,239,.35)'; x.lineWidth=4; for(let r=0;r<2;r++){ x.beginPath(); for(let p=0;p<=1920;p+=16){ const y=100+r*64+Math.sin(p/90+t*1.6+r*2)*9; p?x.lineTo(p,y):x.moveTo(p,y);} x.stroke(); } M.sea.slice(0,7).forEach((f,i)=>{ const [px]=horizF(f,t,1920); fish(x,px,96+(i*47)%120,f.s*.8,f.d,f.c); }); });
+pop('#ico7',26.8,{rotation:-20}); tl.fromTo('#br7',{opacity:0,x:-40},{opacity:1,x:0,duration:.4,ease:'power3.out',immediateRender:true},26.85); strip('#h7a',26.86,{rot:-1.5,st:.035}); strip('#h7b',27.1,{rot:-1.5,st:.035}); tl.fromTo('#ln7',{opacity:0,y:20},{opacity:1,y:0,duration:.4,ease:'power3.out',immediateRender:true},27.8);
+tl.fromTo('#qr7',{y:-900,rotation:14},{y:0,rotation:2,duration:.55,ease:'back.out(1.3)',immediateRender:true},26.9); S(27,'hit',1); S(27.2,'paper',.7); S(28,'final',1);
+tl.set('#note',{opacity:0},0); tl.set('#note',{opacity:1},3); tl.set('#note',{opacity:0},27); tl.set('#note',{color:'rgba(255,255,255,.75)'},16); tl.set('#note',{color:'rgba(34,49,58,.72)'},24); tl.set({}, {}, 30.5);
+window.READY=(async()=>{ await FILM.ready(); FILM.seek(0); return FILM.sfx.slice().sort((a,b)=>a[0]-b[0]); })();
+})();
+</script></body></html>

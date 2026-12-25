@@ -1,0 +1,1 @@
+{ "name": "amei-promo-video", "private": true, "type": "module", "dependencies": { "gsap": "^3", "qrcode": "^1", "playwright": "*" } }
